@@ -44,6 +44,23 @@ A task is finished when the script passes and the review is done. Its four numbe
 - **Search before "not found".** Use `not searched` until the whole target has been searched.
 - **Disclose AI assistance.** If an AI helped, name it in the `auditor` field, together with the person who directed it.
 
+## Before publishing
+
+Every table, card or post that leaves the working copy is checked against four questions:
+
+1. **Is every source public?** Content from closed channels or private messages is not published, quoted or attributed without the author's consent. A question raised there may be stated as a general question, without a name.
+2. **Is every sentence either a located fact or marked as reading?** A fact gives its location (file:line and commit for code; page or section and version for a text). Anything else is marked "our reading".
+3. **Are names written exactly?** Lean declarations, types and file paths are copied from the code, not paraphrased. Where two similar objects exist (for example an algebraic closure and its completion), both are named.
+4. **Are the versions current?** Before publishing, check the version line of every source document and the latest commit of every target. If a newer version exists, say which version the work is for.
+
+## Keeping tasks current
+
+Sources change without announcement. Whenever news is scanned, also check:
+- the version line of every source document that has a task;
+- the latest commit of every target repository, and of known derivatives of it.
+
+A re-check is recorded in the task README: the date, the versions compared and the result.
+
 ## Licence of contributions
 
 By contributing you agree that your contribution is published under the licences of this repository: CC BY 4.0 for documents and data, MIT for scripts.

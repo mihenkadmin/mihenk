@@ -16,6 +16,8 @@ Human-language mathematics (papers, notes, outlines, forum posts, announcements)
 | compact | `lsernau/grh-lean`, folder `grh-compact` | `72fead10` |
 | Shore dataset | `james-shore/rh-proof-dependencies`, release asset `decls.csv.gz` | v0.2.1 |
 
+**A derivative of the compact edition.** `leanprover-community/riemann-hypothesis`, branch `main`, continues to shorten the compact edition; at commit `22d546e5` (2026-11-29) it is 7,690 commits ahead of `72fead10`. Checked against `22d546e5` on 2026-12-02, none of the 80 compact-edition rows of tasks 001, 003 and 004 passes unchanged: 2 MOVED, 15 CHANGED, and 63 whose files are no longer at the same path. The tables are for `72fead10`; mapping them to the derivative would be a separate task.
+
 Triade Labs cites the mirror `CocoSgt/riemann-hypothesis-lean` at `7cbf7a0`. Triade reports that its `src/` tree has the same git hash (`b41b516`) as `40e56bab`, and that the two commits differ only in `README.md` and `.gitignore` (G.R.H. Polymath Zulip, message 644540894, 2026-11-29). We have not checked this ourselves. The places Triade cited agree line for line with our clone.
 
 ## What is specific to Lean

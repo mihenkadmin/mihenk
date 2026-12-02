@@ -7,7 +7,9 @@
 M. Rubinstein, rh-outline, **v1.5, 2026-11-27**: an outline of the shortened (compact) proof.
 https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex
 
-Checked: **Steps 1–4**, and **Step 15** (the GRH version). Later versions of the outline have not been re-checked.
+Checked: **Steps 1–4**, and **Step 15** (the GRH version).
+
+**Re-check, 2026-12-02.** Compared with version 1.5.7 (29 November 2026): §1–§4 and §15 are identical, and no row of the table is affected. The comparison covered the opening section (the list of steps, notation, background), the sections for Steps 1–4 and the Dirichlet section (Step 15), line by line with surrounding whitespace ignored. Version 1.5.7 adds a new subsection, "The argument in brief", to the opening section. Its claims have not been checked; one of them, that the factor 11 in Q = 18480 is unnecessary, concerns the topic of row A2.1-a, whose verdict is unaffected. The other changes in the compared range are in the summaries of Steps 10–11 and in two background paragraphs.
 
 ## Target
 

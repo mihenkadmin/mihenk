@@ -4,7 +4,7 @@ Mihenk is an open method for auditing the fidelity of human-language claims agai
 
 *Mihenk* is Turkish for touchstone: the dark stone on which gold is rubbed to test its purity. Here the machine-checkable source is the touchstone. The human-language claims about it (papers, announcements, expositions, documentation) are the gold being tested.
 
-Status: **v0.1.1**, 2026-12-02: v0.1 plus the first Mihenk Card. One domain (Lean mathematics), one case study, three finished tasks, one card.
+Status: **v0.1.2**, 2026-12-02: v0.1 plus the first Mihenk Card (v0.1.1) and task-004 (v0.1.2). One domain (Lean mathematics), one case study, four finished tasks, one card.
 
 ## Why
 
@@ -62,6 +62,7 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 - **Benchmark v0**, a trust test for AI auditors: 100 claims, half of them with planted errors, checked blind. See [domains/lean-math/benchmark/v0/](domains/lean-math/benchmark/v0/).
 - **A data format** ([schema/](schema/)) that does not depend on the domain, and the Card template.
 - **The first Mihenk Card** (added in v0.1.1): [AxiomMath/erh-totally-real](domains/lean-math/cards/axiommath-erh-totally-real-c578e9b1.md).
+- **task-004** (added in v0.1.2), the first task in the new format: the scalars and "readings" of the arithmetic matrix system in D. Rui's outline, checked against the code. See [task-004](domains/lean-math/tasks/task-004-matrix-system-scalars/).
 - **A way to take part** ([CONTRIBUTING.md](CONTRIBUTING.md)), including a role for mathematicians who do not read Lean.
 
 ## Next
@@ -79,6 +80,7 @@ Every verdict in v0.1 was produced by an AI auditor (Claude, by Anthropic), dire
 1. **Locations are mechanical.** The checker confirms every file:line and every main-path value from the sources. You do not need to trust our reading to confirm *where* a claim points.
 2. **Verdicts are open.** Every row says what was compared and why the category was chosen. If you think a verdict is wrong, open a "Review a verdict" issue.
 3. **The auditor was tested.** In benchmark v0 the AI auditor caught every planted error and raised no false alarms when it was given the code. That is the ceiling: v0 is too easy to tell good auditors from better ones. Its main lesson is that checking a claim is easy once the right place in the code is known, and that the real difficulty is finding that place. The test has a further weakness: its items and its key were written with Claude, the same model family as the auditor it tested. A harder test is in preparation.
+4. **Versions are pinned.** The compact-edition tables are for `lsernau/grh-lean` at `72fead10`. The community line `leanprover-community/riemann-hypothesis` (branch `main`) has reorganized the code since then. Checked against its commit `22d546e5` (2026-11-29), the 80 compact-edition rows give 0 PASS, 2 MOVED, 15 CHANGED and 63 UNVERIFIED (file no longer at the same path). The tables remain correct for the version they name, but their locations do not carry over; mapping them to the new line would be a separate task. The fingerprints are what make such drift visible.
 
 ## Running the scripts
 
