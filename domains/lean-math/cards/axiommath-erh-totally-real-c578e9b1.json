@@ -1,0 +1,439 @@
+{
+  "format": "mihenk-card-v0",
+  "target": {
+    "work": "AxiomMath/erh-totally-real",
+    "url": "https://github.com/AxiomMath/erh-totally-real",
+    "version": "c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+    "version_date": "2026-11-29",
+    "latest_at_card_date": true
+  },
+  "card_date": "2026-12-02",
+  "card_by": "Claude (Anthropic), directed by Cengiz Yıldırım",
+  "summary": "Conditional proof that zeta and certain L-functions of totally real and CM fields have no zeros with Re s > 1/2. Exactly three axioms, all in external.lean; no sorry or other axiom found by text scan in the project or its proof-specific dependency. An independent build and axiom audit (issue #2) reports the same; not reproduced by us. Open: no Comparator setup; statements use project definitions; axiom content not evaluated; a documentation file contradicts external.lean.",
+  "claim_and_statement": {
+    "human_language_claim": {
+      "status": "found",
+      "value": "Extended Riemann hypothesis for Dedekind zeta functions of totally real fields (and L-functions over totally real and CM fields), nonvanishing for 1/2 < Re s, conditional on three cited theorems.",
+      "evidence": null,
+      "source": "README and repository description at c578e9b1",
+      "checked_on": "2026-12-02"
+    },
+    "formal_statements": {
+      "status": "found",
+      "value": [
+        {
+          "name": "LiteratureERH.totallyReal_normTwist",
+          "file": "main.lean",
+          "line": 35
+        },
+        {
+          "name": "LiteratureERH.totallyReal_poleRemovedZeta",
+          "file": "main.lean",
+          "line": 43
+        },
+        {
+          "name": "LiteratureERH.totallyReal_uniformSign",
+          "file": "main.lean",
+          "line": 50
+        },
+        {
+          "name": "LiteratureERH.cm_normTwist",
+          "file": "main.lean",
+          "line": 61
+        },
+        {
+          "name": "LiteratureERH.cm_poleRemovedZeta",
+          "file": "main.lean",
+          "line": 70
+        },
+        {
+          "name": "LiteratureERH.centralConj_normTwist",
+          "file": "main.lean",
+          "line": 77
+        },
+        {
+          "name": "LiteratureERH.centralConj_poleRemovedZeta",
+          "file": "main.lean",
+          "line": 87
+        }
+      ],
+      "evidence": null,
+      "source": "our reading",
+      "checked_on": "2026-12-02"
+    },
+    "statements_in_base_library_terms": {
+      "status": "not found",
+      "value": "Statements use project definitions entireRayHeckeL, normRayClassChar and DedekindZetaZeroFree.RayClassCharacter; lean/Statements.lean holds only the four Dirichlet statements of the GRH proof.",
+      "evidence": null,
+      "source": "our reading",
+      "checked_on": "2026-12-02"
+    },
+    "statement_fidelity": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": "2026-12-02"
+    },
+    "comparator_setup": {
+      "status": "not found",
+      "value": "No Challenge.lean or comparator.json at c578e9b1 (DedekindZetaZeroFree has one for its own theorems).",
+      "evidence": null,
+      "source": "our reading of the file tree",
+      "checked_on": "2026-12-02"
+    },
+    "comparator_run": {
+      "status": "not found",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": "2026-12-02"
+    }
+  },
+  "assumptions": {
+    "inventory": {
+      "axioms_in_project": {
+        "status": "found",
+        "value": [
+          {
+            "name": "External.averagedColmez",
+            "file": "external.lean",
+            "line": 40
+          },
+          {
+            "name": "External.dkswDyadicUnits",
+            "file": "external.lean",
+            "line": 60
+          },
+          {
+            "name": "External.dasguptaKakde",
+            "file": "external.lean",
+            "line": 84
+          }
+        ],
+        "evidence": null,
+        "source": "our text scan, 2,613 files",
+        "checked_on": "2026-12-02"
+      },
+      "axioms_in_proof_specific_dependencies": {
+        "status": "not found",
+        "value": [],
+        "evidence": null,
+        "source": "our text scan of DedekindZetaZeroFree incl. vendored class-field-theory, 5,528 files",
+        "checked_on": "2026-12-02"
+      },
+      "citations": {
+        "status": "found",
+        "value": [
+          {
+            "axiom": "External.averagedColmez",
+            "work": "X. Yuan, S.-W. Zhang, On the averaged Colmez conjecture, Ann. of Math. 187 (2018), no. 2, 533-638",
+            "theorem": "Theorem 1.1"
+          },
+          {
+            "axiom": "External.dkswDyadicUnits",
+            "work": "S. Dasgupta, M. Kakde, J. Silliman, J. Wang, The Brumer-Stark conjecture over Z, arXiv:2310.16399v1",
+            "theorem": "Theorem 1.1, printed page 4, equation (3)"
+          },
+          {
+            "axiom": "External.dasguptaKakde",
+            "work": "S. Dasgupta, M. Kakde, On the Brumer-Stark conjecture, Ann. of Math. 197 (2023), no. 1, 289-388",
+            "theorem": "Theorem 1.3, equation (6); authors' PDF of 15 Feb 2022, page 6"
+          }
+        ],
+        "evidence": null,
+        "source": "external.lean doc comments",
+        "checked_on": "2026-12-02"
+      },
+      "cited_work_and_theorem_exist": {
+        "status": "found",
+        "value": [
+          {
+            "axiom": "External.averagedColmez",
+            "work": "found (Annals page)",
+            "theorem": "found in arXiv 1507.06903 (27 Jul 2015); published numbering not checked"
+          },
+          {
+            "axiom": "External.dkswDyadicUnits",
+            "work": "found (arXiv v1, 25 Oct 2023)",
+            "theorem": "found (section 1.1); printed page not confirmed"
+          },
+          {
+            "axiom": "External.dasguptaKakde",
+            "work": "found (Annals page)",
+            "theorem": "found in authors' PDF of 15 Feb 2022, page 6"
+          }
+        ],
+        "evidence": "Issue #1 reports the same checks.",
+        "source": "our reading",
+        "checked_on": "2026-12-02"
+      }
+    },
+    "content": {
+      "matches_cited_theorem": {
+        "status": "not evaluated",
+        "value": null,
+        "evidence": null,
+        "source": null,
+        "checked_on": "2026-12-02"
+      },
+      "evaluations_by_others": {
+        "status": "found",
+        "value": [
+          {
+            "who": "OrganeticSphere",
+            "where": "https://github.com/AxiomMath/erh-totally-real/issues/1",
+            "date": "2026-11-29",
+            "reports": "AveragedColmez.lean matches Theorem 1.1 of the arXiv version of Yuan-Zhang, including the d(E/F)d(F) term"
+          },
+          {
+            "who": "MJIFmc",
+            "where": "https://github.com/AxiomMath/erh-totally-real/issues/2",
+            "date": "2026-11-30",
+            "reports": "does not check the fidelity of the axiom transcriptions"
+          },
+          {
+            "who": "Joseph Richey",
+            "where": "https://rh-polymath.zulipchat.com/#narrow/channel/658554-Extensions-of-the-proof/topic/Hecke.20characters.20over.20totally.20real.20fields/near/644607416",
+            "date": "2026-11-30",
+            "reports": "compares the cited inputs with those of B. Liu's write-up (Liu's route avoids averaged Colmez; both use DKSW at l=2; Liu cites other results for odd l); not a check of axiom content"
+          }
+        ],
+        "evidence": null,
+        "source": null,
+        "checked_on": "2026-12-02"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "name": "Lean 4",
+      "group": "general",
+      "repository": "leanprover/lean4",
+      "commit": "v4.36.0",
+      "imported": true,
+      "scanned": false,
+      "note": "general library"
+    },
+    {
+      "name": "Mathlib",
+      "group": "general",
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "imported": true,
+      "scanned": false,
+      "note": "general library"
+    },
+    {
+      "name": "Mathlib's dependencies (batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient, plausible, Cli)",
+      "group": "general",
+      "repository": "see lake-manifest.json",
+      "commit": null,
+      "imported": true,
+      "scanned": false,
+      "note": "general library"
+    },
+    {
+      "name": "TauCeti",
+      "group": "general",
+      "repository": "TauCetiProject/TauCeti",
+      "commit": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+      "imported": false,
+      "scanned": false,
+      "note": "required by DedekindZetaZeroFree but imported by no file of the project or DedekindZetaZeroFree (our import scan of 8,141 files; agrees with issue #2). Partial scan of 8,890 of 33,923 files found nothing; stopped."
+    },
+    {
+      "name": "DedekindZetaZeroFree",
+      "group": "proof-specific",
+      "repository": "AxiomMath/DedekindZetaZeroFree",
+      "commit": "15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4",
+      "imported": true,
+      "scanned": true,
+      "note": "Apache-2.0; own Comparator setup (Challenge, Solution, comparator.json with the three standard axioms)"
+    },
+    {
+      "name": "FiniteAbelianGlobalReciprocityv2 (class-field-theory)",
+      "group": "proof-specific",
+      "repository": "vendored in DedekindZetaZeroFree at vendor/class-field-theory",
+      "commit": "15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4",
+      "imported": true,
+      "scanned": true,
+      "note": "its own dependencies are Mathlib and Mathlib's dependencies only"
+    }
+  ],
+  "text_scan": {
+    "$comment": "comments and string literals removed; whole-word match",
+    "works": [
+      {
+        "work": "AxiomMath/erh-totally-real",
+        "commit": "c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+        "files": 2613,
+        "hits": {
+          "sorry": [],
+          "admit": [],
+          "axiom": [
+            "external.lean:40",
+            "external.lean:60",
+            "external.lean:84"
+          ],
+          "native_decide": [],
+          "unsafe_or_implemented_by": [],
+          "other_kernel_shortcuts": []
+        }
+      },
+      {
+        "work": "AxiomMath/DedekindZetaZeroFree (outside vendor/)",
+        "commit": "15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4",
+        "files": 3870,
+        "hits": {
+          "sorry": [
+            "Challenge/DedekindZetaChallenge.lean:32",
+            "Challenge/DedekindZetaChallenge.lean:41"
+          ],
+          "admit": [],
+          "axiom": [],
+          "native_decide": [],
+          "unsafe_or_implemented_by": [],
+          "other_kernel_shortcuts": []
+        },
+        "note": "the two sorry are the Comparator challenge statements by design; no file of the project imports this module"
+      },
+      {
+        "work": "vendor/class-field-theory in DedekindZetaZeroFree",
+        "commit": "15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4",
+        "files": 1658,
+        "hits": {
+          "sorry": [],
+          "admit": [],
+          "axiom": [],
+          "native_decide": [],
+          "unsafe_or_implemented_by": [],
+          "other_kernel_shortcuts": []
+        }
+      }
+    ],
+    "scan": {
+      "tool": "browser script, files from raw.githubusercontent.com at the pinned commits",
+      "date": "2026-12-02"
+    }
+  },
+  "published_axiom_report": {
+    "by_authors": {
+      "status": "found",
+      "value": "statement only: README says each public theorem depends on the three axioms and the three standard ones; no raw output in the repository",
+      "evidence": null,
+      "source": "README",
+      "checked_on": "2026-12-02"
+    },
+    "by_others": {
+      "status": "found",
+      "value": [
+        {
+          "who": "MJIFmc",
+          "where": "https://github.com/AxiomMath/erh-totally-real/issues/2",
+          "date": "2026-11-30",
+          "result": "[propext, Classical.choice, External.averagedColmez, External.dasguptaKakde, External.dkswDyadicUnits, Quot.sound] for all seven theorems; no sorryAx"
+        }
+      ],
+      "evidence": "reported, not reproduced by us",
+      "source": "issue #2",
+      "checked_on": "2026-12-02"
+    },
+    "standard_axioms": {
+      "status": "found",
+      "value": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "evidence": null,
+      "source": "issue #2; README",
+      "checked_on": "2026-12-02"
+    },
+    "other_axioms": {
+      "status": "found",
+      "value": [
+        "External.averagedColmez",
+        "External.dasguptaKakde",
+        "External.dkswDyadicUnits"
+      ],
+      "evidence": null,
+      "source": "issue #2; README; our text scan",
+      "checked_on": "2026-12-02"
+    }
+  },
+  "independent_checks": {
+    "builds_or_replays": {
+      "status": "found",
+      "value": [
+        {
+          "who": "MJIFmc",
+          "date": "2026-11-30",
+          "result": "lake build LiteratureInputs succeeded at c578e9b1 with the pinned toolchain; 4 h 21 min on 32 cores / 62 GB; one module peaked near 55 GB",
+          "where": "https://github.com/AxiomMath/erh-totally-real/issues/2"
+        }
+      ],
+      "evidence": "reported, not reproduced by us",
+      "source": "issue #2",
+      "checked_on": "2026-12-02"
+    },
+    "other_audits": {
+      "status": "found",
+      "value": [
+        "issue #1: citations checked; documentation inconsistency",
+        "issue #2: build, axiom audit, text scan",
+        "pull request #3 (open): documentation fix and one more lemma"
+      ],
+      "evidence": null,
+      "source": "GitHub",
+      "checked_on": "2026-12-02"
+    },
+    "mihenk_tasks": {
+      "status": "not found",
+      "value": [],
+      "evidence": null,
+      "source": null,
+      "checked_on": "2026-12-02"
+    }
+  },
+  "version_and_licence": {
+    "toolchain": {
+      "status": "found",
+      "value": "leanprover/lean4:v4.36.0; Mathlib fc4f59e5",
+      "evidence": null,
+      "source": "lean-toolchain, lake-manifest.json",
+      "checked_on": "2026-12-02"
+    },
+    "licence": {
+      "status": "found",
+      "value": "Apache-2.0; NOTICE is the one of the GRH readable edition (Copyright 2026 Anthropic, PBC)",
+      "evidence": null,
+      "source": "repository files",
+      "checked_on": "2026-12-02"
+    }
+  },
+  "notes": [
+    {
+      "id": "N1",
+      "text": "docs/averaged-colmez.md says no global axiom asserts AveragedColmez; external.lean:40 declares one. Reported in issue #1, confirmed in issue #2; PR #3 proposes a fix. Our reading agrees."
+    },
+    {
+      "id": "N2",
+      "text": "The repository description says 'three published theorems'; one (DKSW, arXiv:2310.16399v1) is a preprint; no journal version found in a quick search on 2026-12-02. Issue #2 makes the same remark."
+    }
+  ],
+  "sources": [
+    "https://github.com/AxiomMath/erh-totally-real/tree/c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+    "https://github.com/AxiomMath/DedekindZetaZeroFree/tree/15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4",
+    "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+    "https://github.com/AxiomMath/erh-totally-real/issues/1",
+    "https://github.com/AxiomMath/erh-totally-real/issues/2",
+    "https://github.com/AxiomMath/erh-totally-real/pull/3",
+    "https://annals.math.princeton.edu/2018/187-2/p04",
+    "https://arxiv.org/abs/1507.06903",
+    "https://annals.math.princeton.edu/2023/197-1/p05",
+    "https://sites.math.duke.edu/~dasgupta/papers/Brumer-Stark.pdf",
+    "https://arxiv.org/abs/2310.16399v1",
+    "https://rh-polymath.zulipchat.com/#narrow/channel/658554-Extensions-of-the-proof/topic/Hecke.20characters.20over.20totally.20real.20fields/near/644607416"
+  ]
+}

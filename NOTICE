@@ -29,6 +29,12 @@ own terms.
    Used here: values from decls.csv.gz (declaration name, file, line range, in_cone, depth) in the companion
    rows of the claims tables.
 
-4. Expositions (papers, notes, outlines, forum posts)
+4. Lean projects described by Mihenk Cards
+   AxiomMath/erh-totally-real (commit c578e9b1) and AxiomMath/DedekindZetaZeroFree (commit 15f9d0d3), both
+   under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
+   Used here: declaration names, file paths, line numbers and short descriptions in our own words, in
+   domains/lean-math/cards/. No code excerpts.
+
+5. Expositions (papers, notes, outlines, forum posts)
    Each is cited in the task READMEs and tables with its address, version and date. Their statements are
    paraphrased in our own words; no long passages are quoted.

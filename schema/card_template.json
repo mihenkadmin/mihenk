@@ -1,12 +1,16 @@
 {
-  "format": "mihenk-card-v0 (draft)",
-  "$comment": "status is one of: found, not found, not checked (assumption content: not evaluated). A text scan never shows that something compiles.",
+  "format": "mihenk-card-v0",
+  "$comment": "status: found / not found / not checked (assumption content: not evaluated). A text scan never shows that something compiles. Reports by others are attributed and marked 'reported, not reproduced by us'.",
   "target": {
     "work": null,
-    "version": null
+    "url": null,
+    "version": null,
+    "version_date": null,
+    "latest_at_card_date": null
   },
   "card_date": null,
   "card_by": null,
+  "summary": null,
   "claim_and_statement": {
     "human_language_claim": {
       "status": "not checked",
@@ -15,7 +19,14 @@
       "source": null,
       "checked_on": null
     },
-    "formal_statement": {
+    "formal_statements": {
+      "status": "not checked",
+      "value": [],
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "statements_in_base_library_terms": {
       "status": "not checked",
       "value": null,
       "evidence": null,
@@ -46,14 +57,14 @@
   },
   "assumptions": {
     "inventory": {
-      "axiom_count": {
+      "axioms_in_project": {
         "status": "not checked",
-        "value": null,
+        "value": [],
         "evidence": null,
         "source": null,
         "checked_on": null
       },
-      "axiom_statements": {
+      "axioms_in_proof_specific_dependencies": {
         "status": "not checked",
         "value": [],
         "evidence": null,
@@ -67,7 +78,7 @@
         "source": null,
         "checked_on": null
       },
-      "citation_exists": {
+      "cited_work_and_theorem_exist": {
         "status": "not checked",
         "value": [],
         "evidence": null,
@@ -92,68 +103,50 @@
       }
     }
   },
+  "dependencies": [
+    {
+      "name": null,
+      "group": "general | proof-specific",
+      "repository": null,
+      "commit": null,
+      "imported": null,
+      "scanned": null,
+      "note": null
+    }
+  ],
   "text_scan": {
-    "$comment": "project's own files only, comments excluded",
-    "sorry": {
-      "status": "not checked",
-      "value": {
-        "count": null,
-        "locations": []
-      },
-      "evidence": null,
-      "source": null,
-      "checked_on": null
-    },
-    "admit": {
-      "status": "not checked",
-      "value": {
-        "count": null,
-        "locations": []
-      },
-      "evidence": null,
-      "source": null,
-      "checked_on": null
-    },
-    "axiom": {
-      "status": "not checked",
-      "value": {
-        "count": null,
-        "locations": []
-      },
-      "evidence": null,
-      "source": null,
-      "checked_on": null
-    },
-    "native_decide": {
-      "status": "not checked",
-      "value": {
-        "count": null,
-        "locations": []
-      },
-      "evidence": null,
-      "source": null,
-      "checked_on": null
-    },
-    "unsafe_or_implemented_by": {
-      "status": "not checked",
-      "value": {
-        "count": null,
-        "locations": []
-      },
-      "evidence": null,
-      "source": null,
-      "checked_on": null
-    },
+    "$comment": "comments and string literals removed; whole-word match",
+    "works": [
+      {
+        "work": null,
+        "commit": null,
+        "files": null,
+        "hits": {
+          "sorry": [],
+          "admit": [],
+          "axiom": [],
+          "native_decide": [],
+          "unsafe_or_implemented_by": [],
+          "other_kernel_shortcuts": []
+        }
+      }
+    ],
     "scan": {
       "tool": null,
-      "date": null,
-      "version": null
+      "date": null
     }
   },
   "published_axiom_report": {
-    "print_axioms": {
+    "by_authors": {
       "status": "not checked",
       "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "by_others": {
+      "status": "not checked",
+      "value": [],
       "evidence": null,
       "source": null,
       "checked_on": null
@@ -211,5 +204,7 @@
       "source": null,
       "checked_on": null
     }
-  }
+  },
+  "notes": [],
+  "sources": []
 }

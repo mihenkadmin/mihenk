@@ -6,7 +6,7 @@ Human-language mathematics (papers, notes, outlines, forum posts, announcements)
 |---|---|
 | [tasks/](tasks/) | One folder per task, each with `table.csv` and a README. |
 | [benchmark/v0/](benchmark/v0/) | The first trust test for AI auditors, with its results. |
-| [cards/](cards/) | Mihenk Cards for Lean proofs (none yet). |
+| [cards/](cards/) | Mihenk Cards for Lean proofs. |
 
 ## Targets of the first case study
 

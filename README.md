@@ -4,7 +4,7 @@ Mihenk is an open method for auditing the fidelity of human-language claims agai
 
 *Mihenk* is Turkish for touchstone: the dark stone on which gold is rubbed to test its purity. Here the machine-checkable source is the touchstone. The human-language claims about it (papers, announcements, expositions, documentation) are the gold being tested.
 
-Status: **v0.1**, 2026-12-02. One domain (Lean mathematics), one case study, three finished tasks.
+Status: **v0.1.1**, 2026-12-02: v0.1 plus the first Mihenk Card. One domain (Lean mathematics), one case study, three finished tasks, one card.
 
 ## Why
 
@@ -24,7 +24,7 @@ Mihenk does that check in a way anyone can repeat:
 | **Assumption fidelity** | What does the formal source assume (axioms, hypotheses, cited results), and does the text say so? v0 makes an inventory only; whether an assumption matches the cited paper in content is marked "not evaluated". | next |
 | **Exposition fidelity** | Do longer write-ups (papers, notes, AI-generated expositions) describe the code correctly, statement by statement? | **in v0.1** |
 
-A **Mihenk Card** is a one-page summary for each verified source: what it states, what it assumes, what a text scan found, which independent checks exist, and under what version and licence. Every field says *found*, *not found* or *not checked*, with date, version and source. The template is in [schema/](schema/); the first cards come next.
+A **Mihenk Card** is a one-page summary for each verified source: what it states, what it assumes, what a text scan found, which independent checks exist, and under what version and licence. Every field says *found*, *not found* or *not checked*, with date, version and source. The template is in [schema/](schema/). The first card describes [AxiomMath/erh-totally-real](domains/lean-math/cards/axiommath-erh-totally-real-c578e9b1.md), a Lean proof that rests on three axioms, one for each cited theorem.
 
 ## First case study: the Lean proof of RH and GRH
 
@@ -50,22 +50,23 @@ All of it is in [domains/lean-math/](domains/lean-math/).
   | [task-002](domains/lean-math/tasks/task-002-rubinstein-zeta-paper-v2/) | M. Rubinstein, zeta paper, v2 draft, Parts I–II | 130 (64) | 125/130 = 96% | 100% | 0 | 103/125 = 82% |
   | [task-003](domains/lean-math/tasks/task-003-rubinstein-rh-outline-v1.5/) | M. Rubinstein, rh-outline v1.5, Steps 1–4 and 15 | 52 (37) | 51/52 = 98% | 100% | 0 | n/a (compact edition) |
 
-  **Reading the table.** *Fidelity 100%* means that none of the located statements contradicts the code. It does not mean that every statement matches the code word for word: 36 of the 214 located statements are special cases of what the code proves, and many others are equivalent forms; each row says which. The four numbers are defined in [METHOD.md](METHOD.md) and computed by `scripts/mihenk_measure.py`.
+  **Reading the table.** *Fidelity 100%* means that none of the located statements contradicts the code. It does not mean that every statement matches the code word for word: 36 of the 214 located check rows are special cases of what the code proves, and many others are equivalent forms; each row says which. The four numbers are defined in [METHOD.md](METHOD.md) and computed by `scripts/mihenk_measure.py`.
 
   **About the row counts.** The 604 rows are of three kinds:
   - 220 *check rows*: one claim compared with one place in the code. Only these enter the four numbers.
-  - 234 *companion rows*: they record the main-path value of a check's location.
+  - 234 *companion rows*: they record the main-path value of a location, taken from Shore's dataset.
   - 150 rows that are not scored: notes, background facts, rows about the other edition.
 
   535 of the 604 rows point to a place, either a line of code or a record of the main-path dataset. The other 69 have no place by design, for example notes, background facts and `not found` rows.
-- **A checker** (`scripts/check_table.py`, and `scripts/check_table.ps1` for Windows). It re-checks all 535 located rows against the sources and gives PASS, MOVED, CHANGED, FAIL or UNVERIFIED. Each located row carries a fingerprint of its target line, so a moved line is told apart from a changed one.
+- **A checker** (`scripts/check_table.py`, and `scripts/check_table.ps1` for Windows). It re-checks all 535 rows that point to a place and gives PASS, MOVED, CHANGED, FAIL or UNVERIFIED. Each located row carries a fingerprint of its target line, so a moved line is told apart from a changed one.
 - **Benchmark v0**, a trust test for AI auditors: 100 claims, half of them with planted errors, checked blind. See [domains/lean-math/benchmark/v0/](domains/lean-math/benchmark/v0/).
-- **A data format** ([schema/](schema/)) that does not depend on the domain, and a draft Card template.
+- **A data format** ([schema/](schema/)) that does not depend on the domain, and the Card template.
+- **The first Mihenk Card** (added in v0.1.1): [AxiomMath/erh-totally-real](domains/lean-math/cards/axiommath-erh-totally-real-c578e9b1.md).
 - **A way to take part** ([CONTRIBUTING.md](CONTRIBUTING.md)), including a role for mathematicians who do not read Lean.
 
 ## Next
 
-- Mihenk Cards, starting with recent Lean proofs that rely on axioms.
+- More Mihenk Cards for recent Lean proofs that rely on axioms.
 - Statement-fidelity and assumption-fidelity tasks.
 - A harder trust test.
 - A second domain, software documentation against source code and tests ([domains/software-docs/](domains/software-docs/), an idea for now).

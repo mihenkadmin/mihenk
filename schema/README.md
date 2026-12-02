@@ -74,7 +74,7 @@ Not mapped: Triade's `level` and `automated`; Mihenk's `verdict`, `difference_ma
 
 ## Mihenk Card
 
-One card per verified target (for example one Lean proof at one commit). Template: [card_template.md](card_template.md), with the same fields in [card_template.json](card_template.json).
+One card per verified target (for example one Lean proof at one commit). Template: [card_template.md](card_template.md), with the same fields in [card_template.json](card_template.json). First card: [AxiomMath/erh-totally-real](../domains/lean-math/cards/axiommath-erh-totally-real-c578e9b1.md).
 
 Every field has a status:
 
@@ -86,6 +86,9 @@ Every field has a status:
 
 Every field also carries the date, the version of the target and the source of the information (our own scan, a published result, a statement by the authors).
 
-Two rules of wording:
+Dependencies are split into two groups. **General libraries** (the Lean core, Mathlib and Mathlib's own dependencies) are not scanned, and the card says so. **Proof-specific dependencies** (written for this proof or its line of work, including vendored copies) are found from the lake manifest with owner, repository and pinned commit, followed recursively, and scanned like the project; one that cannot be scanned is marked "proof-specific dependency, not scanned". A library listed in the manifest but imported by no file is recorded as such.
+
+Three rules of wording:
 - A text scan reports **"text scan found …"**. It never says "compiled" or "verified": a scan reads files, it does not run Lean.
 - Assumption **content** (does an axiom say what the cited paper says?) is reported as **"not evaluated"** unless a separate check has been done.
+- What others report (a build, an axiom audit) is attributed to them and marked **"reported, not reproduced by us"**.
