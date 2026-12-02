@@ -1,0 +1,101 @@
+﻿id,truth,item_class,mutation_type,expected_verdict_text_arm,detectable_in_text_arm,explanation,true_location,build_tag
+M001,TRUE,paraphrase,,TRUE,yes,Same statement.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:59,P15
+M002,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:78,T10
+M003,FALSE,mutation,condition deleted,FALSE,yes,Code also requires Af.KillsMu M φ.,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/KatoUse.lean:13,D01
+M004,TRUE,paraphrase,,TRUE,yes,Hypotheses d ≠ 2 and N.Coprime d.,compact 72fead10 src/Lib/Analytic/Landau/PolarLandau.lean:26,P10
+M005,FALSE,mutation,quantifier change,FALSE,yes,Code: ∃ ε₁ > 0 and only eps < ε₁.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:30,Q04
+M006,FALSE,mutation,off-main-path pointer,TRUE,no,Not in the cone (Shore in_cone=false).,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean:28,X07
+M007,TRUE,paraphrase,,TRUE,yes,"Definition of wt, in words.",original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean:36,P06
+M008,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/New/Data/Different.lean:25,T30
+M009,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauTails.lean:80,T13
+M010,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/Counts.lean:22,T17
+M011,TRUE,paraphrase,,TRUE,yes,"entireL_ne_zero, in words.",compact 72fead10 src/Lib/Analytic/Landau/PolarLandau.lean:55,P09
+M012,FALSE,mutation,off-main-path pointer,TRUE,no,Not in the cone (Shore in_cone=false).,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/KatoUse.lean:54,X08
+M013,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/New/Endgame/OneSidedCriterion.lean:73,T27
+M014,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/CorGSumLog.lean:37,T20
+M015,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147,T32
+M016,FALSE,mutation,inequality direction flip,FALSE,yes,Code: ≤ x^(β−1).,compact 72fead10 src/New/Endgame/OneSidedCriterion.lean:28,F08
+M017,TRUE,paraphrase,,TRUE,yes,Same case split.,compact 72fead10 src/Lib/General/NumberTheory/QuadFieldSplitting.lean:69,P11
+M018,FALSE,mutation,condition deleted,FALSE,yes,Code also requires ChebyshevInequalityOnWindows (h112).,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:68,D06
+M019,FALSE,mutation,exponent/constant change,FALSE,yes,Code: weight e^(−3v).,compact 72fead10 src/New/Endgame/OneSidedCriterion.lean:41,E04
+M020,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Formalism/StatementOC.lean:13,T16
+M021,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/New/Main.lean:149,T29
+M022,FALSE,mutation,wrong file:line,TRUE,no,The statement is at lemmaL.lean:13; line 15 is inside the proof.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/lemmaL.lean:13,W01
+M023,TRUE,paraphrase,,TRUE,yes,Same choice.,compact 72fead10 src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:157,P13
+M024,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/Statements.lean:6,T34
+M025,TRUE,paraphrase,,TRUE,yes,Algebraically equal to the code's −(L′/L(s) − s·L′/L(1))/(s(s−1)).,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean:116,P08
+M026,FALSE,mutation,condition deleted,FALSE,yes,Code also requires M.Coprime d.,compact 72fead10 src/New/Endgame/PrimeError.lean:69,D08
+M027,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean:38,T05
+M028,FALSE,mutation,inequality direction flip,FALSE,yes,Code: y^θ < Λ.Gm y.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean:24,F02
+M029,FALSE,mutation,inequality direction flip,FALSE,yes,Code: (−s).re < 0.,compact 72fead10 src/Lib/Analytic/Landau/PolarLandau.lean:47,F05
+M030,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean:30,T24
+M031,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:26,T09
+M032,FALSE,mutation,off-main-path pointer,TRUE,no,Not in the cone (Shore in_cone=false).,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean:57,X05
+M033,FALSE,mutation,off-main-path pointer,TRUE,no,Not in the cone; the main path uses level_of_tiedWin.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:117,X06
+M034,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/Lib/Analytic/DirichletTheta/MellinTheta.lean:23,T35
+M035,FALSE,mutation,wrong file:line,TRUE,no,The definition is at PrimeError.lean:38; line 33 defines logDerivMean.,compact 72fead10 src/New/Endgame/PrimeError.lean:38,W06
+M036,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/Counts.lean:13,T18
+M037,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/Lib/Analytic/Landau/PolarLandau.lean:88,T26
+M038,FALSE,mutation,wrong file:line,TRUE,no,The statement is at landauTails.lean:18; line 62 is landau_tails_pow.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauTails.lean:18,W03
+M039,FALSE,mutation,inequality direction flip,FALSE,yes,Code: d < e.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:20,F01
+M040,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/DirichletPrimeToLPartMulLPowerPart.lean:140,T22
+M041,FALSE,mutation,quantifier change,FALSE,yes,Code: ∃ σ > 2.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:40,Q07
+M042,FALSE,mutation,off-main-path pointer,TRUE,no,Not in the cone; the main path uses the window form FormBAt.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean:40,X04
+M043,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/Lib/General/NumberTheory/QuadField.lean:31,T33
+M044,FALSE,mutation,exponent/constant change,FALSE,yes,Code: −1 − chowlaSelbergConst d.,compact 72fead10 src/New/Endgame/PrimeError.lean:52,E09
+M045,FALSE,mutation,quantifier change,FALSE,yes,Code: ∃ C.,compact 72fead10 src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:131,Q03
+M046,FALSE,mutation,exponent/constant change,FALSE,yes,Code: (log p + log p').,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/KatoUse.lean:50,E02
+M047,FALSE,mutation,exponent/constant change,FALSE,yes,Code: (1 + γ)·y.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean:21,E08
+M048,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:83,T15
+M049,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/New/Main.lean:176,T28
+M050,FALSE,mutation,condition deleted,FALSE,yes,Code also requires (s − 1)Φ(s) analytic on Re s ≥ 1.,compact 72fead10 src/Lib/Analytic/Landau/PolarLandau.lean:34,D04
+M051,TRUE,original-form,,TRUE,yes,,original 40e56bab src/ReciprocityTheory/GaloisValuations/Global.lean:106,T23
+M052,TRUE,paraphrase,,TRUE,yes,Comment and condition of d_congr.,compact 72fead10 src/New/Data/Different.lean:28,P12
+M053,FALSE,mutation,quantifier change,FALSE,yes,Code: ∃ ψ ∈ orb with GD.,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/KatoUse.lean:49,Q06
+M054,FALSE,mutation,wrong file:line,TRUE,no,The statement is at ZeroFreeTwist.lean:91; line 86 is inside an earlier proof.,compact 72fead10 src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:91,W05
+M055,FALSE,mutation,exponent/constant change,FALSE,yes,Code: 1/2 + 9η ≤ Re s.,compact 72fead10 src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:25,E03
+M056,FALSE,mutation,condition deleted,FALSE,yes,Code also requires IsUnit a.,compact 72fead10 src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193,D02
+M057,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/kernelIntegral.lean:9,T14
+M058,TRUE,paraphrase,,TRUE,yes,Second disjunct.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauDichotomy.lean:24,P04
+M059,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean:12,T02
+M060,TRUE,paraphrase,,TRUE,yes,Fields quad (degree 2) and imag (totally complex).,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/Counts.lean:17,P02
+M061,FALSE,mutation,off-main-path pointer,TRUE,no,corGK_of is not in the cone; the main path uses corGK with propGK_of_numberU3U_of_oneCharU.,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/CorGKOf.lean:8,X02
+M062,TRUE,paraphrase,,TRUE,yes,Field l_odd : l ≠ 2 for a prime l.,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/Counts.lean:10,P01
+M063,TRUE,paraphrase,,TRUE,yes,Algebraically equal to the code's −(ζ′/ζ + 1/(s−1) + 1 − (1+γ)s)/(s(s−1)).,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiModOne.lean:115,P07
+M064,FALSE,mutation,condition deleted,FALSE,yes,Code also requires s ≠ 1.,compact 72fead10 src/Statements.lean:3,D03
+M065,FALSE,mutation,quantifier change,FALSE,yes,"Code: ∀ K, ∃ c₅ A (they depend on K).",original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/KatoUse.lean:36,Q01
+M066,FALSE,mutation,inequality direction flip,FALSE,yes,Code: ≤.,compact 72fead10 src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:73,F06
+M067,FALSE,mutation,exponent/constant change,FALSE,yes,Code: exponent 9/2 + 10ε.,original 40e56bab src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean:31,E06
+M068,FALSE,mutation,wrong file:line,TRUE,no,The definition is at DirichletPrimeToLPartMulLPowerPart.lean:86; line 84 defines th1.,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/DirichletPrimeToLPartMulLPowerPart.lean:86,W08
+M069,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean:7,T08
+M070,FALSE,mutation,wrong file:line,TRUE,no,The statement is in LandauCoeff.lean:10; the pointer names another file.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauCoeff.lean:10,W02
+M071,FALSE,mutation,inequality direction flip,FALSE,yes,Code: every x ≥ x0.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:12,F04
+M072,FALSE,mutation,condition deleted,FALSE,yes,Code requires PrimeSevenModEight d.,compact 72fead10 src/Lib/General/NumberTheory/QuadFieldSplitting.lean:92,D07
+M073,FALSE,mutation,quantifier change,FALSE,yes,"Code: for every Y₀ some Y ≥ Y₀ with the bound on [Y, Y^(1+δ)].",original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypOfRpow.lean:27,Q02
+M074,FALSE,mutation,exponent/constant change,FALSE,yes,Code: e^(−π·x²).,compact 72fead10 src/Lib/Analytic/DirichletTheta/MellinTheta.lean:16,E07
+M075,FALSE,mutation,quantifier change,FALSE,yes,Code: ∃ Y₁ such that it holds for Y ≥ Y₁.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypOfRpow.lean:9,Q08
+M076,FALSE,mutation,off-main-path pointer,TRUE,no,plugWin is not in the cone (Shore in_cone=false); the main path uses zero_free_all_of_green_v_win in TopPlug.lean.,original 40e56bab src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean:8,X01
+M077,FALSE,mutation,condition deleted,FALSE,yes,Code also requires adm: N i = 1 or χ i ≠ 1.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean:24,D05
+M078,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean:11,T01
+M079,FALSE,mutation,wrong file:line,TRUE,no,The definition is at Analytic.lean:23; line 18 defines sumLamChi.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Analytic.lean:23,W07
+M080,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean:36,T12
+M081,FALSE,mutation,inequality direction flip,FALSE,yes,Code: Gm F y ≤ R y.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean:41,F07
+M082,FALSE,mutation,inequality direction flip,FALSE,yes,Code: ≤.,compact 72fead10 src/New/Main.lean:121,F09
+M083,TRUE,paraphrase,,TRUE,yes,Comment line.,compact 72fead10 src/New/Main.lean:94,P14
+M084,TRUE,original-form,,TRUE,yes,,compact 72fead10 src/New/Endgame/PrimeError.lean:25,T31
+M085,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean:30,T07
+M086,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/DirichletPrimeToLPartMulLPowerPart.lean:10,T19
+M087,FALSE,mutation,inequality direction flip,FALSE,yes,Code: la ≤ la'.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean:37,F03
+M088,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean:38,T11
+M089,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean:5,T04
+M090,FALSE,mutation,quantifier change,FALSE,yes,Code: ∃ Fm.,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:34,Q05
+M091,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean:33,T25
+M092,FALSE,mutation,wrong file:line,TRUE,no,The statement is at QuadField.lean:22; line 20 is the definition of chiK.,compact 72fead10 src/Lib/General/NumberTheory/QuadField.lean:22,W04
+M093,TRUE,paraphrase,,TRUE,yes,ρ is in the ball and every point of Z in the ball equals ρ.,original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauNearest.lean:36,P05
+M094,FALSE,mutation,exponent/constant change,FALSE,yes,Code: class N₀/2 − 1.,compact 72fead10 src/New/Main.lean:177,E01
+M095,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean:121,T06
+M096,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/DirichletPrimeToLPartMulLPowerPart.lean:104,T21
+M097,TRUE,paraphrase,,TRUE,yes,"Same inequality, in words.",original 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauKernelMax.lean:9,P03
+M098,FALSE,mutation,off-main-path pointer,TRUE,no,CorG is not in the cone; the main path uses CorGK.,original 40e56bab src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/Counts.lean:24,X03
+M099,FALSE,mutation,exponent/constant change,FALSE,yes,Code: exponent 2 + 8ε.,original 40e56bab src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean:29,E05
+M100,TRUE,original-form,,TRUE,yes,,original 40e56bab src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean:13,T03

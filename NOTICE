@@ -1,0 +1,34 @@
+Mihenk
+Copyright 2026 Cengiz Yıldırım
+Documents and data: CC BY 4.0. Scripts: MIT. See LICENSE.md.
+
+This repository contains short excerpts of, and references to, the following third-party works. They keep their
+own terms.
+
+1. GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (compact edition)
+   Repository lsernau/grh-lean, folder grh-compact, commit 72fead10.
+   Copyright 2026 Anthropic, PBC. Licensed under the Apache License, Version 2.0; a copy of the licence, taken
+   from that repository, is in LICENSES/Apache-2.0.txt.
+   Its NOTICE file states that it is a rewriting of Levent Alpöge's Lean proof, and that src/Statements.lean
+   and the names and types of the five theorems in src/Main.lean are taken from that proof unchanged.
+   Used here: single-line search texts (column `needle`) in the claims tables, and the code excerpts of the 34
+   compact-edition items in domains/lean-math/benchmark/v0/mutasyon_v0_set.csv (column `lean_text`). The excerpts
+   are unchanged.
+
+2. Original archive of the Lean proof of RH and GRH
+   Repository leanprover-community/riemann-hypothesis, branch original,
+   commit 40e56bab026552e089d7afcfeff08d2defb9c005.
+   No licence file at this commit.
+   Used here: only short single-line search texts (column `needle`), declaration names, file paths and line
+   numbers, and SHA-256 fingerprints. No multi-line excerpts. The benchmark's original-archive excerpts were
+   removed; scripts/benchmark_v0_fill_excerpts.py restores them from the user's own clone.
+
+3. rh-proof-dependencies, dataset v0.2.1, by James Shore
+   https://github.com/james-shore/rh-proof-dependencies
+   CC0 1.0 Universal (public domain dedication).
+   Used here: values from decls.csv.gz (declaration name, file, line range, in_cone, depth) in the companion
+   rows of the claims tables.
+
+4. Expositions (papers, notes, outlines, forum posts)
+   Each is cited in the task READMEs and tables with its address, version and date. Their statements are
+   paraphrased in our own words; no long passages are quoted.

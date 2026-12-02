@@ -1,0 +1,215 @@
+{
+  "format": "mihenk-card-v0 (draft)",
+  "$comment": "status is one of: found, not found, not checked (assumption content: not evaluated). A text scan never shows that something compiles.",
+  "target": {
+    "work": null,
+    "version": null
+  },
+  "card_date": null,
+  "card_by": null,
+  "claim_and_statement": {
+    "human_language_claim": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "formal_statement": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "statement_fidelity": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "comparator_setup": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "comparator_run": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    }
+  },
+  "assumptions": {
+    "inventory": {
+      "axiom_count": {
+        "status": "not checked",
+        "value": null,
+        "evidence": null,
+        "source": null,
+        "checked_on": null
+      },
+      "axiom_statements": {
+        "status": "not checked",
+        "value": [],
+        "evidence": null,
+        "source": null,
+        "checked_on": null
+      },
+      "citations": {
+        "status": "not checked",
+        "value": [],
+        "evidence": null,
+        "source": null,
+        "checked_on": null
+      },
+      "citation_exists": {
+        "status": "not checked",
+        "value": [],
+        "evidence": null,
+        "source": null,
+        "checked_on": null
+      }
+    },
+    "content": {
+      "matches_cited_theorem": {
+        "status": "not evaluated",
+        "value": null,
+        "evidence": null,
+        "source": null,
+        "checked_on": null
+      },
+      "evaluations_by_others": {
+        "status": "not checked",
+        "value": [],
+        "evidence": null,
+        "source": null,
+        "checked_on": null
+      }
+    }
+  },
+  "text_scan": {
+    "$comment": "project's own files only, comments excluded",
+    "sorry": {
+      "status": "not checked",
+      "value": {
+        "count": null,
+        "locations": []
+      },
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "admit": {
+      "status": "not checked",
+      "value": {
+        "count": null,
+        "locations": []
+      },
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "axiom": {
+      "status": "not checked",
+      "value": {
+        "count": null,
+        "locations": []
+      },
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "native_decide": {
+      "status": "not checked",
+      "value": {
+        "count": null,
+        "locations": []
+      },
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "unsafe_or_implemented_by": {
+      "status": "not checked",
+      "value": {
+        "count": null,
+        "locations": []
+      },
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "scan": {
+      "tool": null,
+      "date": null,
+      "version": null
+    }
+  },
+  "published_axiom_report": {
+    "print_axioms": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "standard_axioms": {
+      "status": "not checked",
+      "value": [],
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "other_axioms": {
+      "status": "not checked",
+      "value": [],
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    }
+  },
+  "independent_checks": {
+    "builds_or_replays": {
+      "status": "not checked",
+      "value": [],
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "other_audits": {
+      "status": "not checked",
+      "value": [],
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "mihenk_tasks": {
+      "status": "not checked",
+      "value": [],
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    }
+  },
+  "version_and_licence": {
+    "toolchain": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    },
+    "licence": {
+      "status": "not checked",
+      "value": null,
+      "evidence": null,
+      "source": null,
+      "checked_on": null
+    }
+  }
+}

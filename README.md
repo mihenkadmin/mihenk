@@ -1,0 +1,128 @@
+# Mihenk
+
+Mihenk is an open method for auditing the fidelity of human-language claims against machine-checkable sources (formal proofs, source code, tests).
+
+*Mihenk* is Turkish for touchstone: the dark stone on which gold is rubbed to test its purity. Here the machine-checkable source is the touchstone. The human-language claims about it (papers, announcements, expositions, documentation) are the gold being tested.
+
+Status: **v0.1**, 2026-12-02. One domain (Lean mathematics), one case study, three finished tasks.
+
+## Why
+
+A formal proof is trusted because a machine checks it. People, however, read the human text: the theorem as stated in an announcement, a paper's summary of a lemma, an AI-written exposition. No machine checks that this text says what the code proves.
+
+Mihenk does that check in a way anyone can repeat:
+- every claim that has a counterpart in the source is linked to its exact location (file, line, commit); a claim without one is marked as such (for example `not found`);
+- the verdict for each claim uses a fixed set of categories;
+- a script re-checks every location and reports when the source has moved or changed;
+- the reliability of the auditor is measured, not assumed.
+
+## Three task types
+
+| Task type | Question | Status |
+|---|---|---|
+| **Statement fidelity** | Does a human-written statement of a main result say exactly what the formal statement proves? | next |
+| **Assumption fidelity** | What does the formal source assume (axioms, hypotheses, cited results), and does the text say so? v0 makes an inventory only; whether an assumption matches the cited paper in content is marked "not evaluated". | next |
+| **Exposition fidelity** | Do longer write-ups (papers, notes, AI-generated expositions) describe the code correctly, statement by statement? | **in v0.1** |
+
+A **Mihenk Card** is a one-page summary for each verified source: what it states, what it assumes, what a text scan found, which independent checks exist, and under what version and licence. Every field says *found*, *not found* or *not checked*, with date, version and source. The template is in [schema/](schema/); the first cards come next.
+
+## First case study: the Lean proof of RH and GRH
+
+The first case study is the Lean 4 proof of the Riemann Hypothesis and of GRH for Dirichlet L-functions announced by Levent Alpöge ([remark.pdf](https://alpo.ge/remark.pdf)). The expositions written about it (notes, papers, outlines, forum posts, several of them AI-assisted) are checked statement by statement against the code.
+
+| Source | Version |
+|---|---|
+| Original archive: `leanprover-community/riemann-hypothesis`, branch `original` | `40e56bab026552e089d7afcfeff08d2defb9c005` |
+| Compact edition: `lsernau/grh-lean`, folder `grh-compact` | `72fead10` |
+| Main-path data: James Shore, [rh-proof-dependencies](https://github.com/james-shore/rh-proof-dependencies), `decls.csv.gz` | v0.2.1 |
+
+"Main path" means: used by the kernel proof terms of the five main theorems (Shore's column `in_cone`).
+
+## In v0.1
+
+All of it is in [domains/lean-math/](domains/lean-math/).
+
+- **Three exposition-fidelity tasks**, 604 rows in total:
+
+  | Task | Exposition | Check rows (statements) | Coverage | Fidelity | Mismatches | Main-path share |
+  |---|---|---|---|---|---|---|
+  | [task-001](domains/lean-math/tasks/task-001-window-step/) | One proof step (the Landau-type window step) in five expositions | 38 (33) | 100% | 100% | 0 | 27/27 |
+  | [task-002](domains/lean-math/tasks/task-002-rubinstein-zeta-paper-v2/) | M. Rubinstein, zeta paper, v2 draft, Parts I–II | 130 (64) | 125/130 = 96% | 100% | 0 | 103/125 = 82% |
+  | [task-003](domains/lean-math/tasks/task-003-rubinstein-rh-outline-v1.5/) | M. Rubinstein, rh-outline v1.5, Steps 1–4 and 15 | 52 (37) | 51/52 = 98% | 100% | 0 | n/a (compact edition) |
+
+  **Reading the table.** *Fidelity 100%* means that none of the located statements contradicts the code. It does not mean that every statement matches the code word for word: 36 of the 214 located statements are special cases of what the code proves, and many others are equivalent forms; each row says which. The four numbers are defined in [METHOD.md](METHOD.md) and computed by `scripts/mihenk_measure.py`.
+
+  **About the row counts.** The 604 rows are of three kinds:
+  - 220 *check rows*: one claim compared with one place in the code. Only these enter the four numbers.
+  - 234 *companion rows*: they record the main-path value of a check's location.
+  - 150 rows that are not scored: notes, background facts, rows about the other edition.
+
+  535 of the 604 rows point to a place, either a line of code or a record of the main-path dataset. The other 69 have no place by design, for example notes, background facts and `not found` rows.
+- **A checker** (`scripts/check_table.py`, and `scripts/check_table.ps1` for Windows). It re-checks all 535 located rows against the sources and gives PASS, MOVED, CHANGED, FAIL or UNVERIFIED. Each located row carries a fingerprint of its target line, so a moved line is told apart from a changed one.
+- **Benchmark v0**, a trust test for AI auditors: 100 claims, half of them with planted errors, checked blind. See [domains/lean-math/benchmark/v0/](domains/lean-math/benchmark/v0/).
+- **A data format** ([schema/](schema/)) that does not depend on the domain, and a draft Card template.
+- **A way to take part** ([CONTRIBUTING.md](CONTRIBUTING.md)), including a role for mathematicians who do not read Lean.
+
+## Next
+
+- Mihenk Cards, starting with recent Lean proofs that rely on axioms.
+- Statement-fidelity and assumption-fidelity tasks.
+- A harder trust test.
+- A second domain, software documentation against source code and tests ([domains/software-docs/](domains/software-docs/), an idea for now).
+- v0.2: a "mathematician mode" site that shows each statement and each difference in mathematical language, with the code details second. The columns `statement_math` and `difference_math` in the new format are its data.
+
+## How far to trust this
+
+Every verdict in v0.1 was produced by an AI auditor (Claude, by Anthropic), directed and reviewed by one person. There has been no outside review. Trust rests on three things, all of which you can check yourself:
+
+1. **Locations are mechanical.** The checker confirms every file:line and every main-path value from the sources. You do not need to trust our reading to confirm *where* a claim points.
+2. **Verdicts are open.** Every row says what was compared and why the category was chosen. If you think a verdict is wrong, open a "Review a verdict" issue.
+3. **The auditor was tested.** In benchmark v0 the AI auditor caught every planted error and raised no false alarms when it was given the code. That is the ceiling: v0 is too easy to tell good auditors from better ones. Its main lesson is that checking a claim is easy once the right place in the code is known, and that the real difficulty is finding that place. The test has a further weakness: its items and its key were written with Claude, the same model family as the auditor it tested. A harder test is in preparation.
+
+## Running the scripts
+
+Put this folder next to the sources:
+
+```
+any-folder/
+  mihenk/
+  riemann-original/              git clone --branch original https://github.com/leanprover-community/riemann-hypothesis riemann-original
+                                 git -C riemann-original checkout 40e56bab026552e089d7afcfeff08d2defb9c005
+  grh-compact/grh-compact/       git clone https://github.com/lsernau/grh-lean grh-compact
+                                 git -C grh-compact checkout 72fead10
+  shore/decls.csv.gz             release asset of tag v0.2.1 of james-shore/rh-proof-dependencies
+                                 (sha256 bdfeae289f2db8b279816439049f26ba69ec993af2bab3b30d53340fe02493b9)
+```
+
+Then, from the `mihenk` folder:
+
+```
+python3 scripts/check_table.py --quiet          # all tasks; or --csv <table>
+python3 scripts/mihenk_measure.py               # the four numbers
+```
+
+On Windows without Python:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 -Quiet
+```
+
+Other paths can be given with `--root original=<dir>` (Python) or `-Original <dir>` (PowerShell). All scripts only read the sources.
+
+## Data format
+
+The format is open and documented, and anyone may use it. It is described in [schema/README.md](schema/README.md). Its columns map onto those of Triade Labs' `verify/claims.csv` ([grh-structural-analysis](https://github.com/Triade-Labs/grh-structural-analysis)), so that the tables of the two projects can be compared row by row. The v0.1 tables are in the earlier "legacy v0" layout, which the checker also reads.
+
+## Contributions to other projects
+
+- **Field-level main-path check.** Shore's `cone-decls` list names structures but not their fields, so it cannot say whether a field such as `Ranks.k_even` is on the main path. We used Shore's constants file (`constants.csv.gz`) to check fields one by one. Triade Labs adopted this method into its [METHOD.md §4](https://github.com/Triade-Labs/grh-structural-analysis/blob/827af4887708e014bb7756b8f56d74a5140506e1/METHOD.md#4-known-limits). Discussion on the G.R.H. Polymath Zulip: [report](https://rh-polymath.zulipchat.com/#narrow/channel/658828-overall-structure/topic/An.20outline.20of.20the.20shorter.20lean.20proof/near/644522390), [confirmation by Triade Labs](https://rh-polymath.zulipchat.com/#narrow/channel/658828-overall-structure/topic/An.20outline.20of.20the.20shorter.20lean.20proof/near/644547440).
+
+## Authorship and licences
+
+Mihenk is AI-assisted and human-directed. The checks, tables and scripts were produced with Claude (Anthropic). The method, the decisions and the review are by **Cengiz Yıldırım** (GitHub [mihenkadmin](https://github.com/mihenkadmin); [G.R.H. Polymath Zulip](https://rh-polymath.zulipchat.com/#user/1244689)).
+
+- Documents and data: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- Scripts: [MIT](LICENSES/MIT.txt).
+- Short excerpts from the sources keep their own terms. See [LICENSE.md](LICENSE.md) and [NOTICE](NOTICE).
+
+Issues and pull requests are welcome. Whether a contribution is accepted is at the maintainer's discretion; see [CONTRIBUTING.md](CONTRIBUTING.md).

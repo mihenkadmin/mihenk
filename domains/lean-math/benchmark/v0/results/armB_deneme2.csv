@@ -1,0 +1,101 @@
+id,verdict,reason
+M001,TRUE,Signature and pointer match: for any C and positive δ and ε₁ some ε with 0 < ε < ε₁ and C·ε ≤ δ.
+M002,TRUE,Line 78 applies hB (FormBAt la) with θ = 1/2 + min(s.re − 1/2; 1/2)/2 exactly as stated.
+M003,FALSE,Omitted hypothesis: KatoUse also requires Af.KillsMu M φ; the claim of no further condition on φ is wrong.
+M004,TRUE,quadTwist_ne_one at line 26: d prime (variable) with d ≠ 2 and N.Coprime d gives quadTwist χ d ≠ 1.
+M005,FALSE,Wrong quantifier range: eps is bounded above by ε₁ (eps < ε₁); not every eps > 0.
+M006,FALSE,Main-path defect: Formalism.HC.Level.LandauWin has in_cone = false in Shore; content and pointer are correct.
+M007,TRUE,wt gives 1 when Λ.psK = some ψ and (3o + 1)⁻¹ otherwise; pointer line 36 correct.
+M008,TRUE,Field dvd_N₀ : 18480 ∣ N₀ at line 25.
+M009,TRUE,Statement matches landau_tails at line 80; Deduction.landau_tails has in_cone = true.
+M010,TRUE,Field gen : ¬ l - 1 ∣ 2 * e at line 22; parses as ¬((l − 1) ∣ 2e).
+M011,TRUE,entireL_ne_zero (hs : 1 ≤ s.re) : entireL χ s ≠ 0 at line 55.
+M012,FALSE,Main-path defect: UpperTheory.V.U3.OneChar has in_cone = false in Shore; content and pointer are correct.
+M013,TRUE,Statement matches IsPolar.exists_window_sub_mul_le at line 73.
+M014,TRUE,corGK : PropGK → CorGK at line 37; in_cone = true in Shore.
+M015,TRUE,Statement matches zero_density_quadTwist at line 147 (d ∈ Ioc 0 x; prime; d % 8 = 7; coprime; zero condition; O(x^(1−η/2))).
+M016,FALSE,Inequality reversed: hypothesis is primeError d M x ≤ x^(β−1); not ≥.
+M017,TRUE,chiK_cases at line 69 states exactly the two alternatives given.
+M018,FALSE,Omitted hypothesis: level_of_tiedWin also needs h112 : ChebyshevInequalityOnWindows.
+M019,FALSE,Wrong exponent: the integrand is v^k·e^(−3v)·E(v); not e^(−2v).
+M020,TRUE,Gz x := Sz x − x·log x + (1 + γ)·x at line 13.
+M021,TRUE,Statement matches eventually_primeError_le_rpow at line 149.
+M022,FALSE,Pointer defect: lemmaL starts at line 13; line 15 is 'intro i s hs hzero'.
+M023,TRUE,Line 157 obtains T > 0 with T ^ 2 = M * x.
+M024,TRUE,Definition at line 6 matches the statement.
+M025,TRUE,Code RHS −(L′/L(s) − s·L′/L(1))/(s(s−1)) equals the stated expression; pointer correct.
+M026,FALSE,Omitted hypotheses: isPolar_primeError also requires M.Coprime d (and d prime).
+M027,TRUE,Gm definition matches at line 38; Formalism.HC.Level.Gm has in_cone = true.
+M028,FALSE,Inequality reversed: LandauWinAt asserts y^θ < Λ.Gm y; not Λ.Gm y < y^θ.
+M029,FALSE,Wrong hypothesis: laplace_pow assumes (−s).re < 0; not > 0.
+M030,TRUE,Line 30 requires √(x·δ₁) ≤ m ≤ 2·√(x·δ₁).
+M031,TRUE,Definition at line 26 matches the statement.
+M032,FALSE,Main-path defect: Deduction.ZeroFreeAbove has in_cone = false in Shore; content and pointer are correct.
+M033,FALSE,Main-path defect: Formalism.HC.level_of_tiedAll has in_cone = false in Shore; content and pointer are correct.
+M034,TRUE,thetaTailIntegral j c r := ∫ t in Ioi r of ‖gaussianTheta j c t‖ / √t at line 23.
+M035,FALSE,Pointer defect: line 33 is def logDerivMean; primeError starts at line 38.
+M036,TRUE,Field N_even : Even N at line 13.
+M037,TRUE,Statement matches IsPolar.landau at line 88.
+M038,FALSE,Pointer defect: landau_tails_chernoff starts at line 18; line 62 is landau_tails_pow.
+M039,FALSE,Wrong hypothesis: code assumes d < e; not e < d.
+M040,TRUE,orb is the finite set of ψ with ψ.toUnitHom.ker = H; pointer line 140 correct.
+M041,FALSE,Wrong quantifier: landau_window_key gives ∃ σ > 2; not every σ > 2.
+M042,FALSE,Main-path defect: Formalism.HC.Level.ChebyshevGrowthImpliesZeroFree has in_cone = false in Shore.
+M043,TRUE,entireL := ite (χ = 1) LFunctionTrivChar₁ N χ.LFunction at line 31.
+M044,FALSE,Wrong sign: the real part equals −1 − chowlaSelbergConst d; not 1 − chowlaSelbergConst d.
+M045,FALSE,Wrong quantifier: the lemma gives ∃ C; not every constant C.
+M046,FALSE,Wrong expression: the bound has (log p + log p'); not log p · log p'.
+M047,FALSE,Wrong sign: G y has (1 + γ)·y; not (1 − γ)·y.
+M048,TRUE,Statement matches landau_window at line 83.
+M049,TRUE,Line 176: set ε := (ρ.re ⊓ 1 − 2⁻¹) / 51.
+M050,FALSE,Omitted condition: IsPolar also requires (s − 1)Φ(s) analytic on Re s ≥ 1; 'asks only' is wrong.
+M051,TRUE,cycMod is Units.map of toZModPow r composed with cycZ; pointer line 106 correct.
+M052,TRUE,Field d_congr : N₀ ∣ 2(d + 1) ∧ ¬N₀ ∣ d + 1 at line 28.
+M053,FALSE,Wrong quantifier: CorGK assumes some ψ ∈ orb (c l) H satisfies GD; not every ψ.
+M054,FALSE,Pointer defect: sum_sq_gaussianTheta_jacobiSym_le starts at line 91; line 86 is a rw step in another proof.
+M055,FALSE,Wrong constant: the hypothesis is 1/2 + 9η ≤ Re s; not 1/2 + 8η.
+M056,FALSE,Omitted hypothesis: the lemma also requires IsUnit a.
+M057,TRUE,kernel_integral at line 9 matches the statement.
+M058,TRUE,The second disjunct of landau_dichotomy has a real β with (β : ℂ) ∈ Z and θ < β.
+M059,TRUE,Line 14 calls zeroFreeAll_of_topG with la := 3/2; zero_free_all_of_green_v_win has in_cone = true.
+M060,TRUE,Fields quad (finrank ℚ K = 2) and imag (IsTotallyComplex K) make K imaginary quadratic; pointer line 17 correct.
+M061,FALSE,Main-path defect: UpperTheory.V.U3.corGK_of has in_cone = false in Shore; content and pointer are correct.
+M062,TRUE,l is prime with field l_odd : l ≠ 2; pointer line 10 correct.
+M063,TRUE,Code RHS simplifies algebraically to −(ζ′/ζ)/(s(s−1)) − 1/(s−1)² + (1+γ)/(s−1); pointer correct.
+M064,FALSE,Omitted hypothesis: the definition also assumes s ≠ 1; the claim of no other condition is wrong.
+M065,FALSE,Wrong quantifier order: ∀ K ∃ c₅ A; the constants may depend on K.
+M066,FALSE,Inequality reversed: the lemma bounds the norm by ≤ 2√m(1 + log m); not ≥.
+M067,FALSE,Wrong exponent: RankVal uses x^(9/2 + 10ε) for k; not 12ε.
+M068,FALSE,Pointer defect: line 84 is def th1; chiP is at line 86.
+M069,TRUE,HasWindows definition at line 7 matches the statement.
+M070,FALSE,Pointer defect: line 10 of LandauNearest.lean is landau_nearest_equi; landau_coeff is not in that file.
+M071,FALSE,Inequality reversed: WinAll means every x ≥ x0 lies in the window set; not x ≤ x0.
+M072,FALSE,Omitted hypothesis: the lemma requires [PrimeSevenModEight d] and Fact (d % 4 = 3).
+M073,FALSE,Wrong hypothesis: it assumes bounds on windows [Y; Y^(1+δ)] for arbitrarily large Y; not an eventual bound.
+M074,FALSE,Wrong constant: gaussianMonomial uses e^(−π·x²); not e^(−2π·x²).
+M075,FALSE,Wrong quantifier: the bound holds for Y ≥ some Y₁ (with 1 ≤ Y); not for every Y ≥ 1.
+M076,FALSE,Main-path defect: UpperTheory.Top.plugWin has in_cone = false in Shore.
+M077,FALSE,Omitted field: CharFamily also requires adm : N i = 1 ∨ χ i ≠ 1.
+M078,TRUE,Statement matches zeroFree_of_rpow_window at line 11; in_cone = true.
+M079,FALSE,Pointer defect: line 18 is def sumLamChi; gChi starts at line 23.
+M080,TRUE,Gm F y := ∑ i of F.a i · Re(Gchi (F.χ i) y) at line 36.
+M081,FALSE,Inequality reversed: WindowHyp requires Gm F y ≤ R y; not R y ≤ Gm F y.
+M082,FALSE,Inequality reversed: star_inequality states m·remainder ≤ logB²·budget.
+M083,TRUE,Line 94 comment says m lies in [√x; 2√x].
+M084,TRUE,lambdaClass ν := residueClass M 1 ν · (1 − chiK d ν) at line 25.
+M085,TRUE,FormBAt definition at line 30 matches; Formalism.HC.Level.FormBAt has in_cone = true.
+M086,TRUE,Coef has a ℤ_l-subalgebra O of PadicAlgCl l with DVR and Module.Finite fields.
+M087,FALSE,Direction reversed: FormBAt.mono needs la ≤ la'; not la' ≤ la.
+M088,TRUE,ZeroFree definition at line 38 matches the statement.
+M089,TRUE,imprimitive at line 5 matches the statement.
+M090,FALSE,Wrong quantifier: TiedAll asks for some family Fm with EFamC; WinAll and the inequality; not every family.
+M091,TRUE,FormB := ∀ la > 1 FormBAt la at line 33.
+M092,FALSE,Pointer defect: line 20 is def chiK; chiK_eq_legendreSym is at line 22.
+M093,TRUE,landau_nearest gives γ; ρ ∈ Z and r ≤ D with ρ the unique point of Z in the r-ball about σ + iγ.
+M094,FALSE,Wrong class: the comment says N₀/2 − 1; not N₀/2 + 1.
+M095,TRUE,Level.cyc ψ := Level.ofSub (zpowers ψ.χ) at line 121; in_cone = true.
+M096,TRUE,PsiEven e ψ := ψ(−1) = (−1)^e at line 104.
+M097,TRUE,landau_kernel_max gives u^k·e^(−au)/k! ≤ 1/a^k for a > 0 and u ≥ 0.
+M098,FALSE,Main-path defect: UpperTheory.V.HV.CorG has in_cone = false in Shore; content and pointer are correct.
+M099,FALSE,Wrong exponent: RankVal uses x^(2 + 8ε) for n; not 6ε.
+M100,TRUE,Definition at line 13 matches; UpperTheory.EveryCharacter has in_cone = true.

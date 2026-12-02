@@ -1,0 +1,53 @@
+# task-001: the window step in five expositions
+
+**Type:** exposition fidelity. **Checked:** 2026-11-29. **Auditor:** Claude (Anthropic), directed by Cengiz Yıldırım. **Layout:** legacy v0, with extra columns.
+
+One proof step, the Landau-type **window step**, is stated in five different expositions. This task links all five to the Lean code, which serves as their common coordinate system. Each row shows how a source's version of the step differs from the code: the window, the exponent, the sign condition, the treatment of the pole at s = 1.
+
+## Result
+
+| Source | Check rows | Located | Mismatches | Main-path share |
+|---|---|---|---|---|
+| Z: Zhang | 15 | 15 | 0 | 15/15 |
+| R: Rubinstein, zeta paper | 7 | 7 | 0 | 7/7 |
+| O: Rubinstein, rh-outline | 4 | 4 | 0 | n/a (compact) |
+| T: Tao | 5 | 5 | 0 | 5/5 |
+| N: Naskręcki | 7 | 7 | 0 | n/a (compact) |
+| **all** | **38 (33 statements)** | **38** | **0** | **27/27** |
+
+Verdicts: 16 `same`, 16 `equivalent`, 2 `equivalent (inside another statement)`, 4 `special case`. Not scored: 4 `different route (stated by the text)`, 8 notes and 12 hub rows, plus 41 Shore companion rows.
+
+Computed with `python3 scripts/mihenk_measure.py --csv domains/lean-math/tasks/task-001-window-step/table.csv --by-prefix`.
+
+## The hub
+
+The window step is not the same lemma in the two editions, so the hub has three parts:
+
+- **M1o (original): Landau criterion on windows.** `Deduction.zeroFree_of_rpow_window` (`.../LandauTheorems/ZeroFreeOfRpowWindow.lean:11`) gives the conclusion from an upper bound `Gm F y ≤ C y^θ` on windows `[Y, Y^(1+δ)]`, with Y arbitrarily large. On the main path, `la = 1 + δ = 3/2` (`.../ThirdPlaceSeries/TopPlug.lean:14`).
+- **M1c (compact): Landau criterion without windows.** `IsPolar.landau` (`src/Lib/Analytic/Landau/PolarLandau.lean:88`) uses an eventual bound together with nonnegative residues on the real axis. It is applied in `entireL_ne_zero_of_primeError_le` (`src/New/Endgame/OneSidedCriterion.lean:28`).
+- **M2 (compact): a window lemma that chooses the scale.** `IsPolar.exists_window_sub_mul_le` (`OneSidedCriterion.lean:73`) finds a good point u in `[t, t^2]`. It is not a zero-free criterion; it feeds the one-sided bound `eventually_primeError_le_rpow`.
+
+## Sources
+
+Times are UTC.
+
+| Prefix | Source | Version / date | Address |
+|---|---|---|---|
+| Z | R. Zhang, *A preliminary note on Alpöge's proposed proof of GRH* | hexagonmath 2611.00809v2 (v2, 2026-11-22) | https://hexagonmath.org/pdf/2611.00809v2 |
+| R | M. Rubinstein, zeta paper | v2 working draft, 2026-11-22 | https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.tex |
+| O | M. Rubinstein, rh-outline | v1.5, 2026-11-27 | https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex |
+| T | T. Tao, G.R.H. Polymath Zulip, channel *Extensions of the proof*, topic *Bypassing the Riemann zeta function to prove the error term* | message 644413169, 2026-11-28 22:08; J. Park's reply, message 644461624, 2026-11-29 05:31 | links in the table |
+| N | B. Naskręcki, riemann-rev, *The condensed Lean proof of RH and GRH: a reading*, first handout | working draft 2026-11-28, read 2026-11-29 | https://nasqret.github.io/riemann-rev/writeup/handout.pdf |
+
+The PDF sources (Z, N) were read from extracted text, in which some formulas are garbled. Rows that depend on such a formula say so. Zulip messages are summarised and linked, not reproduced.
+
+## Extra columns
+
+| Column | Content |
+|---|---|
+| `hub` | Which part of the hub the row belongs to: `M1o`, `M1c` or `M2`. |
+| `source_location` | Where the statement is in the source, with the source's address and version. |
+| `window_exponent`, `epsilon`, `sign_condition`, `large_Y_condition`, `pole_at_s1`, `conclusion_form`, `applied_to` | The conditions of the step as each source states them, so that the sources can be compared column by column. Empty where the row is not about that condition. |
+| `our_reading` | `yes` marks equalities that are our own reading, for example an algebraic identity or a matching of proof parameters, and are not stated in Lean. |
+
+In this table, `source` holds a short paraphrase of the source's statement.
