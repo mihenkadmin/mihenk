@@ -75,6 +75,11 @@ def main():
         m = measure(rows)
         report(name, m)
         print('    verdicts:', ', '.join('%s %d' % (k, m['counts'].get(k, 0)) for k in SCORED if m['counts'].get(k)))
+        uns = collections.Counter((r.get('category') or r.get('verdict') or '').strip() for r in rows
+                                  if r.get('file', r.get('target_file', '')).strip() != DATASET
+                                  and (r.get('category') or r.get('verdict') or '').strip() not in SCORED)
+        if uns:
+            print('    not scored:', ', '.join('%s %d' % (k, v) for k, v in sorted(uns.items())))
         if a.by_prefix:
             groups = collections.defaultdict(list)
             for r in rows:

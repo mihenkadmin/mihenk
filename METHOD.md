@@ -17,13 +17,15 @@ This file is the domain-independent core of the method. What is specific to one 
 
 ## 2. How a claim is checked
 
-1. **State the claim** in our own words (`claim_text`), without long quotations. For mathematics, also in LaTeX (`statement_math`).
+1. **State the claim** in our own words (`claim_text`), without long quotations. For mathematics the summary may use LaTeX; it is still a summary, not a copy.
 2. **Find the location** in the target at a fixed version. Compare with what the target actually uses: in lean-math, the instance on the main path, not a general definition with the same name.
 3. **Record the location**: file, line, name, needle and fingerprint.
 4. **Compare** the claim with the target and choose a verdict (§3).
-5. **Write the difference** in our own words (`difference_math` and `comment`): extra or missing conditions, a different constant, a more general form.
+5. **Write the difference** in our own words (`reader_difference` and `comment`): extra or missing conditions, a different constant, a more general form.
 6. **Run the checker.** It confirms the location mechanically.
 7. **Review.** A second person reviews the verdict (see CONTRIBUTING.md).
+
+**Reader mode.** Rows in format v0 can also say what the target states, for a reader who does not read the target's language. `reader_statement` gives the target's statement in the reader's notation (lean-math: LaTeX). It is derived from the target, not from the source. `reader_basis` says how it was derived: by opening definitions (`definitional unfolding`), with the help of named theorems (`theorem`, each with its location), or by an interpretation of ours (`our reading`). `reader_unfolds` lists the definitions that were opened. A location cited in these columns can be given its own `basis (not scored)` row, so that the checker confirms it too.
 
 Two search rules:
 - An empty search is not absence. Texts and code spell the same thing differently (in Lean, `3 / 2` with spaces).
@@ -56,6 +58,8 @@ These are counted separately and never enter the four numbers.
 | `repeated in Part II (counted there)` | The same statement appears again later; it is counted once, where it is stated in full. |
 | `compact counterpart (not scored)`, `not found in compact`, `not searched in compact`, `original counterpart (note)` | Rows about a second edition of the target, kept for reference. |
 | `hub` | An anchor row in a map that links several sources to the same location. |
+| `named, not stated` | The source names a statement (for example "the Riemann Hypothesis") but does not state it, so there is nothing to compare. The row shows where the target states it. A comparison with a standard formulation, if made, is a separate row with its own source. |
+| `basis (not scored)` | A location cited in another row's `reader_basis` or `reader_unfolds`, kept as its own row so that the checker confirms it. Not a verdict. |
 
 ### Notes
 
@@ -156,4 +160,4 @@ See `domains/lean-math/benchmark/v0/` for the first such test and its results.
 - **One main-path dataset.** In lean-math, the main-path share rests on one dataset (Shore v0.2.1), which covers the original archive only.
 - **PDF text.** Formulas in PDF sources were read from extracted text, which garbles some of them. Rows that depend on such a formula say so.
 - **Benchmark ceiling.** Benchmark v0 is too easy to separate good auditors from better ones.
-- **Same model family.** The items and the key of benchmark v0 were written with Claude, the same model family as the auditor it tested. This can bias the wording in the auditor's favour. A future set should include items written by people.
+- **Same model family.** The items and the key of benchmark v0 were written with Claude, the same model family as the auditor it tested. This can bias the wording in the auditor's favour. A future set should include items written by people. The same applies to any task whose source was itself written by Claude (task-006): there Claude checks Claude's text, and agreement may reflect shared habits rather than independent confirmation.

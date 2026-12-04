@@ -20,17 +20,21 @@ For Shore rows: over decl|file|start_line|end_line|in_cone of the record.
 Default layout (relative to this script, i.e. the mihenk folder sits next to the clones):
   ..\..\riemann-original            original archive (branch original, 40e56bab)
   ..\..\grh-compact\grh-compact     compact edition (lsernau/grh-lean, folder grh-compact, 72fead10)
+  ..\..\mathlib4                    Mathlib (leanprover-community/mathlib4) at 56a00585, the commit pinned by the
+                                    compact edition; rows whose target_work names mathlib4. Optional: without it
+                                    these rows are UNVERIFIED, never FAIL.
   ..\..\shore\decls.csv.gz          Shore rh-proof-dependencies v0.2.1
 Without -Csv, every domains\lean-math\tasks\*\table.csv is checked.
 
 Usage:
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Decls <file>] [-Quiet]
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Mathlib <dir>] [-Decls <file>] [-Quiet]
 Exit code: 0 if nothing FAILED or CHANGED, 1 otherwise, 2 if a table is missing.
 #>
 param(
   [string[]]$Csv = @(),
   [string]$Original = (Join-Path $PSScriptRoot '..\..\riemann-original'),
   [string]$Compact  = (Join-Path $PSScriptRoot '..\..\grh-compact\grh-compact'),
+  [string]$Mathlib  = (Join-Path $PSScriptRoot '..\..\mathlib4'),
   [string]$Decls    = (Join-Path $PSScriptRoot '..\..\shore\decls.csv.gz'),
   [switch]$Quiet
 )
@@ -63,6 +67,10 @@ Write-Host "original: $Original"
 try { $c = & git -C $Original rev-parse --short HEAD 2>$null; if ($c) { Write-Host "          commit $c (expected 40e56bab)" } } catch { }
 Write-Host "compact : $Compact"
 try { $c = & git -C $Compact rev-parse --short HEAD 2>$null; if ($c) { Write-Host "          commit $c (expected 72fead10)" } } catch { }
+Write-Host "mathlib : $Mathlib"
+if (Test-Path -LiteralPath $Mathlib) {
+  try { $c = & git -C $Mathlib rev-parse --short HEAD 2>$null; if ($c) { Write-Host "          commit $c (expected 56a00585)" } } catch { }
+} else { Write-Host "          (not found: Mathlib rows will be UNVERIFIED)" }
 Write-Host "dataset : $Decls"
 
 $tables = @()
@@ -139,7 +147,10 @@ foreach ($tb in $tables) {
     else {
       $root = $Original
       $work = (Get-Col $r @('target_work')).ToLower()
-      if ($work -ne '') { if ($work.Contains('compact')) { $root = $Compact } }
+      if ($work -ne '') {
+        if ($work.Contains('mathlib')) { $root = $Mathlib }
+        elseif ($work.Contains('compact')) { $root = $Compact }
+      }
       elseif ((Get-Col $r @('edition')).ToLower().StartsWith('compact')) { $root = $Compact }
       $path = Join-Path $root ($file -replace '/', '\')
       $n = 0

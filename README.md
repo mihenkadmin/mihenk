@@ -4,7 +4,7 @@ Mihenk is an open method for auditing the fidelity of human-language claims agai
 
 *Mihenk* is Turkish for touchstone: the dark stone on which gold is rubbed to test its purity. Here the machine-checkable source is the touchstone. The human-language claims about it (papers, announcements, expositions, documentation) are the gold being tested.
 
-Status: **v0.1.2**, 2026-12-02: v0.1 plus the first Mihenk Card (v0.1.1) and task-004 (v0.1.2). One domain (Lean mathematics), one case study, four finished tasks, one card.
+Status: **v0.1.3**, 2026-12-03: v0.1 plus the first Mihenk Card (v0.1.1), task-004 (v0.1.2), and reader mode with the first statement-fidelity task (v0.1.3). One domain (Lean mathematics), one case study, six finished tasks, one card.
 
 ## Why
 
@@ -20,7 +20,7 @@ Mihenk does that check in a way anyone can repeat:
 
 | Task type | Question | Status |
 |---|---|---|
-| **Statement fidelity** | Does a human-written statement of a main result say exactly what the formal statement proves? | next |
+| **Statement fidelity** | Does a human-written statement of a main result say exactly what the formal statement proves? | **first task in v0.1.3** |
 | **Assumption fidelity** | What does the formal source assume (axioms, hypotheses, cited results), and does the text say so? v0 makes an inventory only; whether an assumption matches the cited paper in content is marked "not evaluated". | next |
 | **Exposition fidelity** | Do longer write-ups (papers, notes, AI-generated expositions) describe the code correctly, statement by statement? | **in v0.1** |
 
@@ -65,13 +65,21 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 - **task-004** (added in v0.1.2), the first task in the new format: the scalars and "readings" of the arithmetic matrix system in D. Rui's outline, checked against the code. See [task-004](domains/lean-math/tasks/task-004-matrix-system-scalars/).
 - **A way to take part** ([CONTRIBUTING.md](CONTRIBUTING.md)), including a role for mathematicians who do not read Lean.
 
+## In v0.1.3
+
+- **Reader mode.** Tables in format v0 now say what the code states, for a reader who does not read Lean: `reader_statement` (the code's statement in LaTeX, written from the code), `reader_difference`, `reader_basis` (definitions opened, theorems used, or our reading) and `reader_unfolds` (the definitions opened, with locations). Up to v0.1.2 the first two columns were named `statement_math` and `difference_math`; task-004 was converted. Writing its first row from the code showed that the row's line gives only the scalars of Definition 3.1, so the row was split: scalars `same`, finite dimension `same` (found at another line), non-zeroness `not searched`. See [schema/README.md](schema/README.md#reader-mode).
+- **task-005, the first statement-fidelity task**: do the five main theorems state RH and GRH? The announcement names both hypotheses but states neither (new category `named, not stated`). Compared with Bombieri's official problem description, the code's RH is equivalent: Mathlib gives ζ a value at s = 1, and the extra hypothesis s ≠ 1 excludes nothing. Compared with a fixed Wikipedia revision, the code's GRH is equivalent for primitive characters and says more for imprimitive ones in the critical strip. The compact edition and the original archive state the same five theorems. See [task-005](domains/lean-math/tasks/task-005-rh-grh-statements/).
+- **task-006**: the same statements in a paper of the riemann-rev reading project, written by Claude. 3 of 3 `same`. Because Claude checked Claude's text here, the rows carry a same-model-family warning. See [task-006](domains/lean-math/tasks/task-006-riemann-rev-paper-statements/).
+- **Mathlib in the checker.** Rows can now point into Mathlib at the commit the compact edition pins. Every Mathlib theorem that a reader column cites has its own `basis (not scored)` row, so the checker confirms it.
+- All 582 located rows of tasks 001–006 pass the checker.
+
 ## Next
 
 - More Mihenk Cards for recent Lean proofs that rely on axioms.
-- Statement-fidelity and assumption-fidelity tasks.
+- More statement-fidelity tasks, and assumption-fidelity tasks.
 - A harder trust test.
 - A second domain, software documentation against source code and tests ([domains/software-docs/](domains/software-docs/), an idea for now).
-- v0.2: a "mathematician mode" site that shows each statement and each difference in mathematical language, with the code details second. The columns `statement_math` and `difference_math` in the new format are its data.
+- v0.2: a reader-mode site that shows each statement and each difference in the reader's notation, with the code details second. The `reader_*` columns are its data.
 
 ## How far to trust this
 
@@ -79,7 +87,7 @@ Every verdict in v0.1 was produced by an AI auditor (Claude, by Anthropic), dire
 
 1. **Locations are mechanical.** The checker confirms every file:line and every main-path value from the sources. You do not need to trust our reading to confirm *where* a claim points.
 2. **Verdicts are open.** Every row says what was compared and why the category was chosen. If you think a verdict is wrong, open a "Review a verdict" issue.
-3. **The auditor was tested.** In benchmark v0 the AI auditor caught every planted error and raised no false alarms when it was given the code. That is the ceiling: v0 is too easy to tell good auditors from better ones. Its main lesson is that checking a claim is easy once the right place in the code is known, and that the real difficulty is finding that place. The test has a further weakness: its items and its key were written with Claude, the same model family as the auditor it tested. A harder test is in preparation.
+3. **The auditor was tested.** In benchmark v0 the AI auditor caught every planted error and raised no false alarms when it was given the code. That is the ceiling: v0 is too easy to tell good auditors from better ones. Its main lesson is that checking a claim is easy once the right place in the code is known, and that the real difficulty is finding that place. The test has a further weakness: its items and its key were written with Claude, the same model family as the auditor it tested. A harder test is in preparation. The same caution applies to task-006, whose source was itself written by Claude.
 4. **Versions are pinned.** The compact-edition tables are for `lsernau/grh-lean` at `72fead10`. The community line `leanprover-community/riemann-hypothesis` (branch `main`) has reorganized the code since then. Checked against its commit `22d546e5` (2026-11-29), the 80 compact-edition rows give 0 PASS, 2 MOVED, 15 CHANGED and 63 UNVERIFIED (file no longer at the same path). The tables remain correct for the version they name, but their locations do not carry over; mapping them to the new line would be a separate task. The fingerprints are what make such drift visible.
 
 ## Running the scripts
@@ -95,6 +103,9 @@ any-folder/
                                  git -C grh-compact checkout 72fead10
   shore/decls.csv.gz             release asset of tag v0.2.1 of james-shore/rh-proof-dependencies
                                  (sha256 bdfeae289f2db8b279816439049f26ba69ec993af2bab3b30d53340fe02493b9)
+  mathlib4/                      optional, for the Mathlib rows of tasks 005-006:
+                                 git clone https://github.com/leanprover-community/mathlib4 mathlib4
+                                 git -C mathlib4 checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
 ```
 
 Then, from the `mihenk` folder:
@@ -110,7 +121,7 @@ On Windows without Python:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 -Quiet
 ```
 
-Other paths can be given with `--root original=<dir>` (Python) or `-Original <dir>` (PowerShell). All scripts only read the sources.
+Other paths can be given with `--root original=<dir>` (Python) or `-Original <dir>` (PowerShell); likewise `compact`, `mathlib` and `dataset` (`-Compact`, `-Mathlib`, `-Decls`). Without a Mathlib checkout the 19 Mathlib rows are UNVERIFIED, never FAIL. All scripts only read the sources.
 
 ## Data format
 

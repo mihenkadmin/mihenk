@@ -9,7 +9,10 @@ and how to fingerprint and judge a dataset record.
 Targets in this domain:
   original  riemann-original (leanprover-community/riemann-hypothesis, branch original), commit 40e56bab
   compact   lsernau/grh-lean, folder grh-compact, commit 72fead10
+  mathlib   leanprover-community/mathlib4 at the commit pinned in the compact edition's lake-manifest.json,
+            56a005855ea17e0b0958f73ec801ae140b0a1679 (rows whose target_work names mathlib4)
   dataset   Shore rh-proof-dependencies v0.2.1, decls.csv.gz (main path = in_cone)
+Without a Mathlib checkout, Mathlib rows are UNVERIFIED (file not found), never FAIL.
 """
 import csv, gzip, os, re
 
@@ -17,15 +20,18 @@ DATASET_FILE = 'decls.csv.gz'
 DEFAULT_ROOTS = {  # relative to the mihenk folder
     'original': os.path.join('..', 'riemann-original'),
     'compact': os.path.join('..', 'grh-compact', 'grh-compact'),
+    'mathlib': os.path.join('..', 'mathlib4'),
     'dataset': os.path.join('..', 'shore', 'decls.csv.gz'),
 }
 SHORE_FIELDS = ('decl', 'file', 'start_line', 'end_line', 'in_cone')
 
 
 def target_of(row):
-    """'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work`."""
+    """'mathlib', 'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work`."""
     work = (row.get('target_work') or '').strip().lower()
     if work:
+        if 'mathlib' in work:
+            return 'mathlib'
         return 'compact' if 'compact' in work else 'original'
     return 'compact' if (row.get('edition') or '').strip().lower().startswith('compact') else 'original'
 

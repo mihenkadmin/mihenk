@@ -14,7 +14,10 @@ Human-language mathematics (papers, notes, outlines, forum posts, announcements)
 |---|---|---|
 | original | `leanprover-community/riemann-hypothesis`, branch `original` | `40e56bab026552e089d7afcfeff08d2defb9c005` |
 | compact | `lsernau/grh-lean`, folder `grh-compact` | `72fead10` |
+| Mathlib | `leanprover-community/mathlib4`, the commit pinned in the compact edition's `lake-manifest.json` | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
 | Shore dataset | `james-shore/rh-proof-dependencies`, release asset `decls.csv.gz` | v0.2.1 |
+
+Mathlib rows (from task-005 on) name `mathlib4` in `target_work`. The checker looks for a checkout in `../mathlib4`; without it these rows are UNVERIFIED. The original archive pins another Mathlib (`0df444a3`); task-005, row S2-b, records what was compared between the two.
 
 **A derivative of the compact edition.** `leanprover-community/riemann-hypothesis`, branch `main`, continues to shorten the compact edition; at commit `22d546e5` (2026-11-29) it is 7,690 commits ahead of `72fead10`. Checked against `22d546e5` on 2026-12-02, none of the 80 compact-edition rows of tasks 001, 003 and 004 passes unchanged: 2 MOVED, 15 CHANGED, and 63 whose files are no longer at the same path. The tables are for `72fead10`; mapping them to the derivative would be a separate task.
 
@@ -30,7 +33,7 @@ Triade Labs cites the mirror `CocoSgt/riemann-hypothesis-lean` at `7cbf7a0`. Tri
 
 **Companion rows.** A row whose id ends in `-shore` points into `decls.csv.gz`: `needle` holds the declaration name, and `checked_claim` holds the `in_cone` value the checker must find. Its fingerprint is taken over the text `decl|file|start_line|end_line|in_cone` of the Shore record.
 
-**Edition of a row.** Legacy rows say it in `edition` (it begins with `compact` or `original`). New rows say it in `target_work`.
+**Edition of a row.** Legacy rows say it in `edition` (it begins with `compact` or `original`). New rows say it in `target_work`; a `target_work` that names `mathlib4` points into Mathlib.
 
 **Spelling.** Lean writes `3 / 2` with spaces, and names carry namespaces (`Deduction.zeroFree_of_rpow_window`). An empty search proves nothing until such variants have been tried.
 

@@ -1,1 +1,1 @@
-claim_id,source_document,source_version,source_location,claim_text,statement_math,target_work,target_version,target_file,target_line,target_name,needle,fingerprint,checked_claim,verdict,difference_math,comment,location_check,verdict_basis,auditor,checked_on,format
+claim_id,source_document,source_version,source_location,claim_text,reader_statement,target_work,target_version,target_file,target_line,target_name,needle,fingerprint,checked_claim,verdict,reader_difference,reader_basis,reader_unfolds,comment,location_check,verdict_basis,auditor,checked_on,format

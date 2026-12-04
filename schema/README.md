@@ -16,8 +16,8 @@ UTF-8, comma-separated, one header row. An empty table with all columns is in [c
 | `source_document` | yes | Author and title of the source, with an address (URL). |
 | `source_version` | yes | Version or date of the source, as it identifies itself. |
 | `source_location` | yes | Page, section, equation, theorem number, or message link. |
-| `claim_text` | yes | The claim, **in our own words**. No long quotations. |
-| `statement_math` | for mathematics | The claim in LaTeX, in our own words. |
+| `claim_text` | yes | The claim, **in our own words**. No long quotations. For mathematics the summary may use LaTeX. |
+| `reader_statement` | reader mode | What the **target** states at this location, in the reader's notation (see below). Derived from the target, not from the source. |
 | `target_work` | yes | The target, for example a repository and folder. |
 | `target_version` | yes | Commit or release of the target. |
 | `target_file` | if located | Path relative to the target's root, with `/`. |
@@ -27,7 +27,9 @@ UTF-8, comma-separated, one header row. An empty table with all columns is in [c
 | `fingerprint` | if located | Written by `check_table.py --fill-fingerprints` (METHOD.md §7). |
 | `checked_claim` | if located | What the script verifies, in one sentence. |
 | `verdict` | yes | A category of METHOD.md §3. |
-| `difference_math` | for mathematics | How the claim and the target differ, in LaTeX, in our own words. Empty if they are the same. |
+| `reader_difference` | reader mode | How the source's claim and the target's statement differ, in the reader's notation, in our own words. Empty if they are the same. |
+| `reader_basis` | reader mode | How `reader_statement` was obtained from the target: `definitional unfolding`, `theorem` (naming each theorem with its location) or `our reading`. Several can apply; the cell says which part rests on which. |
+| `reader_unfolds` | reader mode | The definitions that were opened to write `reader_statement`, with their locations. |
 | `comment` | no | Anything else: the reasoning, a reference, a review note. |
 | `location_check` | yes | `mechanical (line)`, `mechanical (dataset)` or `none`. |
 | `verdict_basis` | yes | `mechanical`, `reading` or `n/a`. |
@@ -35,7 +37,11 @@ UTF-8, comma-separated, one header row. An empty table with all columns is in [c
 | `checked_on` | yes | Date of the check, YYYY-MM-DD. |
 | `format` | yes | `mihenk-v0`. |
 
-`statement_math` and `difference_math` are the data of the planned "mathematician mode" view: each statement and each difference shown in mathematical language, with the code details second.
+### Reader mode
+
+The four `reader_*` columns are the data of a "reader mode": for each row, what the target states and how the source differs from it, written for a reader who does not read the target's language. They use the domain's notation (lean-math: LaTeX; software-docs: plain language). They are derived from the target (the code), not from the source: the source's claim is in `claim_text`.
+
+**Change in v0.1.3.** Up to v0.1.2 the columns `reader_statement` and `reader_difference` were named `statement_math` and `difference_math`, and `statement_math` held the source's claim in LaTeX. From v0.1.3 the source's claim, summarized, is in `claim_text`, and `reader_statement` holds the target's statement. `reader_basis` and `reader_unfolds` are new. The one table in the old layout (task-004) was converted.
 
 ### Legacy format (v0)
 
@@ -52,7 +58,7 @@ The three v0.1 tables (`domains/lean-math/tasks/`) were made before this format 
 | `category` | `verdict` |
 | `location_check`, `verdict_basis`, `auditor`, `checked_on`, `format` | same |
 
-Legacy tables have no `statement_math`, `difference_math` or `target_name`. Task-001 has extra columns, described in its README. The scripts read both layouts.
+Legacy tables have no `reader_*` columns and no `target_name`. Task-001 has extra columns, described in its README. The scripts read both layouts.
 
 ### Mapping to Triade Labs' `claims.csv`
 
@@ -70,7 +76,7 @@ Triade Labs' [grh-structural-analysis](https://github.com/Triade-Labs/grh-struct
 | `comment` | `interpretation` |
 | `source_document` + `source_location` | `source` |
 
-Not mapped: Triade's `level` and `automated`; Mihenk's `verdict`, `difference_math`, `fingerprint`, `location_check`, `verdict_basis`. Both projects give script verdicts named PASS / FAIL / UNVERIFIED.
+Not mapped: Triade's `level` and `automated`; Mihenk's `verdict`, the `reader_*` columns, `fingerprint`, `location_check`, `verdict_basis`. Both projects give script verdicts named PASS / FAIL / UNVERIFIED.
 
 ## Mihenk Card
 

@@ -41,6 +41,11 @@ Times are UTC.
 
 The PDF sources (Z, N) were read from extracted text, in which some formulas are garbled. Rows that depend on such a formula say so. Zulip messages are summarised and linked, not reproduced.
 
+**Re-check of the sources, 2026-12-03.**
+- **N.** The handout has a newer working draft, dated 2 December 2026 (repository `nasqret/riemann-rev`, file `writeup/handout.pdf`, changed at commit `653d25a2`). Rows N1–N8 were read from the draft of 28 November (commit `9b3e7d16`). The two PDFs differ in six objects: the date on the title page, the way thousands are typeset in a reading-status list on three pages (`3\,016` became `3 016`), the document metadata and the cross-reference table. No row of this table is affected. Method: the objects of the two PDFs were compared one by one, and the changed page contents were decoded.
+- **Z, R, T.** No newer version: Zhang's note is still v2 (no v3 at hexagonmath), and the zeta paper is still the v2 draft. Zulip shows the last edits of the two messages at 2026-11-28 22:09 and 2026-11-29 05:34 UTC, within minutes of posting, and none since.
+- **O.** The outline is now version 1.5.7. Its §1–§4, which contain the steps cited by rows O1–O6, were compared with version 1.5 in task-003 and are identical.
+
 ## Extra columns
 
 | Column | Content |

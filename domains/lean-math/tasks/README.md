@@ -5,11 +5,13 @@
 | [task-001-window-step](task-001-window-step/) | exposition fidelity | one proof step in five expositions | original + compact | 103 | 38 (33) | 38/38 | 38/38 | 0 | 27/27 | done, not yet reviewed |
 | [task-002-rubinstein-zeta-paper-v2](task-002-rubinstein-zeta-paper-v2/) | exposition fidelity | M. Rubinstein, zeta paper v2, Parts I–II | original (+ compact for main statements) | 418 | 130 (64) | 125/130 | 125/125 | 0 | 103/125 | done, not yet reviewed |
 | [task-003-rubinstein-rh-outline-v1.5](task-003-rubinstein-rh-outline-v1.5/) | exposition fidelity | M. Rubinstein, rh-outline v1.5, Steps 1–4 and 15 | compact (+ original notes) | 83 | 52 (37) | 51/52 | 51/51 | 0 | n/a | done, not yet reviewed |
-| [task-004-matrix-system-scalars](task-004-matrix-system-scalars/) | exposition fidelity (definitions) | D. Rui, outline, Definitions 3.1–3.5 (scalars and readings) | compact | 6 | 5 (5) | 5/5 | 5/5 | 0 | n/a | done, not yet reviewed |
+| [task-004-matrix-system-scalars](task-004-matrix-system-scalars/) | exposition fidelity (definitions) | D. Rui, outline, Definitions 3.1–3.5 (scalars and readings) | compact | 8 | 7 (5) | 6/7 | 6/6 | 0 | n/a | done, not yet reviewed |
+| [task-005-rh-grh-statements](task-005-rh-grh-statements/) | **statement fidelity** | L. Alpöge's announcement; E. Bombieri (Clay); Wikipedia, fixed revision | original + compact + Mathlib | 36 | 4 (2) | 4/4 | 4/4 | 0 | n/a | done, not yet reviewed |
+| [task-006-riemann-rev-paper-statements](task-006-riemann-rev-paper-statements/) | exposition fidelity | riemann-rev reading project, paper of 2 Dec 2026 (**written by Claude**), Theorems 1.1, 1.2, Corollary 1.3 | compact (+ one Mathlib row) | 4 | 3 (3) | 3/3 | 3/3 | 0 | n/a | done, not yet reviewed |
 
-The numbers come from `python3 scripts/mihenk_measure.py`. All located rows pass `scripts/check_table.py`: 535 in tasks 001–003 and 6 in task-004. The other 69 rows of tasks 001–003 have no location by design, for example notes, background facts and `not found` rows.
+The numbers come from `python3 scripts/mihenk_measure.py`. All located rows pass `scripts/check_table.py`: 535 in tasks 001–003, 7 in task-004, 36 in task-005 and 4 in task-006 (582 in all). The other 70 rows have no location by design, for example notes, background facts, `not found` and `not searched` rows: 69 in tasks 001–003 and 1 in task-004. Nineteen rows of tasks 005–006 point into Mathlib and need a Mathlib checkout (see task-005); without one they are UNVERIFIED.
 
-Tasks 001–003 are in the legacy v0 layout; task-004 is the first in format mihenk-v0 (see [schema/README.md](../../../schema/README.md)).
+Tasks 001–003 are in the legacy v0 layout; tasks 004–006 are in format mihenk-v0 with the reader columns (see [schema/README.md](../../../schema/README.md)).
 
 ## Opening a new task
 
