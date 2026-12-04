@@ -13,6 +13,8 @@ Checked: the numbered statements of **Parts I and II**, and the Lean inputs the 
 
 The paper's Lean references are files of the **original archive** (`40e56bab`), so statements were compared with it. For the main statements, the counterpart in the **compact edition** (`72fead10`) is listed as well (`compact counterpart (not scored)`). Every original-archive location has a Shore companion row (`-shore`) with its main-path value.
 
+**Search texts, v0.1.4.** The original archive has no licence file. In its rows, `needle` is now a name that occurs on the line, at most with its declaration keyword (as in `theorem X`), and `checked_claim` describes the line in our own words. Where the removed text showed a value or formula, `comment` gives it as mathematics. Each line is still pinned by its fingerprint, so the checker's results are unchanged. Rows changed: 50.
+
 ## Result
 
 | Number | Value |

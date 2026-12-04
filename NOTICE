@@ -19,8 +19,10 @@ own terms.
    Repository leanprover-community/riemann-hypothesis, branch original,
    commit 40e56bab026552e089d7afcfeff08d2defb9c005.
    No licence file at this commit.
-   Used here: only short single-line search texts (column `needle`), declaration names, file paths and line
-   numbers, and SHA-256 fingerprints. No multi-line excerpts. The benchmark's original-archive excerpts were
+   Used here: in column `needle`, a name that occurs on the target line, sometimes with its declaration keyword
+   (for the five main theorems in src/Main.lean, the theorem's name and the name of its statement); declaration
+   names, file paths and line numbers, and SHA-256 fingerprints. Lines are described in our own words. No other
+   code text or excerpts (since v0.1.4). The benchmark's original-archive excerpts were
    removed; scripts/benchmark_v0_fill_excerpts.py restores them from the user's own clone.
 
 3. rh-proof-dependencies, dataset v0.2.1, by James Shore

@@ -4,7 +4,7 @@ Mihenk is an open method for auditing the fidelity of human-language claims agai
 
 *Mihenk* is Turkish for touchstone: the dark stone on which gold is rubbed to test its purity. Here the machine-checkable source is the touchstone. The human-language claims about it (papers, announcements, expositions, documentation) are the gold being tested.
 
-Status: **v0.1.3**, 2026-12-03: v0.1 plus the first Mihenk Card (v0.1.1), task-004 (v0.1.2), and reader mode with the first statement-fidelity task (v0.1.3). One domain (Lean mathematics), one case study, six finished tasks, one card.
+Status: **v0.1.4**, 2026-12-04: v0.1 plus the first Mihenk Card (v0.1.1), task-004 (v0.1.2), reader mode with the first statement-fidelity task (v0.1.3), and, in v0.1.4, a "Related work" section, a wording correction under "Contributions to other projects", and search texts for the original archive reduced to names. One domain (Lean mathematics), one case study, six finished tasks, one card.
 
 ## Why
 
@@ -127,9 +127,25 @@ Other paths can be given with `--root original=<dir>` (Python) or `-Original <di
 
 The format is open and documented, and anyone may use it. It is described in [schema/README.md](schema/README.md). Its columns map onto those of Triade Labs' `verify/claims.csv` ([grh-structural-analysis](https://github.com/Triade-Labs/grh-structural-analysis)), so that the tables of the two projects can be compared row by row. The v0.1 tables are in the earlier "legacy v0" layout, which the checker also reads.
 
+## Related work
+
+Nearby work, described in our words, with the place where we read each point. All were read on 2026-12-04, at the versions given.
+
+Checking formal statements against what they are meant to say:
+
+- **claimcheck** (M. Amster, O. An, H. Baker, F. Graciolli, S. Henniger, N. Amin; [arXiv:2610.17358v1](https://arxiv.org/abs/2610.17358v1), 12 Oct 2026). A model that is not shown the requirement translates the formal artifact back into English, and a second model compares that text with the requirement (§3). The benchmark has 3,234 rows in Dafny, Lean 4, Isabelle and Rocq (abstract, §1.1; its design in §2). Code: [metareflection/claimcheck](https://github.com/metareflection/claimcheck).
+- **ProofPatch** (X. Che, D. Xu, J. Xiang, T. Khan; [arXiv:2611.01357v1](https://arxiv.org/abs/2611.01357v1), 31 Oct 2026). Stores reviewers' decisions about Lean statements together with fingerprints of the statement as Lean elaborates it and of the definitions it depends on, so that a change sends the decision back for review (§3.1–§3.4). It works through a running Lean process (§6).
+- **ProofVMM** (G. Mickus, L. Petkevicius; [arXiv:2611.37742v1](https://arxiv.org/abs/2611.37742v1), 27 Nov 2026). A five-tier maturity model for Lean proofs that rates verification status and audited faithfulness to the source claim separately (abstract, §2.1), applied to a formalisation campaign of ten missions (§3.1). Code: [gustason/vmm-audit](https://github.com/gustason/vmm-audit).
+- **ProofNetVerif and RLM25** (A. Poiroux, G. Weiss, V. Kunčak, A. Bosselut; [arXiv:2406.07222v3](https://arxiv.org/abs/2406.07222v3), 29 Oct 2025). ProofNetVerif has 3,752 formal–informal pairs with human labels of semantic equivalence, for testing equivalence metrics (§3.1, "ProofNetVerif: Benchmarking Metrics"). RLM25 has 619 pairs from six research-level formalisation projects (§4.1).
+
+Maps between texts and the Lean proof of RH and GRH:
+
+- **Triade Labs, grh-structural-analysis** ([commit 8c9836fe](https://github.com/Triade-Labs/grh-structural-analysis/tree/8c9836fe2b1827e92fdb025cb6fe48ee8147f58e), 3 Dec 2026). A structural analysis of Alpöge's Lean proof whose findings are linked to claims in `verify/claims.csv`, which a script re-checks against the cited sources (README, "What is here" and "Check our evidence yourself"). Mihenk's format maps onto theirs (see "Data format").
+- **riemann-rev** (B. Naskręcki; [commit 7d231022](https://github.com/nasqret/riemann-rev/tree/7d231022886011f7d0adfd2a79a36f97646dcb61), 3 Dec 2026). A write-up of the compact edition in which each proof step is shown with the Lean lines it renders, and a program checks those excerpts against the source (README, line 37). task-006 checks one of its papers.
+
 ## Contributions to other projects
 
-- **Field-level main-path check.** Shore's `cone-decls` list names structures but not their fields, so it cannot say whether a field such as `Ranks.k_even` is on the main path. We used Shore's constants file (`constants.csv.gz`) to check fields one by one. Triade Labs adopted this method into its [METHOD.md §4](https://github.com/Triade-Labs/grh-structural-analysis/blob/827af4887708e014bb7756b8f56d74a5140506e1/METHOD.md#4-known-limits). Discussion on the G.R.H. Polymath Zulip: [report](https://rh-polymath.zulipchat.com/#narrow/channel/658828-overall-structure/topic/An.20outline.20of.20the.20shorter.20lean.20proof/near/644522390), [confirmation by Triade Labs](https://rh-polymath.zulipchat.com/#narrow/channel/658828-overall-structure/topic/An.20outline.20of.20the.20shorter.20lean.20proof/near/644547440).
+- **Field-level main-path check.** Shore's `cone-decls` list names structures but not their fields, so it cannot say whether a field such as `Ranks.k_even` is on the main path. We used Shore's constants file (`constants.csv.gz`) to check fields one by one. Our pointer to James Shore's constants file is used in Triade Labs' dependency checks ([METHOD.md, line 40](https://github.com/Triade-Labs/grh-structural-analysis/blob/8c9836fe2b1827e92fdb025cb6fe48ee8147f58e/METHOD.md#L40)). Discussion on the G.R.H. Polymath Zulip: [report](https://rh-polymath.zulipchat.com/#narrow/channel/658828-overall-structure/topic/An.20outline.20of.20the.20shorter.20lean.20proof/near/644522390), [confirmation by Triade Labs](https://rh-polymath.zulipchat.com/#narrow/channel/658828-overall-structure/topic/An.20outline.20of.20the.20shorter.20lean.20proof/near/644547440).
 
 ## Authorship and licences
 

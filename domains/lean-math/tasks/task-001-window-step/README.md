@@ -46,6 +46,10 @@ The PDF sources (Z, N) were read from extracted text, in which some formulas are
 - **Z, R, T.** No newer version: Zhang's note is still v2 (no v3 at hexagonmath), and the zeta paper is still the v2 draft. Zulip shows the last edits of the two messages at 2026-11-28 22:09 and 2026-11-29 05:34 UTC, within minutes of posting, and none since.
 - **O.** The outline is now version 1.5.7. Its §1–§4, which contain the steps cited by rows O1–O6, were compared with version 1.5 in task-003 and are identical.
 
+**Note on source T, 2026-12-04.** In the same topic, T. Tao wrote on 4 December 2026 at 12:25 UTC ([message 646105992](https://rh-polymath.zulipchat.com/#narrow/channel/658554-Extensions-of-the-proof/topic/Bypassing.20the.20Riemann.20zeta.20function.20to.20prove.20the.20error.20term/near/646105992)), in reply to a question there (message 646077697), that "ε large enough" in his sketch was a typo for ε small enough, or 1/ε large enough. This is the direction our rows assume: ε small in the exponent (T2), and 1/ε as the proof parameter that corresponds to the code's σ (T3). Message 644413169 itself is unchanged (last edit 2026-11-28 22:09 UTC). The rows keep the label "our reading", and no verdict changes.
+
+**Search texts, v0.1.4.** The original archive has no licence file. In its rows, `needle` is now a name that occurs on the line, at most with its declaration keyword (as in `theorem X`), and `checked_claim` describes the line in our own words. Where the removed text showed a value or formula, `comment` gives it as mathematics. Each line is still pinned by its fingerprint, so the checker's results are unchanged. Rows changed: 30.
+
 ## Extra columns
 
 | Column | Content |

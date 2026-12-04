@@ -15,6 +15,8 @@ Checked: **Steps 1–4**, and **Step 15** (the GRH version).
 
 The outline describes the **compact edition** (`72fead10`), so statements were compared with it. Where the original archive (`40e56bab`) has a clear counterpart, it is noted (`original counterpart (note)`), with Shore companion rows for those locations. The main-path share is "n/a", because Shore covers the original archive only.
 
+**Search texts, v0.1.4.** The original archive has no licence file. In its rows, `needle` is now a name that occurs on the line, at most with its declaration keyword (as in `theorem X`), and `checked_claim` describes the line in our own words. Each line is still pinned by its fingerprint, so the checker's results are unchanged. Rows changed: 7.
+
 ## Result
 
 | Number | Value |

@@ -39,7 +39,7 @@ A task is finished when the script passes and the review is done. Its four numbe
 
 - **Paraphrase.** Write claims in your own words. Quote at most a few words of a source, and only when the exact wording matters.
 - **Pin versions.** Every source has an address, a version and a date. Every target location has a commit.
-- **Short code excerpts only.** A needle is one short piece of a single line. Do not paste blocks of code from sources whose licence does not allow it (see [NOTICE](NOTICE)).
+- **Short code excerpts only.** A needle is one short piece of a single line. For a source without a licence, such as the original archive, the needle is a name on the line, at most with its declaration keyword, the line is described in our own words, and its fingerprint pins it. Do not paste blocks of code from sources whose licence does not allow it (see [NOTICE](NOTICE)).
 - **Say what is mechanical and what is reading.** Fill `location_check` and `verdict_basis` honestly.
 - **Search before "not found".** Use `not searched` until the whole target has been searched.
 - **Disclose AI assistance.** If an AI helped, name it in the `auditor` field, together with the person who directed it.
