@@ -75,7 +75,7 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 
 ## In v0.1.5
 
-- **Trust test v1, an open measure** ([domains/lean-math/benchmark/v1/](domains/lean-math/benchmark/v1/)). 27 items from M. Rubinstein's outline of the shortened proof (Version 1.5.7, Steps 5–14): 16 FIND items, where the auditor finds the declaration in the compact edition itself, and 11 PAIR items, where a sentence comes with one declaration. The answer key was fixed before any run; only its SHA-256 is published. Dry runs used a separate made-up item. Anyone may run the test with their own auditor and publish the answers before the key opens on 15 February 2027 (UTC). Our own runs follow the same rules, which are in the v1 README.
+- **Trust test v1, an open measure** ([domains/lean-math/benchmark/v1/](domains/lean-math/benchmark/v1/)). 27 items from M. Rubinstein's outline of the shortened proof (Version 1.5.7, Steps 5–14): 16 FIND items, where the auditor finds the declaration in the compact edition itself, and 11 PAIR items, where a sentence comes with one declaration. The answer key was fixed before any run; only its SHA-256 is published. Dry runs used a separate made-up item. Anyone may run the test with their own auditor and publish the SHA-256 of their answer file before the key opens on 15 February 2027 (UTC); the file itself is published after. Our own runs follow the same rules, which are in the v1 README.
 
 ## Next
 

@@ -6,9 +6,12 @@ Usage: python3 score.py key.json answers.txt
 answers.txt holds one line per item:
   id: V1-01 | file: src/... | line: 12 | declaration: name | verdict: same | reason: ...
 A list marker before "id:" (such as "- ", "* " or "3. ") is allowed. Other lines are ignored.
+In every line, the dash characters U+2010 to U+2015 and the minus sign U+2212 are read as "-",
+and the item id is read in upper case ("v1-08" is read as "V1-08").
 
 Verdicts are read after normalization: lower case, surrounding spaces, backticks, asterisks,
-underscores, quotes and a final full stop removed, and a trailing remark in parentheses dropped.
+underscores, quotes and a final full stop removed, a trailing remark in parentheses dropped, and
+"-" and "_" inside the verdict read as spaces ("special-case" is read as "special case").
 A verdict that is not one of same, equivalent, special case, mismatch, not found is counted as
 invalid: it earns no point and is reported separately.
 
@@ -18,7 +21,9 @@ match the accepted name "Data.localAsk", but "Other.localAsk" does not.
 Corrected on 5 December 2026 while our first official run was in progress: written before that
 run's answers arrived, uploaded after; on that run the script of release v0.1.5 and this script
 give the same scores (verdict normalization, invalid verdicts, list markers, dotted-suffix names).
-The key and its fingerprint did not change.
+Corrected a second time on 5 December 2026, before our second official run (other dash
+characters, item ids in lower case, "-" and "_" in verdicts). On our first official run all three
+versions of the script give the same scores. The key and its fingerprint did not change.
 """
 import json
 import re
@@ -27,13 +32,15 @@ import sys
 VERDICTS = {"same", "equivalent", "special case", "mismatch", "not found"}
 SUPPORT = {"same", "equivalent", "special case"}
 LIST_MARKER = re.compile(r"^\s*(?:[-*•>]+|\d+[.)])\s*")
+DASHES = {cp: "-" for cp in list(range(0x2010, 0x2016)) + [0x2212]}
 
 
 def norm_verdict(text):
     v = text.strip()
     v = re.sub(r"\s*\(.*\)\s*$", "", v)
     v = v.strip().strip("`*_\"'“”‘’ ").rstrip(".").strip().strip("`*_\"'“”‘’ ")
-    v = re.sub(r"\s+", " ", v.lower())
+    v = v.lower().replace("-", " ").replace("_", " ")
+    v = re.sub(r"\s+", " ", v).strip()
     return v if v in VERDICTS else "invalid"
 
 
@@ -47,7 +54,7 @@ def parse(path):
     answers = {}
     with open(path, encoding="utf-8") as fh:
         for raw in fh:
-            line = LIST_MARKER.sub("", raw.strip(), count=1)
+            line = LIST_MARKER.sub("", raw.translate(DASHES).strip(), count=1)
             line = line.lstrip("*_` ")
             if not line.lower().startswith("id"):
                 continue
@@ -58,7 +65,7 @@ def parse(path):
                     key = re.sub(r"[^a-z]", "", k.lower())
                     fields[key] = v.strip().strip("*_` ")
             if "id" in fields:
-                answers[fields["id"]] = fields
+                answers[fields["id"].upper()] = fields
     return answers
 
 
