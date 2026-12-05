@@ -2,7 +2,7 @@
 
 Can an AI auditor tell a true claim about Lean code from a subtly false one? Benchmark v0 is a blind test of that: 100 claims about the two Lean editions of the first case study, half of them true and half carrying a planted error. The protocol and the key were fixed before any test run (2026-11-29).
 
-**The key is now public, so this set can no longer be used blind.** It is published as a record of what was tested and how. A harder set is in preparation.
+**The key is now public, so this set can no longer be used blind.** It is published as a record of what was tested and how. A harder set, trust test v1, was published on 5 December 2026: see [../v1/](../v1/).
 
 ## File names
 
