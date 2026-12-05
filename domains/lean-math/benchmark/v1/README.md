@@ -10,7 +10,7 @@ This is an open measure, not a competition: there are no prizes and no ranking. 
 |---|---|
 | `items.md` | the 27 items (16 FIND, 11 PAIR) |
 | `instructions.md` | the instructions given to every auditor, including the verdict definitions, the answer format and the scoring rules |
-| `score.py` | the scoring script; it reads the key and an answer file. Corrected on 5 December 2026 while our first official run was in progress (the corrected script was written before that run's answers arrived and uploaded after; on that run the script of release v0.1.5 and the corrected script give the same scores): verdict text is normalized, an unknown verdict counts as invalid and earns no point, list markers before `id:` are accepted, and names are compared by dotted suffix (see the header of the script). Corrected a second time on 5 December 2026, before our second official run: other dash characters are read as `-`, item ids are read in upper case, and `-` and `_` inside a verdict count as spaces. On our first official run all three versions of the script give the same scores. The key and its fingerprint did not change. |
+| `score.py` | the scoring script; it reads the key and an answer file. It was corrected twice after the release; see "Changes after release" below. |
 | `manifest_grh-compact_72fead10.txt` | the git blob hash of every file of the target folder |
 | `KEY_SHA256` | the SHA-256 of `key.json`, which is published on the opening date. The last field of `key.json` is a random 256-bit number (a nonce), so the fingerprint cannot be guessed. The items were put in random order; the seed and the original order are in `key.json` and open with it. |
 
@@ -38,12 +38,25 @@ We run Claude, ChatGPT and Gemini ourselves, so the table is not empty if nobody
 
 - Our official Claude run: model **Fable 5.2**, level **Orta** (medium), as shown in the claude.ai interface (Turkish), the same setting as in the dry run.
 - Run 1, Claude (Fable 5.2, Orta), 5 December 2026: SHA-256 of the answer file `b2a37aecf0318475a33503c76ca5e100445dd04a6ae4407835d21deb69fe89b6`. The file and the transcript are published when the key opens.
+- Run 2, ChatGPT (free account, temporary chat), 5 December 2026: SHA-256 of the answer file `34cd1d94fe382b40616a8f963727ad636769bb2fa1d7281a15aa02f55aeb1c6c`. No model name was shown in the interface, also not in the saved chat; the personalization choice of the temporary chat was not recorded at run time. No model-switch notice was seen during the run. The file and the transcript are published when the key opens.
+- Gemini, 5 December 2026: could not run. In the free Gemini web app we found no code environment and no way to give it the code folder; in two dry runs it saw the archive only as truncated raw text. No official run was started.
 - Web search: in the claude.ai interface used for the dry run (5 December 2026) web search could not be switched off. The instructions forbid it, and every transcript is checked for the tools that were called. The report states, for each tool we run, whether web search could be switched off, and how many runs used a forbidden tool (web search, documents, connected apps, added folders) and were therefore repeated.
 
 ## Limits
 
 - The key was written by Claude and checked by a second Claude chat. The test measures agreement with this key, not the judgment of an expert.
 - 27 items, one text, one code base.
-- The results table gives, for each tool, the account type (paid or free) and the model name shown in the interface. Our Claude run uses a paid account and our ChatGPT run a free one (Gemini: as recorded); free accounts can get a different model and lower limits, so the side-by-side results are not a comparison under equal conditions.
+- The results table gives, for each tool, the account type (paid or free) and the model name shown in the interface. Our Claude run uses a paid account and our ChatGPT run a free one (Gemini could not run); free accounts can get a different model and lower limits, so the side-by-side results are not a comparison under equal conditions.
 - The outline was written by Rubinstein with Claude, Codex and Gemini (according to the outline's web page).
 - The outline is dated 29 November 2026. For a model whose training data ends before that date the items are new text; this cannot be assumed for later models, so each run records the model name and the date.
+
+## Changes after release
+
+The release v0.1.5 (5 December 2026, 17:14 UTC, commit `b24a7d7`) fixed the key fingerprint, the items, the instructions and the manifest. None of these has changed since. Later changes, all on 5 December 2026 (UTC times):
+
+| Commit | What changed | Why | Effect on scores |
+|---|---|---|---|
+| `991fcbe` (17:46) | `score.py`: verdict text is normalized; a blank or unknown verdict counts as invalid (before: as a rejection in PAIR items); list markers before `id:` are accepted; names are compared by dotted suffix (before: by the last component only). "Taking part": before the key opens, participants publish only the SHA-256 of their answer file (before: the answers themselves). The SHA-256 of run 1 was added. | A review of the released script found that formatted or blank verdicts were scored wrongly and that names were matched too loosely. Published answers would show the key to other participants. | None on run 1: the released script and the corrected one give the same scores. The corrected script was written while run 1 was in progress, before its answers arrived, and uploaded after. |
+| `d96fd00` (18:06) | `score.py`, second correction: other dash characters are read as `-`, item ids are read in upper case, and `-` and `_` inside a verdict count as spaces. The root README's sentence on taking part was brought in line with the rule above. | A review found that ids written as `V1‑08` (with a non-breaking hyphen) or `v1-09` were counted as missing, and `special-case` as invalid. | None: on runs 1 and 2 all three versions of the script give the same scores. Made before run 2. |
+| `d3ab9c0` (18:34) | Wording fixes outside this folder (root README, v0 README, licence page). | Out-of-date sentences. | None. |
+| the commit that adds this table | The SHA-256 of run 2; Gemini listed as "could not run"; this table. | Record of our runs. | None. |
