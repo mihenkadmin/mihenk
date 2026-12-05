@@ -4,7 +4,7 @@ Mihenk is an open method for auditing the fidelity of human-language claims agai
 
 *Mihenk* is Turkish for touchstone: the dark stone on which gold is rubbed to test its purity. Here the machine-checkable source is the touchstone. The human-language claims about it (papers, announcements, expositions, documentation) are the gold being tested.
 
-Status: **v0.1.4**, 2026-12-04: v0.1 plus the first Mihenk Card (v0.1.1), task-004 (v0.1.2), reader mode with the first statement-fidelity task (v0.1.3), and, in v0.1.4, a "Related work" section, a wording correction under "Contributions to other projects", and search texts for the original archive reduced to names. One domain (Lean mathematics), one case study, six finished tasks, one card.
+Status: **v0.1.5**, 2026-12-05: v0.1 plus the first Mihenk Card (v0.1.1), task-004 (v0.1.2), reader mode with the first statement-fidelity task (v0.1.3), a "Related work" section, a wording correction and names-only search texts for the original archive (v0.1.4), and, in v0.1.5, trust test v1, an open measure whose answer key was fixed and fingerprinted before any run. One domain (Lean mathematics), one case study, six finished tasks, one card, two trust tests.
 
 ## Why
 
@@ -73,11 +73,15 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 - **Mathlib in the checker.** Rows can now point into Mathlib at the commit the compact edition pins. Every Mathlib theorem that a reader column cites has its own `basis (not scored)` row, so the checker confirms it.
 - All 582 located rows of tasks 001–006 pass the checker.
 
+## In v0.1.5
+
+- **Trust test v1, an open measure** ([domains/lean-math/benchmark/v1/](domains/lean-math/benchmark/v1/)). 27 items from M. Rubinstein's outline of the shortened proof (Version 1.5.7, Steps 5–14): 16 FIND items, where the auditor finds the declaration in the compact edition itself, and 11 PAIR items, where a sentence comes with one declaration. The answer key was fixed before any run; only its SHA-256 is published. Dry runs used a separate made-up item. Anyone may run the test with their own auditor and publish the answers before the key opens on 15 February 2027 (UTC). Our own runs follow the same rules, which are in the v1 README.
+
 ## Next
 
 - More Mihenk Cards for recent Lean proofs that rely on axioms.
 - More statement-fidelity tasks, and assumption-fidelity tasks.
-- A harder trust test.
+- Results of trust test v1, after the key opens on 15 February 2027 (UTC).
 - A second domain, software documentation against source code and tests ([domains/software-docs/](domains/software-docs/), an idea for now).
 - v0.2: a reader-mode site that shows each statement and each difference in the reader's notation, with the code details second. The `reader_*` columns are its data.
 
