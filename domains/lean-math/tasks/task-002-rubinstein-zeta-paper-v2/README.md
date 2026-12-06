@@ -15,6 +15,8 @@ The paper's Lean references are files of the **original archive** (`40e56bab`), 
 
 **Search texts, v0.1.4.** The original archive has no licence file. In its rows, `needle` is now a name that occurs on the line, at most with its declaration keyword (as in `theorem X`), and `checked_claim` describes the line in our own words. Where the removed text showed a value or formula, `comment` gives it as mathematics. Each line is still pinned by its fingerprint, so the checker's results are unchanged. Rows changed: 50.
 
+**Paths.** The `edition` column says which source a row points to. In rows whose `edition` begins with `compact`, `file` is relative to the folder `grh-compact/` of `lsernau/grh-lean` at `72fead10`, so `src/Lib/…` is `grh-compact/src/Lib/…` in that repository. In rows whose `edition` begins with `original`, `file` is relative to the root of `leanprover-community/riemann-hypothesis`, branch `original`, at `40e56bab`. Rows whose `edition` is `Shore rh-proof-dependencies v0.2.1` point to that dataset's file `decls.csv.gz`.
+
 ## Result
 
 | Number | Value |

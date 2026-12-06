@@ -17,6 +17,8 @@ The outline describes the **compact edition** (`72fead10`), so statements were c
 
 **Search texts, v0.1.4.** The original archive has no licence file. In its rows, `needle` is now a name that occurs on the line, at most with its declaration keyword (as in `theorem X`), and `checked_claim` describes the line in our own words. Each line is still pinned by its fingerprint, so the checker's results are unchanged. Rows changed: 7.
 
+**Paths.** The `edition` column says which source a row points to. In rows whose `edition` begins with `compact`, `file` is relative to the folder `grh-compact/` of `lsernau/grh-lean` at `72fead10`, so `src/Lib/…` is `grh-compact/src/Lib/…` in that repository. In rows whose `edition` begins with `original`, `file` is relative to the root of `leanprover-community/riemann-hypothesis`, branch `original`, at `40e56bab`. Rows whose `edition` is `Shore rh-proof-dependencies v0.2.1` point to that dataset's file `decls.csv.gz`.
+
 ## Result
 
 | Number | Value |
@@ -35,7 +37,7 @@ Not scored (31 rows): 10 `original counterpart (note)` and 9 Shore companion row
 
 - **`not found` (A2.12).** The outline's proposition that the error term tends to 0 has no Lean statement: all 36 lines of the compact archive that mention `primeError` were read. This is not an error: the outline does not say it is in the code, and proves it itself.
 - **A1.1, different route.** The outline explains Landau's idea on ψ(x) − x and says that the proof applies it to another sum; the code does the same (it applies the step to `primeError`).
-- **A4.3, citation.** A file path is incomplete: the correct path is `Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean`.
+- **A4.3, citation.** The outline gives the file as `Lib/Analytic/QuadraticTwist.lean`; that is a folder. The file is `src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean` (the outline writes paths without `src/`).
 - **A15.4, A15.9.** The outline defers these points to Steps 6 and 10, which are outside the checked part.
 
 In this table, `source` gives the outline's version, step and statement.

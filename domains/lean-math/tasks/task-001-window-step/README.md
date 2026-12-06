@@ -4,6 +4,8 @@
 
 One proof step, the Landau-type **window step**, is stated in five different expositions. This task links all five to the Lean code, which serves as their common coordinate system. Each row shows how a source's version of the step differs from the code: the window, the exponent, the sign condition, the treatment of the pole at s = 1.
 
+**Paths.** The `edition` column says which source a row points to. In rows whose `edition` begins with `compact`, `file` is relative to the folder `grh-compact/` of `lsernau/grh-lean` at `72fead10`, so `src/Lib/…` is `grh-compact/src/Lib/…` in that repository. In rows whose `edition` begins with `original`, `file` is relative to the root of `leanprover-community/riemann-hypothesis`, branch `original`, at `40e56bab`. Rows whose `edition` is `Shore rh-proof-dependencies v0.2.1` point to that dataset's file `decls.csv.gz`.
+
 ## Result
 
 | Source | Check rows | Located | Mismatches | Main-path share |
