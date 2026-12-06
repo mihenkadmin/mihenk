@@ -8,10 +8,11 @@
 | [task-004-matrix-system-scalars](task-004-matrix-system-scalars/) | exposition fidelity (definitions) | D. Rui, outline, Definitions 3.1–3.5 (scalars and readings) | compact | 8 | 7 (5) | 6/7 | 6/6 | 0 | n/a | done, not yet reviewed |
 | [task-005-rh-grh-statements](task-005-rh-grh-statements/) | **statement fidelity** | L. Alpöge's announcement; E. Bombieri (Clay); Wikipedia, fixed revision | original + compact + Mathlib | 36 | 4 (2) | 4/4 | 4/4 | 0 | n/a | done, not yet reviewed |
 | [task-006-riemann-rev-paper-statements](task-006-riemann-rev-paper-statements/) | exposition fidelity | riemann-rev reading project, paper of 2 Dec 2026 (**written by Claude**), Theorems 1.1, 1.2, Corollary 1.3 | compact (+ one Mathlib row) | 4 | 3 (3) | 3/3 | 3/3 | 0 | n/a | done, not yet reviewed |
+| [task-007-blueprint-rsad-three-nodes](task-007-blueprint-rsad-three-nodes/) | exposition fidelity | riemann-blueprint (`chrisflav/riemann-blueprint`), two of the three nodes flagged by Riemann Statement a Day (readings **made by Claude**) | original | 36 | 10 (10) | 10/10 | 8/10 | 2 | 10/10 | **provisional**, not yet reviewed by a person |
 
-The numbers come from `python3 scripts/mihenk_measure.py`. All located rows pass `scripts/check_table.py`: 535 in tasks 001–003, 7 in task-004, 36 in task-005 and 4 in task-006 (582 in all). The other 70 rows have no location by design, for example notes, background facts, `not found` and `not searched` rows: 69 in tasks 001–003 and 1 in task-004. Nineteen rows of tasks 005–006 point into Mathlib and need a Mathlib checkout (see task-005); without one they are UNVERIFIED.
+The numbers come from `python3 scripts/mihenk_measure.py`. All located rows pass `scripts/check_table.py`: 535 in tasks 001–003, 7 in task-004, 36 in task-005, 4 in task-006 and 35 in task-007 (617 in all). The other 71 rows have no location by design, for example notes, background facts, `not found` and `not searched` rows: 69 in tasks 001–003, 1 in task-004 and 1 in task-007. Nineteen rows of tasks 005–006 point into Mathlib and need a Mathlib checkout (see task-005); without one they are UNVERIFIED.
 
-Tasks 001–003 are in the legacy v0 layout; tasks 004–006 are in format mihenk-v0 with the reader columns (see [schema/README.md](../../../schema/README.md)).
+Tasks 001–003 are in the legacy v0 layout; tasks 004–007 are in format mihenk-v0 with the reader columns (see [schema/README.md](../../../schema/README.md)).
 
 ## Opening a new task
 

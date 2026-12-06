@@ -41,6 +41,10 @@ own terms.
    Each is cited in the task READMEs and tables with its address, version and date. Their statements are
    paraphrased in our own words; no long passages are quoted. Among them, the riemann-rev reading project
    (nasqret/riemann-rev, BSD Zero Clause License) is used in task-006.
+   The reading blueprint chrisflav/riemann-blueprint (commit 137d9760) and the readings of Riemann Statement a
+   Day (riemannstatementaday/riemannstatementaday.github.io, data/readings.json at commit 00fdc162), both without
+   a licence file, are used in task-007: node and reading identifiers, file paths, verdict labels, and paraphrase
+   in our own words, with at most a few quoted words.
 
 6. Mathlib (leanprover-community/mathlib4), commit 56a005855ea17e0b0958f73ec801ae140b0a1679
    Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
