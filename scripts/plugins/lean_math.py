@@ -12,6 +12,9 @@ Targets in this domain:
   mathlib   leanprover-community/mathlib4 at the commit pinned in the compact edition's lake-manifest.json,
             56a005855ea17e0b0958f73ec801ae140b0a1679 (rows whose target_work names mathlib4)
   dataset   Shore rh-proof-dependencies v0.2.1, decls.csv.gz (main path = in_cone)
+  alpoge    L. Alpöge, statements_only.tar.gz (alpo.ge, 7 Dec 2026), unpacked; rows whose target_work names
+            statements_only.tar.gz. No licence: the files are not in this repository; download and unpack the
+            archive next to the mihenk folder (see task-008).
 Without a Mathlib checkout, Mathlib rows are UNVERIFIED (file not found), never FAIL.
 """
 import csv, gzip, os, re
@@ -22,14 +25,17 @@ DEFAULT_ROOTS = {  # relative to the mihenk folder
     'compact': os.path.join('..', 'grh-compact', 'grh-compact'),
     'mathlib': os.path.join('..', 'mathlib4'),
     'dataset': os.path.join('..', 'shore', 'decls.csv.gz'),
+    'alpoge': os.path.join('..', 'alpoge-statements'),
 }
 SHORE_FIELDS = ('decl', 'file', 'start_line', 'end_line', 'in_cone')
 
 
 def target_of(row):
-    """'mathlib', 'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work`."""
+    """'alpoge', 'mathlib', 'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work`."""
     work = (row.get('target_work') or '').strip().lower()
     if work:
+        if 'statements_only.tar.gz' in work:
+            return 'alpoge'
         if 'mathlib' in work:
             return 'mathlib'
         return 'compact' if 'compact' in work else 'original'

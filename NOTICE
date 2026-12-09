@@ -45,14 +45,23 @@ own terms.
    Day (riemannstatementaday/riemannstatementaday.github.io, data/readings.json at commit 00fdc162), both without
    a licence file, are used in task-007: node and reading identifiers, file paths, verdict labels, and paraphrase
    in our own words, with at most a few quoted words.
+   task-008 uses L. Alpöge's archive statements_only.tar.gz (https://alpo.ge/statements_only.tar.gz, 7 Dec 2026,
+   SHA-256 8320c39d...6796), which carries no licence: it is not in this repository, and the task gives only file
+   paths, line numbers, declaration names and summaries in our own words, no code text. The announcement (a post
+   on X, 7 Dec 2026) is paraphrased in our own words from a screenshot; nothing is quoted from it.
 
 6. Mathlib (leanprover-community/mathlib4), commit 56a005855ea17e0b0958f73ec801ae140b0a1679
    Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
    Used here: single-line search texts (column `needle`), declaration names, file paths and line numbers, in
-   tasks 004-006.
+   tasks 004-006. task-008 cites Mathlib file paths and line numbers at master
+   9f5e3ee2890d150b4b0cd169c90365256c03287b in comments only.
 
-7. Standard formulations used in task-005
+7. Standard formulations used in task-005 and task-008
    E. Bombieri, "Problems of the Millennium: the Riemann Hypothesis", official problem description of the Clay
    Mathematics Institute (2000), and the Wikipedia article "Generalized Riemann hypothesis", revision
    1389230675 (CC BY-SA 4.0). Both are cited with address and version and paraphrased in our own words; nothing
    is quoted from them.
+   task-008: the Wikipedia articles "abc conjecture" (revision 1389250001), "Roth's theorem" (1377938016),
+   "Skolem problem" (1389993145), "Extended Riemann hypothesis" (1389450817) and "Faltings' theorem"
+   (1385958980), CC BY-SA 4.0; and S. Fan and R. von Känel, arXiv:2501.17155v2 (arXiv licence). Cited with
+   address and version and paraphrased in our own words; nothing is quoted from them.
