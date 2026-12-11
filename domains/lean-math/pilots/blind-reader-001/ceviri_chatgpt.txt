@@ -1,0 +1,175 @@
+T1 — Riemann Hypothesis (Riemann Hipotezi)
+Mathematical statement:
+
+The Riemann zeta function has the property that every zero, except for its trivial zeros and the exceptional point \(s=1\), has real part equal to \(1/2\).
+
+More precisely:
+
+Conditions and quantifiers, one by one:
+1. For every complex number \(s\).
+2. Assume that the Riemann zeta function vanishes at \(s\):
+   \[
+   \zeta(s)=0.
+   \]
+3. Assume that there is no natural number \(n\) such that
+   \[
+   s=-2(n+1).
+   \]
+   In other words, \(s\) is not one of the negative even integers \(-2,-4,-6,\ldots\).
+4. Assume that
+   \[
+   s\neq 1.
+   \]
+5. Then the real part of \(s\) must be
+   \[
+   \operatorname{Re}(s)=\frac12.
+   \]
+Uncertainties:
+- None about the logical structure.
+- The definition explicitly uses the function riemannZeta, defined as the even Hurwitz zeta function with parameter zero.
+
+T2 — Statement S2
+Mathematical statement:
+
+Every zero of the Riemann zeta function that is neither a trivial zero nor located at \(s=1\) has real part equal to \(1/2\).
+
+Conditions and quantifiers, one by one:
+1. For every complex number \(s\).
+2. Assume:
+   \[
+   \operatorname{riemannZeta}(s)=0.
+   \]
+3. Assume there does not exist a natural number \(n\) such that:
+   \[
+   s=-2(n+1).
+   \]
+4. Assume:
+   \[
+   s\neq 1.
+   \]
+5. Then:
+   \[
+   \operatorname{Re}(s)=\frac12.
+   \]
+Uncertainties:
+- None about the logical meaning.
+- S2 is logically identical to the Riemann Hypothesis definition supplied for T1.
+
+T3 — Statement S3
+Mathematical statement:
+
+For every positive integer level \(N\), every complex-valued Dirichlet character \(\chi\) of level \(N\), and every complex number \(s\), if the real part of \(s\) is greater than \(1/2\), and either the character is not the principal character or \(s\) is not equal to \(1\), then the Dirichlet \(L\)-function associated with \(\chi\) does not vanish at \(s\).
+
+Conditions and quantifiers, one by one:
+1. For every natural number \(N\).
+2. \(N\) is required to be nonzero (the [NeZero N] assumption).
+3. For every Dirichlet character
+   \[
+   \chi:(\mathbb Z/N\mathbb Z)\longrightarrow\mathbb C.
+   \]
+4. For every complex number \(s\).
+5. Assume:
+   \[
+   \operatorname{Re}(s)>\frac12.
+   \]
+6. Assume at least one of the following is true:
+   - \(\chi\neq 1\): the character is not the character denoted by \(1\).
+   - \(s\neq 1\): the complex number is not equal to \(1\).
+7. Then:
+   \[
+   L(\chi,s)\neq 0.
+   \]
+Uncertainties:
+- The symbol \(1\) in the character comparison denotes the multiplicative identity character, conventionally the principal or trivial Dirichlet character.
+- The condition is an inclusive logical OR: either condition may hold, or both may hold.
+- The statement does not require \(\chi\) to be primitive.
+- The supplied definitions identify the Dirichlet \(L\)-function as a meromorphic continuation of the corresponding Dirichlet series.
+
+T4 — Statement S4
+Mathematical statement:
+
+For every positive integer level \(N\), every complex-valued Dirichlet character \(\chi\) of level \(N\), and every complex number \(s\), if the real part of \(s\) lies strictly between \(0\) and \(1\), and the associated Dirichlet \(L\)-function vanishes at \(s\), then the real part of \(s\) must equal \(1/2\).
+
+Conditions and quantifiers, one by one:
+1. For every natural number \(N\).
+2. \(N\) must be nonzero.
+3. For every Dirichlet character
+   \[
+   \chi:(\mathbb Z/N\mathbb Z)\longrightarrow\mathbb C.
+   \]
+4. For every complex number \(s\).
+5. Assume:
+   \[
+   \operatorname{Re}(s)>0.
+   \]
+6. Assume:
+   \[
+   \operatorname{Re}(s)<1.
+   \]
+7. Assume:
+   \[
+   L(\chi,s)=0.
+   \]
+8. Then:
+   \[
+   \operatorname{Re}(s)=\frac12.
+   \]
+Uncertainties:
+- No uncertainty about the logical structure.
+- There is no primitivity condition on \(\chi\).
+- The statement concerns zeros strictly inside the critical strip, meaning \(0<\operatorname{Re}(s)<1\).
+
+T5 — Statement S5
+Mathematical statement:
+
+For every positive integer level \(N\), every primitive complex-valued Dirichlet character \(\chi\) of level \(N\), and every complex number \(s\), if the real part of \(s\) lies strictly between \(0\) and \(1\), and the associated Dirichlet \(L\)-function vanishes at \(s\), then the real part of \(s\) must equal \(1/2\).
+
+Conditions and quantifiers, one by one:
+1. For every natural number \(N\).
+2. \(N\) must be nonzero.
+3. For every Dirichlet character
+   \[
+   \chi:(\mathbb Z/N\mathbb Z)\longrightarrow\mathbb C.
+   \]
+4. Assume that \(\chi\) is primitive:
+   \[
+   \operatorname{conductor}(\chi)=N.
+   \]
+5. For every complex number \(s\).
+6. Assume:
+   \[
+   \operatorname{Re}(s)>0.
+   \]
+7. Assume:
+   \[
+   \operatorname{Re}(s)<1.
+   \]
+8. Assume:
+   \[
+   L(\chi,s)=0.
+   \]
+9. Then:
+   \[
+   \operatorname{Re}(s)=\frac12.
+   \]
+Uncertainties:
+- The supplied definition says that a character is primitive precisely when its level equals its conductor.
+- The conductor is defined as the infimum of the set of levels through which the character factors.
+- The supplied excerpt does not establish additional properties of the conductor, such as whether that infimum is always attained. The formal condition itself is unambiguous.
+
+Comparison of T1–T5
+Theorem	Function	Character restriction	Zero condition	Conclusion
+T1	Riemann zeta	None	Nontrivial zeros	Real part = 1/2
+T2	Riemann zeta	None	Nontrivial zeros	Real part = 1/2
+T3	Dirichlet L-function	None; excludes one exceptional combination	Real part greater than 1/2	Function is nonzero
+T4	Dirichlet L-function	Any character	Zero inside critical strip	Real part = 1/2
+T5	Dirichlet L-function	Primitive characters only	Zero inside critical strip	Real part = 1/2
+
+Important logical distinction:
+- T1 and T2 are the same statement.
+- T3 asserts the absence of zeros in the half-plane to the right of the critical line, subject to its exceptional-character/point condition.
+- T4 asserts that every zero inside the critical strip lies on the critical line, for all Dirichlet characters.
+- T5 makes the same assertion as T4 but only for primitive characters.
+T4 is therefore stronger than T5 in terms of the range of characters covered: every primitive character is a Dirichlet character, but not every Dirichlet character is primitive.
+
+One final qualification: These are translations of the formal propositions, not claims that the theorems have been proved. The declarations theorem T1, ..., theorem T5 show the types of the claimed results, but the supplied text does not include their proofs.

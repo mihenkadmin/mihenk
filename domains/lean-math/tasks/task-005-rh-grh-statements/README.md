@@ -59,7 +59,7 @@ Mathlib paths are under `Mathlib/NumberTheory/`: `LSeries/RiemannZeta.lean`, `LS
 ## What the code states (reader mode, in brief)
 
 - **RH.** For every complex s with ζ(s) = 0, s not one of −2, −4, …, and s ≠ 1: Re s = 1/2. Mathlib's ζ is a function on all of ℂ and has a value at s = 1, namely (γ − log 4π)/2. The extra hypothesis s ≠ 1 therefore excludes nothing, because ζ(s) ≠ 0 for Re s ≥ 1. Compared with Bombieri, whose ζ has a pole at 1, the statement is equivalent (S1-c).
-- **GRH.** Three statements, for every N ≥ 1 and every Dirichlet character χ mod N: (a) L(s, χ) ≠ 0 for Re s > 1/2, unless χ is trivial and s = 1; (b) zeros with 0 < Re s < 1 lie on Re s = 1/2; (c) the same for primitive χ. For primitive χ, (c) is equivalent to the article's statement about nontrivial zeros. The code also covers imprimitive χ in the strip, and gives the half-plane form (a). It says nothing for Re s ≤ 0, where imprimitive characters have extra zeros on Re s = 0, as the article itself notes (S2-c).
+- **GRH.** Three statements, for every N ≥ 1 and every Dirichlet character χ mod N: (a) L(s, χ) ≠ 0 for Re s > 1/2 and (χ, s) ≠ (trivial, 1); at χ trivial, s = 1 the statement says nothing; (b) zeros with 0 < Re s < 1 lie on Re s = 1/2; (c) the same for primitive χ. For primitive χ, (c) is equivalent to the article's statement about nontrivial zeros. The code also covers imprimitive χ in the strip, and gives the half-plane form (a). It says nothing for Re s ≤ 0, where imprimitive characters have extra zeros on Re s = 0, as the article itself notes (S2-c).
 
 ## How to check the Mathlib rows
 

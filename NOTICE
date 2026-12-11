@@ -65,3 +65,13 @@ own terms.
    "Skolem problem" (1389993145), "Extended Riemann hypothesis" (1389450817) and "Faltings' theorem"
    (1385958980), CC BY-SA 4.0; and S. Fan and R. von Känel, arXiv:2501.17155v2 (arXiv licence). Cited with
    address and version and paraphrased in our own words; nothing is quoted from them.
+
+8. Model output from ChatGPT (OpenAI), used in the blind reader pilot
+   domains/lean-math/pilots/blind-reader-001/ceviri_chatgpt.txt is the unedited answer of ChatGPT (temporary
+   chat, 9 Dec 2026; the interface showed no model name) to a prompt we wrote. It is AI-generated text and is
+   labelled as such; it is not presented as written by a person. OpenAI's Terms of Use (version for users
+   outside the EEA, Switzerland and the UK, effective 1 January 2026, read 10 December 2026) assign the output
+   to the user, ask that output not be presented as human-generated and that it be reviewed before sharing;
+   OpenAI's sharing and publication policy asks that AI-generated content be clearly marked. The prompt itself
+   is not included, because it contains Lean text of the compact edition (whose statements come from the
+   original archive) and Mathlib definitions; the pilot's README gives its SHA-256 and says how it was built.
