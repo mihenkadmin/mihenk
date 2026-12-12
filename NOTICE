@@ -85,7 +85,7 @@ own terms.
    comparator file lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean and
    lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean state "Copyright 2026 The Formal
    Conjectures Authors" and that they were modified.
-   Used in task-012: single-line search texts (column `needle`), declaration names, file paths, line numbers and
-   SHA-256 fingerprints of lines in lean/; the paper (build/main.tex), CONTENTS.md and lean/docs/384.md
-   paraphrased in our own words, with at most a few quoted words. The files themselves are not in this
-   repository.
+   Used in tasks 012 and 013: single-line search texts (column `needle`), declaration names, file paths, line
+   numbers and SHA-256 fingerprints of lines in lean/; the papers (build/main.tex of each task's preprint),
+   CONTENTS.md, lean/docs/384.md and lean/docs/383.md paraphrased in our own words, with at most a few quoted
+   words. The files themselves are not in this repository.

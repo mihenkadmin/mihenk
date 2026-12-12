@@ -69,4 +69,5 @@ The release v0.1.5 (5 December 2026, 17:14 UTC, commit `b24a7d7`) fixed the key 
 | `e8e8a98` (12 Dec 2026, 10:20) | task-010 added (provisional); tasks/README, root README and NOTICE updated. | New task. | None. |
 | `2e6077b` (12 Dec 2026, 12:09) | task-011 added (provisional); tasks/README, root README and NOTICE updated. task-002 and task-003: re-check notes against the revised sources (no row affected). | New task; sources revised on 9 and 11 December 2026. | None. |
 | `f8a0067` (12 Dec 2026, 12:26) | Corrections: task-007 P3, task-010 CS2, PC2 (verdicts), CS4 (wording); found by the blind pass of task-011. Root README, tasks/README and the task-011 README updated to match. | Corrections after release. | None. |
-| the commit that adds this row | task-012 added (provisional); tasks/README, root README, NOTICE and the checkers' path lists (Python and PowerShell) updated. | New task. | None. |
+| `75dfa27` (12 Dec 2026, 19:52) | task-012 added (provisional); tasks/README, root README, NOTICE and the checkers' path lists (Python and PowerShell) updated. | New task. | None. |
+| the commit that adds this row | task-013 added (provisional); tasks/README, root README and NOTICE updated. task-008 table.csv: line endings changed from CRLF to LF, content unchanged. | New task; the same line endings as the other tables. | None. |
