@@ -45,7 +45,8 @@ own terms.
    Day (riemannstatementaday/riemannstatementaday.github.io, data/readings.json at commit 00fdc162), both without
    a licence file, are used in task-007: node and reading identifiers, file paths, verdict labels, and paraphrase
    in our own words, with at most a few quoted words. task-009 uses the same blueprint commit in the same way for
-   three definition nodes, and task-010 for five theorem nodes and their proof sketches.
+   three definition nodes, task-010 for five theorem nodes and their proof sketches, and task-011 for one theorem
+   node and its proof sketch.
    task-008 uses L. Alpöge's archive statements_only.tar.gz (https://alpo.ge/statements_only.tar.gz, 7 Dec 2026,
    SHA-256 8320c39d...6796), which carries no licence: it is not in this repository, and the task gives only file
    paths, line numbers, declaration names and summaries in our own words, no code text. The announcement (a post

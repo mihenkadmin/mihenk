@@ -9,6 +9,8 @@ https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.tex
 
 Checked: the numbered statements of **Parts I and II**, and the Lean inputs the paper names for them. Later parts and later versions of the paper have not been checked.
 
+**Re-check, 2026-12-12.** Compared with the version revised on 9 December 2026 (still called Version 2): no statement, number or page cited in the table has changed. The comparison covered the LaTeX source line by line with whitespace ignored, and the PDF page by page. The changes lie outside the statements cited in the table. Compared files: zeta-paper_v2.tex of 22 November 2026, SHA-256 e0f49211daeb4156c80f912469c601091f7863418c7b93bea237bae90a9c0500; zeta-paper_v2.tex revised 9 December 2026, SHA-256 d59bd74e378c3c45b5ec5fa9425bf1a69c9e8dae7ee90a23a199c5b051570c34.
+
 ## Target
 
 The paper's Lean references are files of the **original archive** (`40e56bab`), so statements were compared with it. For the main statements, the counterpart in the **compact edition** (`72fead10`) is listed as well (`compact counterpart (not scored)`). Every original-archive location has a Shore companion row (`-shore`) with its main-path value.
