@@ -44,7 +44,8 @@ own terms.
    The reading blueprint chrisflav/riemann-blueprint (commit 137d9760) and the readings of Riemann Statement a
    Day (riemannstatementaday/riemannstatementaday.github.io, data/readings.json at commit 00fdc162), both without
    a licence file, are used in task-007: node and reading identifiers, file paths, verdict labels, and paraphrase
-   in our own words, with at most a few quoted words.
+   in our own words, with at most a few quoted words. task-009 uses the same blueprint commit in the same way for
+   three definition nodes.
    task-008 uses L. Alpöge's archive statements_only.tar.gz (https://alpo.ge/statements_only.tar.gz, 7 Dec 2026,
    SHA-256 8320c39d...6796), which carries no licence: it is not in this repository, and the task gives only file
    paths, line numbers, declaration names and summaries in our own words, no code text. The announcement (a post
@@ -54,7 +55,8 @@ own terms.
    Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
    Used here: single-line search texts (column `needle`), declaration names, file paths and line numbers, in
    tasks 004-006. task-008 cites Mathlib file paths and line numbers at master
-   9f5e3ee2890d150b4b0cd169c90365256c03287b in comments only.
+   9f5e3ee2890d150b4b0cd169c90365256c03287b in comments only. task-009 cites Mathlib file paths and line
+   numbers at 0df444a360eaa60ab8c11dca51a86af692955474 (the original archive's pin) in comments only.
 
 7. Standard formulations used in task-005 and task-008
    E. Bombieri, "Problems of the Millennium: the Riemann Hypothesis", official problem description of the Clay
