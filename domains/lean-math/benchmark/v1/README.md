@@ -65,4 +65,5 @@ The release v0.1.5 (5 December 2026, 17:14 UTC, commit `b24a7d7`) fixed the key 
 | `b1a2b38` (6 Dec 2026, 22:48) | task-007 added (provisional); root README, tasks/README and NOTICE updated. | New task. | None. |
 | `613fde8` (9 Dec 2026, 19:13) | task-008 added (provisional); tasks/README, root README, NOTICE and the checker's path list updated. | New task. | None. |
 | `9f2dc0b` (11 Dec 2026, 16:27) | Blind reader pilot 001 added (`domains/lean-math/pilots/blind-reader-001/`); root README and NOTICE updated. task-005, rows S2-a and S2-c and the README's GRH item: reader_statement wording clarified at χ = 1, s = 1; verdict unchanged. | Record of a pilot. A reading of the task-005 sentence was ambiguous (found by the blind reader pilot). | None. |
-| the commit that adds this row | task-009 added (provisional); tasks/README, root README and NOTICE updated. | New task. | None. |
+| `b17d7e7` (12 Dec 2026, 01:34) | task-009 added (provisional); tasks/README, root README and NOTICE updated. | New task. | None. |
+| the commit that adds this row | task-010 added (provisional); tasks/README, root README and NOTICE updated. | New task. | None. |
