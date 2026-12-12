@@ -2,7 +2,7 @@
 
 **Type:** exposition fidelity. **Checked:** 2026-12-06. Dates in this task, including `checked_on` in the table, are UTC days. **Auditor:** Claude (Anthropic), directed by Cengiz Yıldırım. **Layout:** format mihenk-v0, with the reader columns. **Status: provisional.**
 
-> **Provisional, not reviewed by a person.** The verdicts were reviewed only by two other chats of the same auditor. A mathematician's review is needed before they are cited, above all for the two `mismatch` rows (P6, P8).
+> **Provisional, not reviewed by a person.** The verdicts were reviewed only by two other chats of the same auditor. A mathematician's review is needed before they are cited, above all for the three `mismatch` rows (P3, P6, P8).
 >
 > **Same model family.** The readings that flagged these nodes were made by Claude Opus 5.5, and these rows were checked by Claude. Agreement between the two may reflect shared habits rather than independent confirmation.
 
@@ -39,8 +39,8 @@ Rows ending in `-shore` point to Shore's dataset `rh-proof-dependencies` v0.2.1 
 |---|---|
 | Check rows (statements) | 10 (10) |
 | Coverage | 10/10 |
-| Fidelity | 8/10 |
-| Mismatches | 2 |
+| Fidelity | 7/10 |
+| Mismatches | 3 |
 | Main-path share | 10/10 |
 
 | Row | Blueprint | Verdict | Where in the code |
@@ -49,7 +49,7 @@ Rows ending in `-shore` point to Shore's dataset `rh-proof-dependencies` v0.2.1 
 | L3 | `rem-local-parameters-weak`: full compatibility only for pinned-down parameters | equivalent | `Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean:29` |
 | P1 | `def-galois-reps-polarized`: polarized pair | equivalent | `AbelianVarietyTheory/Definitions/GaloisGeometry/DualIsConjByOne.lean:53` |
 | P2 | the existence of `r` | equivalent | `WeightsConjBis.lean:69` |
-| P3 | Hodge–Tate weights | equivalent | `WeightsConjBis.lean:62` |
+| P3 | Hodge–Tate weights | **mismatch** (corrected 2026-12-12) | `WeightsConjBis.lean:62` |
 | P4 | `w ∤ l`: dimension | same | `WeightsConjBis.lean:27` |
 | P5 | `w ∤ l`: abelian with `N = 0` | same | `WeightsConjBis.lean:29` |
 | P6 | `w ∤ l`: the tame square-free case | **mismatch** | `WeightsConjBis.lean:31` |
@@ -62,11 +62,20 @@ Other rows: 11 basis rows, 1 note `in code, not in text` (P9), 3 notes `reading`
 
 **L1–L4.** The remark describes the good representations more narrowly than the code: the code also counts twists of depth-zero representations by any character, and representations built from good cuspidal ones (`special case`). The remark's claim that the definition asks for full compatibility only at parameters that are pinned down holds (`equivalent`). Its last sentence, that the authors have not checked every use, concerns the blueprint's prose proofs and is not evaluated (L4).
 
-**P1–P11.** In two clauses the blueprint states a condition that differs from the Lean definition:
+**P1–P11.** In three clauses the blueprint states a condition that differs from the Lean definition:
+- **P3**, the Hodge–Tate weights: the text states the weights of $r$ at every embedding; the code fixes the list and ties it to $r$ only at places above `l` where the local component is spherical, or in the tame square-free case at a large enough prime (`IsQpBig`) or the abelian case, with `N = 0` (corrected on 2026-12-12, see below).
 - **P6**, away from `l`, tame square-free case: the text compares characteristic polynomials of Frobenius; the code compares them at Weil-group elements of degree 0, which are the inertia elements. The code also requires the completion to be `ℚ_g` with `n = 1` or `16n² < g`, and `N = 0` for the parameter.
 - **P8**, above `l`, tame or abelian case: the text asks for the right Weil–Deligne representation; the code asks only the weak compatibility of P4–P6 (an isomorphism only in the abelian case).
 
-Both differences are present in the unweakened form `Row0` too, so the text's remark that compatibility is "weakened" does not cover them. That weakening itself is a size condition on the prime (`IsQpBig`), which the text never states (P9). RSaD's reading of this node suggested comparing the two forms; the comparison clause by clause is ours. Neither difference affects the formal proof, which proves the definition as written in Lean. Whether the text's version follows from the published theorems it cites was not checked.
+The differences in P6 and P8 are present in the unweakened form `Row0` too, so the text's remark that compatibility is "weakened" does not cover them. That weakening itself is a size condition on the prime (`IsQpBig`), which the text never states (P9). RSaD's reading of this node suggested comparing the two forms; the comparison clause by clause is ours. None of the three differences affects the formal proof, which proves the definition as written in Lean. Whether the text's version follows from the published theorems it cites was not checked.
+
+## Corrections after release, 2026-12-12
+
+| Row | Old verdict | New verdict | Why |
+|---|---|---|---|
+| P3 | `equivalent` | `mismatch` (Confidence medium) | The fields `weights` and `weights_conj` (`WeightsConjBis.lean:60-63`) fix only the list HT. The list is tied to `r` only by `AboveB`: at spherical places (`crys`, `:43-46`) and in the tame square-free case at a large enough prime (`IsQpBig`) or the abelian case, with `N = 0` (`nice`, `:48-51`). Elsewhere above `l` the code says nothing about the Hodge–Tate weights of `r`. The text's sentence on the weights of `r` has no condition. |
+
+Found by the blind pass of task-011, which made the same observation for the related Lean notion `IsGalUAlt`; checked by us and by our second chat in the archive (`40e56bab`). The row's first reading looked only at the two weight fields. Its location, fingerprint and `-shore` row are unchanged (the `-shore` row's verdict follows the row). Rows P7 and P8 already cover the conditions above `l` and are unchanged. The same difference, larger, is corrected in task-010 (rows CS2, PC2).
 
 ## Not evaluated
 

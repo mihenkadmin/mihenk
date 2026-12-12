@@ -2,7 +2,7 @@
 
 **Type:** exposition fidelity (theorem statements). **Checked:** 2026-12-12. Dates in this task, including `checked_on` in the table, are UTC days. **Auditor:** Claude (Anthropic), directed by Cengiz Yıldırım; a first blind pass was made by a separate Claude agent. **Layout:** format mihenk-v0, with the reader columns. **Status: provisional.**
 
-> **Provisional, not reviewed by a person.** The verdicts were reviewed only by other chats of the same auditor. A mathematician's review is needed before they are cited, above all for the eight `mismatch` rows.
+> **Provisional, not reviewed by a person.** The verdicts were reviewed only by other chats of the same auditor. A mathematician's review is needed before they are cited, above all for the ten `mismatch` rows.
 >
 > **Same model family.** The blind pass and the final rows were both made by Claude. Agreement between them may reflect shared habits rather than independent confirmation.
 
@@ -42,16 +42,16 @@ Rows ending in `-shore` point to Shore's dataset `rh-proof-dependencies` v0.2.1 
 |---|---|
 | Check rows (statements) | 18 (18) |
 | Coverage | 18/18 |
-| Fidelity | 10/18 |
-| Mismatches | 8 |
+| Fidelity | 8/18 |
+| Mismatches | 10 |
 | Main-path share | 18/18 |
 
 Other rows: 18 `-shore` rows and 6 notes (`reading`, five of them proof-sketch readings). All 42 located rows pass the checker.
 
-Where the eight mismatches come from:
+Where the ten mismatches come from:
 
 - Fully inherited: LE1 (from task-009 rows LP1, LP6, LP12) and LG2 (from task-007 rows P6, P8).
-- Partly inherited: CS3 (task-007 row P6, with one new element: equality only for unramified parameters) and PC3 (from CS3 and CS4 of this task).
+- Partly inherited: CS2 (task-007 row P3 as corrected on 2026-12-12; the gap is larger here, because the weights are tied to $r$ only under NiceAlt), CS3 (task-007 row P6, with one new element: equality only for unramified parameters), PC2 (from CS2 of this task) and PC3 (from CS3 and CS4 of this task).
 - New: DZ2, DZ3, CS4, CS5.
 
 | Row | Blueprint | Verdict | Where in the code |
@@ -66,11 +66,13 @@ Where the eight mismatches come from:
 | DZ7 | the extension "on the way" | special case | `…/PAdicSplitting/InfLifts.lean:40` |
 | LG1 | `thm-local-global-ramified`: hypothesis | equivalent | `…/IntegralStructures/Development.lean:24` |
 | LG2 | conclusion, for every system | **mismatch** | `:24` |
-| CS1–CS2 | `thm-galois-reps-csd-above-l`: setting; weights | same | `…/ThirdPlaceSeries/WeightsConj.lean:55`, `:37` |
+| CS1 | `thm-galois-reps-csd-above-l`: setting | same | `…/ThirdPlaceSeries/WeightsConj.lean:55` |
+| CS2 | Hodge–Tate weights | **mismatch** (corrected 2026-12-12) | `:37` |
 | CS3 | compatibility at $w\nmid l$ | **mismatch** | `:36` |
 | CS4 | conditions at $w\mid l$ | **mismatch** | `:27` |
 | CS5 | abelian parameters above $l$ | **mismatch** | `:66` |
-| PC1–PC2 | `thm-galois-reps-polarized-cuspidal`: setting; weights | equivalent; same | `…/ThirdPlaceSeries/WeightsConj.lean:50`, `:54` |
+| PC1 | `thm-galois-reps-polarized-cuspidal`: setting | equivalent | `…/ThirdPlaceSeries/WeightsConj.lean:50` |
+| PC2 | Hodge–Tate weights | **mismatch** (corrected 2026-12-12) | `:54` |
 | PC3 | local properties | **mismatch** | `:54` |
 
 The `…` shortens the path; the full paths are in the table.
@@ -81,13 +83,23 @@ The `…` shortens the path; the full paths are in the table.
 
 **Depth-zero places (DZ).** The statement matches the code except at two points. At principal-series places the text assumes only that $r$ is de Rham above $l$, while the code assumes full compatibility there (R1) and supplies it elsewhere in the archive, from the compatibility at unramified places (DZ2); the formal proof is complete, and the difference is in how the node states its hypothesis. And the text's condition on "segments of length at least 2" concerns segments, while the code's concerns cuspidal representations of $\GL_m$ with $m\ge2$ (DZ3); read with "length" as the degree, the two agree.
 
-**Ramified places (LG)** and **conjugate self-dual and polarized cuspidal representations (CS, PC).** These nodes state their conclusions by reference to `def-galois-reps-polarized`. The code's conditions are weaker than that definition in the ways task-007 recorded (rows P6 and P8: inertia instead of Frobenius, and no full Weil–Deligne representation above $l$), and in two further ways in the code's own variant used here: equality is asked only for unramified parameters (CS3), and the conditions above $l$ hold only for tame parameters with $N=0$ (CS4, CS5). Where the text quantifies over all systems of local parameters, the code is more general (LG2, comment). The Lean names of `thm-galois-reps-csd-above-l` and `thm-galois-reps-polarized-cuspidal` are conditional statements; rows CS and PC compare only the content of their conclusions (CS-n1).
+**Ramified places (LG)** and **conjugate self-dual and polarized cuspidal representations (CS, PC).** These nodes state their conclusions by reference to `def-galois-reps-polarized`. The code's conditions are weaker than that definition in the ways task-007 recorded (rows P6 and P8: inertia instead of Frobenius, and no full Weil–Deligne representation above $l$), and in three further ways in the code's own variant used here: the Hodge–Tate weights are tied to $r$ only where NiceAlt holds (CS2, PC2; corrected on 2026-12-12), equality is asked only for unramified parameters (CS3), and the conditions above $l$ hold only for tame parameters with $N=0$ (CS4, CS5). Where the text quantifies over all systems of local parameters, the code is more general (LG2, comment). The Lean names of `thm-galois-reps-csd-above-l` and `thm-galois-reps-polarized-cuspidal` are conditional statements; rows CS and PC compare only the content of their conclusions (CS-n1).
 
 **Proof sketches.** None of the five sketches needs the broader form of the definition beyond what its own statement asks (row LE1). In particular, for `thm-compatibility-depth-zero` the only use of the type law we found on the code's path is over a field with a continuous isomorphism to $\mathbb Q_g$, and every twist has a real exponent (DZ-n1, with file names and line numbers). This is a reading of the sketches, not a check of the blueprint's prose proofs.
 
-**Blind pass compared.** The blind pass split the five statements into 55 scored rows (13 `mismatch`) and wrote 17 notes. It found every difference above. We adopted its reading of DZ3, which we had first rated `equivalent`. Two of its mismatches we record as a note instead (CS-n1): the Lean names of `thm-galois-reps-csd-above-l` and `thm-galois-reps-polarized-cuspidal` are conditional, giving the conclusion from the Gelfand–Kazhdan theorem and an existence row. Whether these conditions are proved without hypotheses was not traced; this is the open method question recorded in task-007 (`thm-grh-from-theta-integrals`). The blind pass counted the conditional form as a mismatch; our rows compare only the content of the conclusions. For the sketch of `thm-compatibility-depth-zero` it found the same single use of the type law, over $\mathbb Q_g$, and only real twists. It called the sketch of `thm-local-parameters-exist` borderline, which matches row LE1.
+**Blind pass compared.** The blind pass split the five statements into 55 scored rows (13 `mismatch`) and wrote 17 notes. It found every difference above except the one on the Hodge–Tate weights (CS2, PC2), which it also rated `same`; that one was found by the blind pass of task-011 (see Corrections after release). We adopted its reading of DZ3, which we had first rated `equivalent`. Two of its mismatches we record as a note instead (CS-n1): the Lean names of `thm-galois-reps-csd-above-l` and `thm-galois-reps-polarized-cuspidal` are conditional, giving the conclusion from the Gelfand–Kazhdan theorem and an existence row. Whether these conditions are proved without hypotheses was not traced; this is the open method question recorded in task-007 (`thm-grh-from-theta-integrals`). The blind pass counted the conditional form as a mismatch; our rows compare only the content of the conclusions. For the sketch of `thm-compatibility-depth-zero` it found the same single use of the type law, over $\mathbb Q_g$, and only real twists. It called the sketch of `thm-local-parameters-exist` borderline, which matches row LE1.
 
 Neither kind of difference affects the formal proof, which works with the statements as written in Lean.
+
+## Corrections after release, 2026-12-12
+
+| Row | Old verdict | New verdict | Why |
+|---|---|---|---|
+| CS2 | `same` | `mismatch` | The fields `weights` and `weights_conj` (`…/ThirdPlaceSeries/WeightsConj.lean:37-40`) fix only the list HT. The only field that ties HT to `r` is `jumps` of `LocalConditionsAbovePrime` (`:28-29`), and only where `NiceAlt` holds; `crys` (`:30`) states no weights. The text states the weights of `r` without a condition. |
+| PC2 | `same` | `mismatch` | The same fields, through `CuspUAlt` (`:54`); inherited from CS2. |
+| CS4 | `mismatch` | `mismatch` (unchanged) | Wording only: `reader_difference` said "crystalline at unramified places: same"; the code gives crystallinity at spherical places but no weights there (`:30`). |
+
+Found by the blind pass of task-011 (row GP3 there, for the same Lean notion `IsGalUAlt`); checked by us and by our second chat in the archive (`40e56bab`). The first reading of CS2 and PC2 looked only at the two weight fields and relied on task-007 row P3, which is corrected on the same day. Locations, fingerprints and `-shore` rows are unchanged (the `-shore` rows' verdicts follow their rows).
 
 ## Not evaluated
 
