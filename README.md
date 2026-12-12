@@ -85,7 +85,8 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 - **task-009, provisional**: the first three definitions of a scan of the reading blueprint `chrisflav/riemann-blueprint` (local parameters, the weighted Chebyshev function, zero-freeness for primitive characters), checked against the original archive after a blind first pass by a separate agent. 17 check rows: 13 `same`, 2 `special case`, 2 `mismatch`. Both mismatches are in the definition of local parameters, where the text states two laws more broadly than the Lean definition (the type law for every local field instead of $\mathbb Q_g$ only, and twists by $|\det|^s$ for all $s$ instead of real $s$); they do not affect the formal proof. Further definitions wait until the v1 key opens. Not yet reviewed by a person. See [task-009](domains/lean-math/tasks/task-009-blueprint-definitions-first-batch/).
 - **task-010, provisional**: five theorems of the same blueprint that use local parameters, in the order in which they build on each other (existence of local parameters, compatibility at depth-zero places, local–global compatibility at ramified places, and two existence theorems for Galois representations), checked against the original archive after a blind first pass by a separate agent. 18 check rows: 2 `same`, 3 `equivalent`, 3 `special case`, 10 `mismatch`. In each mismatch the text asks for more than the Lean statement, and none affects the formal proof. Two are fully inherited (LE1 from task-009, LG2 from task-007), four partly (CS2 from task-007 row P3 as corrected, with a larger gap here; CS3 from task-007 row P6 with one new element; PC2 from CS2; PC3 from CS3 and CS4), and four are new (DZ2, DZ3, CS4, CS5). CS2 and PC2 were corrected from `same` on 2026-12-12, after release; see the task's "Corrections after release". The proof sketches were read, without a score, for whether they rely on the broader definition; none does beyond its own statement. Not yet reviewed by a person. See [task-010](domains/lean-math/tasks/task-010-blueprint-theorems-local-parameters/).
 - **task-011, provisional**: one theorem node of the same blueprint, Zelevinsky's classification by segments, which names 23 Lean declarations, checked against the original archive after a blind first pass by a separate agent. 12 check rows: 3 `same`, 4 `equivalent` (two of them inside another statement), 1 `special case`, 4 `mismatch`. In each mismatch the text asks for more than the Lean statement, and none affects the formal proof. One is partly inherited (GP3, from task-010 rows CS3 and CS4, with one new element on the Hodge–Tate weights; this element also bears on task-010 rows CS2 and PC2, corrected on 2026-12-12), and three are new (ZS5, ZS8, GP1). The text uses one term for two different representations attached to a segment; the task records which one each Lean statement uses. Not yet reviewed by a person. See [task-011](domains/lean-math/tasks/task-011-blueprint-zelevinsky-segments/).
-- All 748 located rows of tasks 001–011 pass the checker. The 21 rows of task-008 need the archive, unpacked next to the mihenk folder; without it they are UNVERIFIED.
+- **task-012, provisional**: OpenAI's release of 12 December 2026 in `openai/math` (result family 384, a claimed proof of the extended Riemann hypothesis for Dedekind zeta functions): the paper, the catalogue entry and the scope page of the Lean formalization, checked against the five comparator statements after a blind first pass by a separate agent. 8 check rows: 3 `same`, 3 `equivalent`, 2 `special case`, no mismatch. The catalogue entry speaks of all Dirichlet $L$-functions where the comparator statement has primitive characters; in the critical strip the two say the same (row ER4). The task says nothing about whether the proofs are correct. The auditor is a model of Anthropic, a competitor of OpenAI; every verdict gives the file and line it rests on. Not yet reviewed by a person. See [task-012](domains/lean-math/tasks/task-012-openai-erh-384/).
+- All 761 located rows of tasks 001–012 pass the checker. The 21 rows of task-008 need the archive, unpacked next to the mihenk folder, and the 13 rows of task-012 a clone of `openai/math`; without them they are UNVERIFIED.
 
 ## Next
 
@@ -120,6 +121,8 @@ any-folder/
   mathlib4/                      optional, for the Mathlib rows of tasks 005-006:
                                  git clone https://github.com/leanprover-community/mathlib4 mathlib4
                                  git -C mathlib4 checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
+  openai-math/                   optional, for task-012: git clone https://github.com/openai/math openai-math
+                                 git -C openai-math checkout 0a7d702ba75db81ba09de7600adeefcd637588c1
 ```
 
 Then, from the `mihenk` folder:
@@ -135,7 +138,7 @@ On Windows without Python:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 -Quiet
 ```
 
-Other paths can be given with `--root original=<dir>` (Python) or `-Original <dir>` (PowerShell); likewise `compact`, `mathlib` and `dataset` (`-Compact`, `-Mathlib`, `-Decls`). Without a Mathlib checkout the 19 Mathlib rows are UNVERIFIED, never FAIL. All scripts only read the sources.
+Other paths can be given with `--root original=<dir>` (Python) or `-Original <dir>` (PowerShell); likewise `compact`, `mathlib`, `openai` and `dataset` (`-Compact`, `-Mathlib`, `-OpenAI`, `-Decls`). Without a Mathlib checkout the 19 Mathlib rows are UNVERIFIED, never FAIL. All scripts only read the sources.
 
 ## Data format
 

@@ -26,11 +26,13 @@ Default layout (relative to this script, i.e. the mihenk folder sits next to the
   ..\..\alpoge-statements           L. Alpöge, statements_only.tar.gz (alpo.ge, 7 Dec 2026), unpacked; rows whose
                                     target_work names statements_only.tar.gz (task-008). Optional: without it
                                     these rows are UNVERIFIED, never FAIL.
+  ..\..\openai-math                 openai/math at 0a7d702b; rows whose target_work names openai/math (task-012).
+                                    Optional: without it these rows are UNVERIFIED, never FAIL.
   ..\..\shore\decls.csv.gz          Shore rh-proof-dependencies v0.2.1
 Without -Csv, every domains\lean-math\tasks\*\table.csv is checked.
 
 Usage:
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Mathlib <dir>] [-Alpoge <dir>] [-Decls <file>] [-Quiet]
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Mathlib <dir>] [-Alpoge <dir>] [-OpenAI <dir>] [-Decls <file>] [-Quiet]
 Exit code: 0 if nothing FAILED or CHANGED, 1 otherwise, 2 if a table is missing.
 #>
 param(
@@ -39,6 +41,7 @@ param(
   [string]$Compact  = (Join-Path $PSScriptRoot '..\..\grh-compact\grh-compact'),
   [string]$Mathlib  = (Join-Path $PSScriptRoot '..\..\mathlib4'),
   [string]$Alpoge   = (Join-Path $PSScriptRoot '..\..\alpoge-statements'),
+  [string]$OpenAI   = (Join-Path $PSScriptRoot '..\..\openai-math'),
   [string]$Decls    = (Join-Path $PSScriptRoot '..\..\shore\decls.csv.gz'),
   [switch]$Quiet
 )
@@ -153,6 +156,7 @@ foreach ($tb in $tables) {
       $work = (Get-Col $r @('target_work')).ToLower()
       if ($work -ne '') {
         if ($work.Contains('statements_only.tar.gz')) { $root = $Alpoge }
+        elseif ($work.Contains('openai/math')) { $root = $OpenAI }
         elseif ($work.Contains('mathlib')) { $root = $Mathlib }
         elseif ($work.Contains('compact')) { $root = $Compact }
       }

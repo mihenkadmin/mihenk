@@ -15,6 +15,8 @@ Targets in this domain:
   alpoge    L. Alpöge, statements_only.tar.gz (alpo.ge, 7 Dec 2026), unpacked; rows whose target_work names
             statements_only.tar.gz. No licence: the files are not in this repository; download and unpack the
             archive next to the mihenk folder (see task-008).
+  openai    openai/math (Apache-2.0), commit 0a7d702b; rows whose target_work names openai/math. The files are not
+            in this repository; clone openai/math next to the mihenk folder as openai-math (see task-012).
 Without a Mathlib checkout, Mathlib rows are UNVERIFIED (file not found), never FAIL.
 """
 import csv, gzip, os, re
@@ -26,16 +28,19 @@ DEFAULT_ROOTS = {  # relative to the mihenk folder
     'mathlib': os.path.join('..', 'mathlib4'),
     'dataset': os.path.join('..', 'shore', 'decls.csv.gz'),
     'alpoge': os.path.join('..', 'alpoge-statements'),
+    'openai': os.path.join('..', 'openai-math'),
 }
 SHORE_FIELDS = ('decl', 'file', 'start_line', 'end_line', 'in_cone')
 
 
 def target_of(row):
-    """'alpoge', 'mathlib', 'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work`."""
+    """'alpoge', 'openai', 'mathlib', 'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work`."""
     work = (row.get('target_work') or '').strip().lower()
     if work:
         if 'statements_only.tar.gz' in work:
             return 'alpoge'
+        if 'openai/math' in work:
+            return 'openai'
         if 'mathlib' in work:
             return 'mathlib'
         return 'compact' if 'compact' in work else 'original'

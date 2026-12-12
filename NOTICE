@@ -78,3 +78,14 @@ own terms.
    OpenAI's sharing and publication policy asks that AI-generated content be clearly marked. The prompt itself
    is not included, because it contains Lean text of the compact edition (whose statements come from the
    original archive) and Mathlib definitions; the pilot's README gives its SHA-256 and says how it was built.
+
+9. openai/math, OpenAI's mathematics release repository, commit 0a7d702ba75db81ba09de7600adeefcd637588c1
+   (12 December 2026), https://github.com/openai/math
+   Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt). The files used carry their own notices; the
+   comparator file lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean and
+   lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean state "Copyright 2026 The Formal
+   Conjectures Authors" and that they were modified.
+   Used in task-012: single-line search texts (column `needle`), declaration names, file paths, line numbers and
+   SHA-256 fingerprints of lines in lean/; the paper (build/main.tex), CONTENTS.md and lean/docs/384.md
+   paraphrased in our own words, with at most a few quoted words. The files themselves are not in this
+   repository.
