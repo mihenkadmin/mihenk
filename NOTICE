@@ -82,10 +82,11 @@ own terms.
 9. openai/math, OpenAI's mathematics release repository, commit 0a7d702ba75db81ba09de7600adeefcd637588c1
    (12 December 2026), https://github.com/openai/math
    Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt). The files used carry their own notices; the
-   comparator file lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean and
-   lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean state "Copyright 2026 The Formal
-   Conjectures Authors" and that they were modified.
-   Used in tasks 012 and 013: single-line search texts (column `needle`), declaration names, file paths, line
+   comparator files lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean and ClassicalABC.lean and the
+   files lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean and
+   lean/OAI/NumberTheory/ABC/Main.lean carry a "Copyright 2025 (or 2026) The Formal Conjectures Authors"
+   notice and say that they were modified.
+   Used in tasks 012 to 014: single-line search texts (column `needle`), declaration names, file paths, line
    numbers and SHA-256 fingerprints of lines in lean/; the papers (build/main.tex of each task's preprint),
    CONTENTS.md, lean/docs/384.md and lean/docs/383.md paraphrased in our own words, with at most a few quoted
    words. The files themselves are not in this repository.

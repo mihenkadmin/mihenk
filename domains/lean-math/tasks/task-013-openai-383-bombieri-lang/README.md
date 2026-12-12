@@ -12,7 +12,7 @@
 
 ## Why this task
 
-Result family 383 of OpenAI's release of 12 December 2026 in `openai/math` ("Diophantine problems") has three papers and fourteen comparator statements in seven files. It is checked in parts. This first part takes the statements on strong Bombieri–Lang and on the height bound off the geometric exceptional locus, with two claims that sit next to them in the texts: Lang's geometric conjecture, and a bound on the number of rational points on curves of genus at least two. On the last point the catalogue entry and the scope page of the Lean formalization say different things; this task records which of them the Lean statements bear out. Later parts are planned for the abc statements, Vojta's truncated height inequality and Zilber–Pink, each by separate decision.
+Result family 383 of OpenAI's release of 12 December 2026 in `openai/math` ("Diophantine problems") has three papers and fourteen comparator statements in seven files. It is checked in parts. This first part takes the statements on strong Bombieri–Lang and on the height bound off the geometric exceptional locus, with two claims that sit next to them in the texts: Lang's geometric conjecture, and a bound on the number of rational points on curves of genus at least two. On the last point the catalogue entry, which attributes the bound to the papers, and the scope page, which says Lean does not give it, read differently; this task records only what the comparator statements contain. Later parts are planned for the abc statements, Vojta's truncated height inequality and Zilber–Pink, each by separate decision.
 
 ## Source
 
@@ -89,6 +89,8 @@ Other rows: 5 notes (three `reading`, one `in code, not in text`, one `citation`
 No row finds a text that states something different from a comparator statement; two catalogue and scope-page claims have no comparator statement.
 
 ## Context
+
+The catalogue summarizes the manuscripts' results (CONTENTS.md:7-9; README.md:7, 21); its Lean link marks that a formalization exists, not which sentences it covers. CU1 records only that no comparator statement gives this bound; the entry attributes it to the papers.
 
 task-012 checked family 384 of the same release in the same way. task-008 compared five of the statement files L. Alpöge released on 7 December 2026, among them strong Bombieri–Lang; the paper of this task mentions that announcement (note BL-n5). Comparing the two Lean formalizations is not part of this task.
 
