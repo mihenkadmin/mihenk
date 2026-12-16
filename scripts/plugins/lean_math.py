@@ -17,6 +17,12 @@ Targets in this domain:
             archive next to the mihenk folder (see task-008).
   openai    openai/math (Apache-2.0), commit 0a7d702b; rows whose target_work names openai/math. The files are not
             in this repository; clone openai/math next to the mihenk folder as openai-math (see task-012).
+  openai-d8a83e95
+            openai/math at commit d8a83e95 (14 December 2026); rows whose target_work or target_version names
+            openai/math and d8a83e95 (task-016). A second clone, next to the first, as openai-math-d8a83e95.
+  mathlib-d13f23b7
+            Mathlib at commit d13f23b7, the one pinned by openai/math d8a83e95 (and 0a7d702b); rows whose
+            target_work names mathlib and whose target_version names d13f23b7 (task-016). Clone as mathlib4-d13f23b7.
 Without a Mathlib checkout, Mathlib rows are UNVERIFIED (file not found), never FAIL.
 """
 import csv, gzip, os, re
@@ -29,20 +35,23 @@ DEFAULT_ROOTS = {  # relative to the mihenk folder
     'dataset': os.path.join('..', 'shore', 'decls.csv.gz'),
     'alpoge': os.path.join('..', 'alpoge-statements'),
     'openai': os.path.join('..', 'openai-math'),
+    'openai-d8a83e95': os.path.join('..', 'openai-math-d8a83e95'),
+    'mathlib-d13f23b7': os.path.join('..', 'mathlib4-d13f23b7'),
 }
 SHORE_FIELDS = ('decl', 'file', 'start_line', 'end_line', 'in_cone')
 
 
 def target_of(row):
-    """'alpoge', 'openai', 'mathlib', 'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work`."""
+    """'alpoge', 'openai', 'openai-d8a83e95', 'mathlib', 'mathlib-d13f23b7', 'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work` (and `target_version` for the two commit-specific roots)."""
     work = (row.get('target_work') or '').strip().lower()
+    version = (row.get('target_version') or '').strip().lower()
     if work:
         if 'statements_only.tar.gz' in work:
             return 'alpoge'
         if 'openai/math' in work:
-            return 'openai'
+            return 'openai-d8a83e95' if 'd8a83e95' in (work + ' ' + version) else 'openai'
         if 'mathlib' in work:
-            return 'mathlib'
+            return 'mathlib-d13f23b7' if 'd13f23b7' in (work + ' ' + version) else 'mathlib'
         return 'compact' if 'compact' in work else 'original'
     return 'compact' if (row.get('edition') or '').strip().lower().startswith('compact') else 'original'
 

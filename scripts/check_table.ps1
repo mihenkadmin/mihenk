@@ -28,11 +28,17 @@ Default layout (relative to this script, i.e. the mihenk folder sits next to the
                                     these rows are UNVERIFIED, never FAIL.
   ..\..\openai-math                 openai/math at 0a7d702b; rows whose target_work names openai/math (task-012).
                                     Optional: without it these rows are UNVERIFIED, never FAIL.
+  ..\..\openai-math-d8a83e95       openai/math at d8a83e95 (14 December 2026); rows whose target_work names
+                                    openai/math and whose target_work or target_version names d8a83e95 (task-016).
+                                    Optional: without it these rows are UNVERIFIED, never FAIL.
+  ..\..\mathlib4-d13f23b7          Mathlib at d13f23b7, the commit pinned by openai/math d8a83e95; rows whose
+                                    target_work names mathlib and whose target_work or target_version names d13f23b7
+                                    (task-016). Optional: without it these rows are UNVERIFIED, never FAIL.
   ..\..\shore\decls.csv.gz          Shore rh-proof-dependencies v0.2.1
 Without -Csv, every domains\lean-math\tasks\*\table.csv is checked.
 
 Usage:
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Mathlib <dir>] [-Alpoge <dir>] [-OpenAI <dir>] [-Decls <file>] [-Quiet]
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Mathlib <dir>] [-Alpoge <dir>] [-OpenAI <dir>] [-OpenAI2 <dir>] [-Mathlib2 <dir>] [-Decls <file>] [-Quiet]
 Exit code: 0 if nothing FAILED or CHANGED, 1 otherwise, 2 if a table is missing.
 #>
 param(
@@ -42,6 +48,8 @@ param(
   [string]$Mathlib  = (Join-Path $PSScriptRoot '..\..\mathlib4'),
   [string]$Alpoge   = (Join-Path $PSScriptRoot '..\..\alpoge-statements'),
   [string]$OpenAI   = (Join-Path $PSScriptRoot '..\..\openai-math'),
+  [string]$OpenAI2  = (Join-Path $PSScriptRoot '..\..\openai-math-d8a83e95'),
+  [string]$Mathlib2 = (Join-Path $PSScriptRoot '..\..\mathlib4-d13f23b7'),
   [string]$Decls    = (Join-Path $PSScriptRoot '..\..\shore\decls.csv.gz'),
   [switch]$Quiet
 )
@@ -78,6 +86,11 @@ Write-Host "mathlib : $Mathlib"
 if (Test-Path -LiteralPath $Mathlib) {
   try { $c = & git -C $Mathlib rev-parse --short HEAD 2>$null; if ($c) { Write-Host "          commit $c (expected 56a00585)" } } catch { }
 } else { Write-Host "          (not found: Mathlib rows will be UNVERIFIED)" }
+Write-Host "openai  : $OpenAI"
+Write-Host "openai2 : $OpenAI2"
+try { $c = & git -C $OpenAI2 rev-parse --short HEAD 2>$null; if ($c) { Write-Host "          commit $c (expected d8a83e95)" } } catch { }
+Write-Host "mathlib2: $Mathlib2"
+try { $c = & git -C $Mathlib2 rev-parse --short HEAD 2>$null; if ($c) { Write-Host "          commit $c (expected d13f23b7)" } } catch { }
 Write-Host "dataset : $Decls"
 
 $tables = @()
@@ -154,10 +167,11 @@ foreach ($tb in $tables) {
     else {
       $root = $Original
       $work = (Get-Col $r @('target_work')).ToLower()
+      $both = $work + ' ' + (Get-Col $r @('target_version')).ToLower()
       if ($work -ne '') {
         if ($work.Contains('statements_only.tar.gz')) { $root = $Alpoge }
-        elseif ($work.Contains('openai/math')) { $root = $OpenAI }
-        elseif ($work.Contains('mathlib')) { $root = $Mathlib }
+        elseif ($work.Contains('openai/math')) { if ($both.Contains('d8a83e95')) { $root = $OpenAI2 } else { $root = $OpenAI } }
+        elseif ($work.Contains('mathlib')) { if ($both.Contains('d13f23b7')) { $root = $Mathlib2 } else { $root = $Mathlib } }
         elseif ($work.Contains('compact')) { $root = $Compact }
       }
       elseif ((Get-Col $r @('edition')).ToLower().StartsWith('compact')) { $root = $Compact }

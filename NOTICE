@@ -58,6 +58,8 @@ own terms.
    tasks 004-006. task-008 cites Mathlib file paths and line numbers at master
    9f5e3ee2890d150b4b0cd169c90365256c03287b in comments only. task-009 cites Mathlib file paths and line
    numbers at 0df444a360eaa60ab8c11dca51a86af692955474 (the original archive's pin) in comments only.
+   task-016 uses the commit d13f23b723b8a846827a245b89c10fc7d3f11612 (the pin of openai/math): the file path, line
+   numbers, one single-line search text and declaration names of Mathlib/NumberTheory/FLT/Basic.lean, no other code text.
 
 7. Standard formulations used in task-005 and task-008
    E. Bombieri, "Problems of the Millennium: the Riemann Hypothesis", official problem description of the Clay
@@ -86,7 +88,12 @@ own terms.
    files lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean and
    lean/OAI/NumberTheory/ABC/Main.lean carry a "Copyright 2025 (or 2026) The Formal Conjectures Authors"
    notice and say that they were modified.
-   Used in tasks 012 to 015: single-line search texts (column `needle`), declaration names, file paths, line
+   Used in tasks 012 to 015 (commit 0a7d702b): single-line search texts (column `needle`), declaration names, file paths, line
    numbers and SHA-256 fingerprints of lines in lean/; the papers (build/main.tex of each task's preprint),
    CONTENTS.md, lean/docs/384.md, lean/docs/383.md and lean/docs/379.md paraphrased in our own words, with at most a few quoted
    words. The files themselves are not in this repository.
+   Task 016 uses the later commit d8a83e95f2784780115951f4e26343f0de305676 (14 December 2026) of the same repository,
+   in the same way (lean/docs/385.md, CONTENTS.md line 9455, the comparator files Beal.lean and FermatLastTheorem.lean
+   with their .json, lean/OAI/NumberTheory/Beal/, and the first paper's build/main.tex, paraphrased in our own words
+   with at most a few quoted words); the Beal and Fermat comparator files carry a Formal Conjectures notice and say
+   that they were modified.

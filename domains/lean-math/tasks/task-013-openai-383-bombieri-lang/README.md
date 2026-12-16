@@ -94,6 +94,10 @@ The catalogue summarizes the manuscripts' results (CONTENTS.md:7-9; README.md:7,
 
 task-012 checked family 384 of the same release in the same way. task-008 compared five of the statement files L. Alpöge released on 7 December 2026, among them strong Bombieri–Lang; the paper of this task mentions that announcement (note BL-n5). Comparing the two Lean formalizations is not part of this task.
 
+## Re-check
+
+Re-checked on 2026-12-16 against openai/math d8a83e95 (14 December 2026). ComparatorChallenges/TruncatedVojta.lean gained one line (line 251: a local instance attribute placed before the definition IsOrder); every other line is unchanged, so the ten located rows of this task sit one line lower in the new version (BL1 406, BL2 414, BL3 416, BL4 414, BL5 416, HB1 382, HB2 382, CU-n1 406, BL-n2 330, BL-n5 406) with the same text. The instances it prefers (IsLocalRing, Nontrivial) are Prop-valued classes, so by our reading it cannot change what a statement says. TruncatedVojta.json, the solution files cited in the rows, lean/docs/383.md lines 11, 15 and 33-34 (text) and the CONTENTS.md entry are unchanged; only the line anchors of the comparator links in lean/docs/383.md moved (the three to TruncatedVojta.lean by one). The rows stay pinned to 0a7d702b; no verdict is affected.
+
 ## Not evaluated
 
 - Whether the proofs are correct, in Lean or in the papers; whether the derivation of the bound for curves from Theorem C holds.
