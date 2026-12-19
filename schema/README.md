@@ -60,24 +60,6 @@ The three v0.1 tables (`domains/lean-math/tasks/`) were made before this format 
 
 Legacy tables have no `reader_*` columns and no `target_name`. Task-001 has extra columns, described in its README. The scripts read both layouts. In legacy tables a `not found` row has `reading` in `verdict_basis`; there the search was recorded as a reading.
 
-### Mapping to Triade Labs' `claims.csv`
-
-Triade Labs' [grh-structural-analysis](https://github.com/Triade-Labs/grh-structural-analysis) keeps its checks in `verify/claims.csv` with the columns `id, archive, path, line, check, pattern, fq_name, level, automated, verified_predicate, interpretation, source`.
-
-| Mihenk | Triade |
-|---|---|
-| `claim_id` | `id` |
-| `target_work` + `target_version` | `archive` |
-| `target_file` | `path` (Triade's paths start below `src/`) |
-| `target_line` | `line` |
-| `needle` | `pattern`. Mihenk: the text occurs anywhere on the line. Triade `decl_at_line`: the line begins a matching declaration. |
-| dataset row (lean-math: `target_file = decls.csv.gz`, name in `needle`) | `check = in_dataset` with `fq_name`. Triade checks `cone-decls`; Mihenk checks `in_cone` in `decls.csv.gz`. |
-| `checked_claim` | `verified_predicate` |
-| `comment` | `interpretation` |
-| `source_document` + `source_location` | `source` |
-
-Not mapped: Triade's `level` and `automated`; Mihenk's `verdict`, the `reader_*` columns, `fingerprint`, `location_check`, `verdict_basis`. Both projects give script verdicts named PASS / FAIL / UNVERIFIED.
-
 ## Mihenk Card
 
 One card per verified target (for example one Lean proof at one commit). Template: [card_template.md](card_template.md), with the same fields in [card_template.json](card_template.json). First card: [AxiomMath/erh-totally-real](../domains/lean-math/cards/axiommath-erh-totally-real-c578e9b1.md).
