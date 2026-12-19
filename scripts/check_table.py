@@ -19,7 +19,8 @@ Results:
   UNVERIFIED  no location, or the target file / dataset is not available (never counted as FAIL)
 
 A fingerprint is "sha256:" + the first 16 hex digits of SHA-256 over the UTF-8 text of the target line with
-surrounding whitespace removed (for dataset rows: over the record's canonical text, see the plugin).
+surrounding whitespace removed (for dataset rows: over the record's canonical text, see the plugin). A target file
+that is not valid UTF-8 is read as Latin-1.
 
 Columns read: id (or claim_id), file (or target_file), line (or target_line), needle, checked_claim, fingerprint,
 category (or verdict), and
@@ -126,8 +127,13 @@ def main():
                     res, why = 'FAIL', 'no line number'
                 else:
                     if p not in cache:
-                        with open(p, encoding='utf-8-sig') as fh:
-                            L = fh.read().split('\n')
+                        with open(p, 'rb') as fh:
+                            raw = fh.read()
+                        try:
+                            text = raw.decode('utf-8-sig')
+                        except UnicodeDecodeError:  # older TeX sources are often Latin-1
+                            text = raw.decode('latin-1')
+                        L = text.replace('\r\n', '\n').replace('\r', '\n').split('\n')
                         cache[p] = (L, [fp(x) for x in L])
                     L, H = cache[p]
                     n = int(line)

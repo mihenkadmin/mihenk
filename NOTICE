@@ -97,3 +97,13 @@ own terms.
    with their .json, lean/OAI/NumberTheory/Beal/, and the first paper's build/main.tex, paraphrased in our own words
    with at most a few quoted words); the Beal and Fermat comparator files carry a Formal Conjectures notice and say
    that they were modified.
+
+10. Texts cited in domains/citations/ (task cite-001)
+   Papers of openai/math (Apache License, Version 2.0; commits 0a7d702b and d8a83e95, see entry 9): the TeX
+   sources of four citing papers and of nine cited papers, under preprints/.
+   Nineteen arXiv papers, each under the licence arXiv shows for it (CC BY 4.0, CC BY-NC-ND 4.0, arXiv's
+   non-exclusive distribution licence, or arXiv's assumed licence for 1991-2003); the table names each paper,
+   the version read and its licence.
+   Used here: file paths, line numbers, theorem numbers, paper titles, SHA-256 fingerprints of single lines, and
+   in column `needle` a label or a few words of the target line; statements are paraphrased in our own words,
+   with at most a few quoted words (section titles). None of these texts is in this repository.

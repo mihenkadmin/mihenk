@@ -92,6 +92,10 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 - **task-016, provisional**: family 385 of OpenAI's update of 14 December 2026 (Beal's conjecture and powerful progressions), pinned to openai/math `d8a83e95`: the statements of Beal's conjecture and of Fermat's Last Theorem in the first paper, the scope page and the catalogue entry, against the two comparator statements, after a blind first pass by a separate agent. All five check rows on these two results are `equivalent` (for Fermat's Last Theorem after opening Mathlib's definition one level). The paper's sentence that, with equal exponents, the two statements are equivalent is not a comparator statement (`not found`); the solution folder proves Fermat's Last Theorem by applying Beal's conjecture with equal exponents, but does not state the implication as a theorem. Three further results that the catalogue lists (the Nagell–Ljunggren equation, the rational Catalan equation with signs, and the powerful-progression theorem behind the Erdős–Mollin–Walsh conjecture) are `not found` among the comparator statements and in the Lean files that we searched; the scope page itself says the main theorems of the other three papers are outside the formalization. Coverage is 5/9, fidelity 5/5, no mismatch. An outside report (A. Sutherland, MIT) states that the Lean kernel accepts the proofs and that they use only the three standard axioms; it leaves open whether the statements match the papers, which is the part this task checks. We did not reproduce it. The task says nothing about whether the proofs, Lean or paper, are correct. The auditor is a model of Anthropic, a competitor of OpenAI; every verdict gives the file and line it rests on. Not yet reviewed by a person. See [task-016](domains/lean-math/tasks/task-016-openai-385-beal/).
 - All 808 located rows of tasks 001–016 pass the checker. The 21 rows of task-008 need the archive, unpacked next to the mihenk folder, the 51 located rows of tasks 012–015 a clone of `openai/math` at `0a7d702b`, and the 9 located rows of task-016 a second clone at `d8a83e95` and (for one row) the Mathlib clone `mathlib4-d13f23b7`; without them they are UNVERIFIED.
 
+### A second domain, as a pilot (19 December 2026)
+
+- **cite-001, provisional pilot** ([domains/citations/](domains/citations/)): citation fidelity, that is, whether a cited statement says what the citing sentence takes from it. 34 citations in four papers of `openai/math`, chosen by a mechanical rule, in two groups that are counted apart: 14 cite other papers of the same repository, 20 cite arXiv papers. After a blind first pass by a separate agent: 17 `same`, 2 `equivalent`, 8 `special case`, 7 `note: citation`; no `mismatch`, no `not found`. Every cited number was found on a statement of the kind the citation names; in the 27 scored rows the citing sentence does not attribute to the cited place more than it states. The task covers 34 selected citations, not the papers' bibliographies as a whole, and says nothing about whether any cited result or any proof is correct. The auditor is a model of Anthropic, a competitor of OpenAI; every verdict gives the file and line it rests on. Not yet reviewed by a person. See [cite-001](domains/citations/tasks/cite-001-openai-four-papers/). The numbers of the lean-math tasks above do not include this task.
+
 ## Next
 
 - More Mihenk Cards for recent Lean proofs that rely on axioms.
@@ -142,11 +146,15 @@ python3 scripts/check_table.py --quiet          # all tasks; or --csv <table>
 python3 scripts/mihenk_measure.py               # the four numbers
 ```
 
+Both commands cover the lean-math domain. For the citations pilot add `--domain citations` to either; its targets are listed in the task README.
+
 On Windows without Python:
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 -Quiet
 ```
+
+The PowerShell checker covers the lean-math domain only.
 
 Other paths can be given with `--root original=<dir>` (Python) or `-Original <dir>` (PowerShell); likewise `compact`, `mathlib`, `openai` and `dataset` (`-Compact`, `-Mathlib`, `-OpenAI`, `-Decls`). Without a Mathlib checkout the 19 Mathlib rows are UNVERIFIED, never FAIL. The run then ends with exit code 3 (a located row was not checked), or with 1 if a row FAILED or CHANGED. Exit code 0 means that every located row was checked and none FAILED or CHANGED. All scripts only read the sources.
 
