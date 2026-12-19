@@ -13,7 +13,9 @@ Results:
   MOVED       the stored fingerprint is found on a different line: same text, new place (the check is stale but
               still true; the new line number is printed)
   CHANGED     the stored fingerprint is found nowhere: the target text changed; the check must be redone
-  FAIL        no fingerprint and the needle is not on the stated line, or a dataset record contradicts the table
+  FAIL        no fingerprint and the needle is not on the stated line, or a dataset record contradicts the table,
+              or a located row (a row that names a target file) is incomplete: no line number, neither
+              fingerprint nor needle, or a dataset row whose checked_claim names no value
   UNVERIFIED  no location, or the target file / dataset is not available (never counted as FAIL)
 
 A fingerprint is "sha256:" + the first 16 hex digits of SHA-256 over the UTF-8 text of the target line with
@@ -28,9 +30,10 @@ Usage:
                                  [--fill-fingerprints]
   Without --csv, every domains/<domain>/tasks/*/table.csv is checked.
   --fill-fingerprints writes a fingerprint into rows that PASS by needle and have none (the table is rewritten).
-Exit code: 0 if nothing FAILED or CHANGED, 1 otherwise, 2 if a table is missing.
+Exit code: 2 if a table is missing; otherwise 1 if a row FAILED or CHANGED; otherwise 3 if a located row is
+UNVERIFIED (its target is not available); otherwise 0. MOVED alone gives 0.
 """
-import argparse, csv, glob, hashlib, importlib, os, sys
+import argparse, csv, glob, hashlib, importlib, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -83,6 +86,7 @@ def main():
     cache = {}
     order = ['PASS', 'MOVED', 'CHANGED', 'FAIL', 'UNVERIFIED']
     grand = dict.fromkeys(order, 0)
+    missing = {'file not found': 0, 'dataset not available': 0}
     for t, fields, rows in tabs:
         counts = dict.fromkeys(order, 0)
         filled = 0
@@ -96,6 +100,7 @@ def main():
             elif plug.is_dataset_row(f):
                 if data is None:
                     why = 'dataset not available'
+                    missing[why] += 1
                 elif needle not in data:
                     res, why = 'FAIL', 'name not in dataset'
                 else:
@@ -103,7 +108,7 @@ def main():
                     ok, why = plug.dataset_judge(rec, col(r, 'checked_claim'))
                     now = fp(plug.dataset_canonical(rec))
                     if ok is None:
-                        res = 'UNVERIFIED'
+                        res = 'FAIL'
                     elif not ok:
                         res = 'FAIL'
                     elif stored and stored != now:
@@ -116,8 +121,9 @@ def main():
                 p = plug.resolve(r, roots, f)
                 if not os.path.exists(p):
                     why = 'file not found'
-                elif not line.isdigit():
-                    why = 'no line number'
+                    missing[why] += 1
+                elif not re.fullmatch('[0-9]{1,9}', line):
+                    res, why = 'FAIL', 'no line number'
                 else:
                     if p not in cache:
                         with open(p, encoding='utf-8-sig') as fh:
@@ -133,7 +139,7 @@ def main():
                         else:
                             res, why = 'CHANGED', 'line %d: text changed' % n
                     elif not needle:
-                        why = 'empty needle'
+                        res, why = 'FAIL', 'empty needle'
                     elif 1 <= n <= len(L) and needle in L[n - 1].strip():
                         res, why = 'PASS', 'line %d (needle)' % n
                         if a.fill_fingerprints:
@@ -155,7 +161,14 @@ def main():
         for k in order:
             grand[k] += counts[k]
     print('\n=== TOTAL: ' + ', '.join('%s %d' % (k, grand[k]) for k in order))
-    return 1 if grand['FAIL'] or grand['CHANGED'] else 0
+    n = sum(missing.values())
+    if n:
+        print('NO VERDICT: located rows not checked: %d (file not found %d, dataset not available %d). '
+              'A target is not available; check that each target is present at the version named in the task README.'
+              % (n, missing['file not found'], missing['dataset not available']))
+    if grand['FAIL'] or grand['CHANGED']:
+        return 1
+    return 3 if n else 0
 
 
 if __name__ == '__main__':

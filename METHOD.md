@@ -132,8 +132,8 @@ The checker compares the fingerprint with the target as it is now:
 | `PASS` | The line still has the stored fingerprint. | Nothing. |
 | `MOVED` | The same text is now on another line (printed). | Update the line number; the verdict stands. |
 | `CHANGED` | The text is nowhere in the file any more. | Redo the check. |
-| `FAIL` | No fingerprint, and the needle is not on the line; or a dataset record contradicts the table. | Fix the row. |
-| `UNVERIFIED` | No location, or the target is not available. Never counted as FAIL. | Nothing, or supply the target. |
+| `FAIL` | No fingerprint, and the needle is not on the line; or a dataset record contradicts the table; or a located row (a row that names a target file) is incomplete: no line number, neither fingerprint nor needle, or a dataset row whose `checked_claim` names no value. | Fix the row. |
+| `UNVERIFIED` | No location, or the target is not available. Never counted as FAIL. | No location: nothing. Target not available: supply the target; until then the run does not end with exit code 0. |
 
 The source has a version too. When an exposition gets a new version, its existing table stays valid for the old version. The new version needs a re-check of the parts that changed.
 

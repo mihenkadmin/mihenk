@@ -11,7 +11,9 @@ Results:
   PASS        the target line has the stored fingerprint (or, without a fingerprint, the needle is on that line)
   MOVED       the stored fingerprint is found on another line: same text, new place (new line number printed)
   CHANGED     the stored fingerprint is found nowhere: the text changed, the check must be redone
-  FAIL        no fingerprint and the needle is not on the line, or the Shore record contradicts the table
+  FAIL        no fingerprint and the needle is not on the line, or the Shore record contradicts the table,
+              or a located row (a row that names a target file) is incomplete: no line number, neither
+              fingerprint nor needle, or a dataset row whose checked_claim names no value
   UNVERIFIED  no location, or the file / dataset is not available (never counted as FAIL)
 
 Fingerprint = "sha256:" + first 16 hex digits of SHA-256 over the UTF-8 text of the target line, trimmed.
@@ -39,7 +41,8 @@ Without -Csv, every domains\lean-math\tasks\*\table.csv is checked.
 
 Usage:
   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Mathlib <dir>] [-Alpoge <dir>] [-OpenAI <dir>] [-OpenAI2 <dir>] [-Mathlib2 <dir>] [-Decls <file>] [-Quiet]
-Exit code: 0 if nothing FAILED or CHANGED, 1 otherwise, 2 if a table is missing.
+Exit code: 2 if a table is missing; otherwise 1 if a row FAILED or CHANGED; otherwise 3 if a located row is
+UNVERIFIED (its target is not available); otherwise 0. MOVED alone gives 0.
 #>
 param(
   [string[]]$Csv = @(),
@@ -100,16 +103,18 @@ foreach ($t in $Csv) { $tables += ,@($t, @(Import-Csv -LiteralPath $t -Encoding 
 # Lean names are case-sensitive (Scale.a and Scale.A are different declarations), so these lookups use ordinal
 # (case-sensitive) comparison; a plain PowerShell @{} would mix them up.
 $need = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+$datasetRows = 0
 foreach ($tb in $tables) {
   foreach ($r in $tb[1]) {
     if ((Get-Col $r @('file', 'target_file')) -eq 'decls.csv.gz') {
+      $datasetRows++
       $n = Get-Col $r @('needle'); if ($n -ne '') { [void]$need.Add($n) }
     }
   }
 }
 $shoreOk = $false
 $found = New-Object 'System.Collections.Generic.Dictionary[string,object]' ([System.StringComparer]::Ordinal)
-if ($need.Count -gt 0 -and (Test-Path -LiteralPath $Decls)) {
+if ($datasetRows -gt 0 -and (Test-Path -LiteralPath $Decls)) {
   Write-Host "Reading the Shore table (this can take a minute)..."
   $fs = [System.IO.File]::OpenRead($Decls)
   try {
@@ -136,6 +141,7 @@ if ($need.Count -gt 0 -and (Test-Path -LiteralPath $Decls)) {
 
 $cache = @{}
 $grand = @{}; foreach ($k in $ORDER) { $grand[$k] = 0 }
+$missFile = 0; $missData = 0
 foreach ($tb in $tables) {
   $counts = @{}; foreach ($k in $ORDER) { $counts[$k] = 0 }
   Write-Host ''
@@ -152,9 +158,9 @@ foreach ($tb in $tables) {
     }
     elseif ($file -eq 'decls.csv.gz') {
       $m = [regex]::Match((Get-Col $r @('checked_claim')), 'in_cone=(true|false)')
-      if (-not $shoreOk) { $why = 'dataset not available' }
+      if (-not $shoreOk) { $why = 'dataset not available'; $missData++ }
       elseif (-not $found.ContainsKey($needle)) { $res = 'FAIL'; $why = 'name not in dataset' }
-      elseif (-not $m.Success) { $why = 'no in_cone in checked_claim' }
+      elseif (-not $m.Success) { $res = 'FAIL'; $why = 'no in_cone in checked_claim' }
       else {
         $rec = $found[$needle]
         $canon = (@([string]$rec.decl, [string]$rec.file, [string]$rec.start_line, [string]$rec.end_line, [string]$rec.in_cone) -join '|')
@@ -177,9 +183,10 @@ foreach ($tb in $tables) {
       elseif ((Get-Col $r @('edition')).ToLower().StartsWith('compact')) { $root = $Compact }
       $path = Join-Path $root ($file -replace '/', '\')
       $n = 0
-      if (-not (Test-Path -LiteralPath $path)) { $why = 'file not found' }
-      elseif (-not [int]::TryParse($lineNo, [ref]$n)) { $why = 'no line number' }
+      if (-not (Test-Path -LiteralPath $path)) { $why = 'file not found'; $missFile++ }
+      elseif ($lineNo -cnotmatch '^[0-9]{1,9}$') { $res = 'FAIL'; $why = 'no line number' }
       else {
+        $n = [int]$lineNo
         if (-not $cache.ContainsKey($path)) {
           $lines = [System.IO.File]::ReadAllLines($path, $utf8)
           $hashes = New-Object string[] $lines.Length
@@ -195,7 +202,7 @@ foreach ($tb in $tables) {
             else { $res = 'CHANGED'; $why = "line ${n}: text changed" }
           }
         }
-        elseif ($needle -eq '') { $why = 'empty needle' }
+        elseif ($needle -eq '') { $res = 'FAIL'; $why = 'empty needle' }
         elseif ($n -ge 1 -and $n -le $lines.Length -and $lines[$n - 1].Trim().Contains($needle)) { $res = 'PASS'; $why = "line $n (needle)" }
         else { $res = 'FAIL'; $why = "line ${n}: needle not found" }
       }
@@ -212,4 +219,11 @@ foreach ($tb in $tables) {
 }
 Write-Host ''
 Write-Host ('=== TOTAL: ' + (($ORDER | ForEach-Object { "$_ " + $grand[$_] }) -join ', '))
-if ($grand['FAIL'] -gt 0 -or $grand['CHANGED'] -gt 0) { exit 1 } else { exit 0 }
+$miss = $missFile + $missData
+if ($miss -gt 0) {
+  Write-Host ("NO VERDICT: located rows not checked: $miss (file not found $missFile, dataset not available $missData). " +
+              'A target is not available; check that each target is present at the version named in the task README.')
+}
+if ($grand['FAIL'] -gt 0 -or $grand['CHANGED'] -gt 0) { exit 1 }
+if ($miss -gt 0) { exit 3 }
+exit 0

@@ -58,7 +58,7 @@ All of it is in [domains/lean-math/](domains/lean-math/).
   - 150 rows that are not scored: notes, background facts, rows about the other edition.
 
   535 of the 604 rows point to a place, either a line of code or a record of the main-path dataset. The other 69 have no place by design, for example notes, background facts and `not found` rows.
-- **A checker** (`scripts/check_table.py`, and `scripts/check_table.ps1` for Windows). It re-checks all 535 rows that point to a place and gives PASS, MOVED, CHANGED, FAIL or UNVERIFIED. Each located row carries a fingerprint of its target line, so a moved line is told apart from a changed one.
+- **A checker** (`scripts/check_table.py`, and `scripts/check_table.ps1` for Windows). It re-checks every row that points to a place (535 in these three tables) and gives PASS, MOVED, CHANGED, FAIL or UNVERIFIED. Each located row carries a fingerprint of its target line, so a moved line is told apart from a changed one.
 - **Benchmark v0**, a trust test for AI auditors: 100 claims, half of them with planted errors, checked blind. See [domains/lean-math/benchmark/v0/](domains/lean-math/benchmark/v0/).
 - **A data format** ([schema/](schema/)) that does not depend on the domain, and the Card template.
 - **The first Mihenk Card** (added in v0.1.1): [AxiomMath/erh-totally-real](domains/lean-math/cards/axiommath-erh-totally-real-c578e9b1.md).
@@ -148,7 +148,7 @@ On Windows without Python:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 -Quiet
 ```
 
-Other paths can be given with `--root original=<dir>` (Python) or `-Original <dir>` (PowerShell); likewise `compact`, `mathlib`, `openai` and `dataset` (`-Compact`, `-Mathlib`, `-OpenAI`, `-Decls`). Without a Mathlib checkout the 19 Mathlib rows are UNVERIFIED, never FAIL. All scripts only read the sources.
+Other paths can be given with `--root original=<dir>` (Python) or `-Original <dir>` (PowerShell); likewise `compact`, `mathlib`, `openai` and `dataset` (`-Compact`, `-Mathlib`, `-OpenAI`, `-Decls`). Without a Mathlib checkout the 19 Mathlib rows are UNVERIFIED, never FAIL. The run then ends with exit code 3 (a located row was not checked), or with 1 if a row FAILED or CHANGED. Exit code 0 means that every located row was checked and none FAILED or CHANGED. All scripts only read the sources.
 
 ## Data format
 
