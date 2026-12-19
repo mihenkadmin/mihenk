@@ -111,7 +111,7 @@ Each row says which of its parts a machine checked.
 | Column | Values |
 |---|---|
 | `location_check` | `mechanical (line)`: the checker confirms the needle or fingerprint on the line. `mechanical (dataset)`: the checker confirms a value in the domain's dataset. `none`: no location. |
-| `verdict_basis` | `mechanical`: the verdict follows from a checked value (for example a main-path flag). `reading`: someone compared the meaning. `n/a`: no verdict. |
+| `verdict_basis` | `mechanical`: the verdict follows from a checked value (for example a main-path flag). `reading`: someone compared the meaning. `search`: the claim was looked for and not found; the row's comment says where and how. `n/a`: no verdict. |
 
 A `reading` verdict is a judgement, and it can be argued. The location it rests on is not a judgement.
 

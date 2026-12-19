@@ -31,8 +31,8 @@ UTF-8, comma-separated, one header row. An empty table with all columns is in [c
 | `reader_basis` | reader mode | How `reader_statement` was obtained from the target: `definitional unfolding`, `theorem` (naming each theorem with its location) or `our reading`. Several can apply; the cell says which part rests on which. |
 | `reader_unfolds` | reader mode | The definitions that were opened to write `reader_statement`, with their locations. |
 | `comment` | no | Anything else: the reasoning, a reference, a review note. |
-| `location_check` | yes | `mechanical (line)`, `mechanical (dataset)` or `none`. |
-| `verdict_basis` | yes | `mechanical`, `reading` or `n/a`. |
+| `location_check` | yes | `mechanical (line)`, `mechanical (dataset)` or `none`. A row without a location has `none`. |
+| `verdict_basis` | yes | `mechanical`, `reading`, `search` or `n/a`. |
 | `auditor` | yes | Who checked. If an AI helped, the AI and the person who directed it. |
 | `checked_on` | yes | Date of the check, YYYY-MM-DD. |
 | `format` | yes | `mihenk-v0`. |
@@ -58,7 +58,7 @@ The three v0.1 tables (`domains/lean-math/tasks/`) were made before this format 
 | `category` | `verdict` |
 | `location_check`, `verdict_basis`, `auditor`, `checked_on`, `format` | same |
 
-Legacy tables have no `reader_*` columns and no `target_name`. Task-001 has extra columns, described in its README. The scripts read both layouts.
+Legacy tables have no `reader_*` columns and no `target_name`. Task-001 has extra columns, described in its README. The scripts read both layouts. In legacy tables a `not found` row has `reading` in `verdict_basis`; there the search was recorded as a reading.
 
 ### Mapping to Triade Labs' `claims.csv`
 

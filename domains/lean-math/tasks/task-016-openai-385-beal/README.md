@@ -24,7 +24,7 @@ Repository `openai/math`, commit `d8a83e95f2784780115951f4e26343f0de305676` (14 
 |---|---|---|
 | Scope of the Lean formalization for family 385 (Scope paragraph, line 12; the sentence on line 14; comparator table lines 18–23) | [`lean/docs/385.md`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md) | `8f7262b8` |
 | Catalogue entry of family 385 (line 9455; the four paper entries follow) | [`CONTENTS.md`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/CONTENTS.md) | `19c168ea` |
-| Paper 1, *Beal's conjecture and primes of order three*: Theorem 1.1 (lines 115–120), the equal-exponent sentence (127), the Nagell–Ljunggren corollary (3424–3431), the signed Catalan theorem (3462–3470), the Fermat reduction (706–716) | `preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex` | `45b9668f` |
+| Paper 1, *Beal's conjecture and primes of order three*: Theorem 1.1 (lines 115–120), the equal-exponent sentence (127–128), the Nagell–Ljunggren corollary (3424–3431), the signed Catalan theorem (3462–3470), the Fermat reduction (706–716) | `preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex` | `45b9668f` |
 | Paper 2, read for comparison only: the theorem on powerful progressions (lines 238–242) | `preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex` | `0c61c5d1` |
 
 ## Target
@@ -68,10 +68,10 @@ Coverage and fidelity count only comparator statements. Other rows: 6 notes (all
 |---|---|---|
 | BL1 | paper Theorem 1.1 (115–120) | **equivalent** to `beal_conjecture` (`Beal.lean:22-27`); the paper says a prime divides all three bases, the code says the gcd is above 1 (one step) |
 | BL2 | scope page, line 12, first sentence | **equivalent**, as BL1 |
-| BL3 | catalogue, line 9455, the equation sentences | **equivalent**, same statement |
+| BL3 | catalogue, line 9455, the equation sentences | **equivalent**, as BL1 |
 | FL1 | scope page, line 12, second sentence | **equivalent** to `fermatLastTheorem` (`FermatLastTheorem.lean:22`), after opening Mathlib's definition (MATH-n1) |
-| FL2 | catalogue: the equal-exponent case and Fermat's Last Theorem | **equivalent**, same statement |
-| EQ1 | paper line 127: with equal exponents the conjecture and Fermat's Last Theorem are the same statement | **not found**: the comparator statements state the two separately; the solution folder proves Fermat's Last Theorem by applying `beal_conjecture` with equal exponents (SOL-n1), but the implication is not stated there as a theorem |
+| FL2 | catalogue: the equal-exponent case and Fermat's Last Theorem | **equivalent**, as FL1 |
+| EQ1 | paper lines 127–128: with equal exponents the conjecture and Fermat's Last Theorem are the same statement | **not found**: the comparator statements state the two separately; the solution folder proves Fermat's Last Theorem by applying `beal_conjecture` with equal exponents (SOL-n1), but the implication is not stated there as a theorem |
 | NL1 | catalogue: the Nagell–Ljunggren equation over the positive integers | **not found** (no Lean file names it) |
 | CA1 | catalogue: the rational Catalan equation with signs | **not found** (the comparator `Catalan.lean` concerns Catalan's constant) |
 | EM1 | catalogue: the powerful-progression theorem behind the Erdős–Mollin–Walsh conjecture | **not found** (a definition of powerful numbers exists; no statement on three-term progressions) |
