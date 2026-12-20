@@ -23,6 +23,13 @@ Targets in this domain:
   mathlib-d13f23b7
             Mathlib at commit d13f23b7, the one pinned by openai/math d8a83e95 (and 0a7d702b); rows whose
             target_work names mathlib and whose target_version names d13f23b7 (task-016). Clone as mathlib4-d13f23b7.
+  sutherland-d4095ec
+            AndrewVSutherland/alpoge-anon-claude (Apache-2.0), commit d4095ec (20 December 2026, UTC), the readable
+            edition of the Alpöge-Anonymous-Claude release; rows whose target_work names alpoge-anon-claude
+            (task-017, a development map). Clone next to the mihenk folder as alpoge-anon-claude.
+  abc-lean-6b1a33c1
+            lsernau/abc-lean (Apache-2.0), commit 6b1a33c1 (18 December 2026); rows whose target_work names abc-lean.
+            Task-017 has no such row (abc-lean is its source, given by source_location only); clone as abc-lean.
 Without a Mathlib checkout, Mathlib rows are UNVERIFIED (file not found), never FAIL.
 """
 import csv, gzip, os, re
@@ -37,17 +44,24 @@ DEFAULT_ROOTS = {  # relative to the mihenk folder
     'openai': os.path.join('..', 'openai-math'),
     'openai-d8a83e95': os.path.join('..', 'openai-math-d8a83e95'),
     'mathlib-d13f23b7': os.path.join('..', 'mathlib4-d13f23b7'),
+    'sutherland-d4095ec': os.path.join('..', 'alpoge-anon-claude'),
+    'abc-lean-6b1a33c1': os.path.join('..', 'abc-lean'),
 }
 SHORE_FIELDS = ('decl', 'file', 'start_line', 'end_line', 'in_cone')
 
 
 def target_of(row):
-    """'alpoge', 'openai', 'openai-d8a83e95', 'mathlib', 'mathlib-d13f23b7', 'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work` (and `target_version` for the two commit-specific roots)."""
+    """'alpoge', 'openai', 'openai-d8a83e95', 'mathlib', 'mathlib-d13f23b7', 'sutherland-d4095ec', 'abc-lean-6b1a33c1',
+    'compact' or 'original' for a code row. Legacy rows use `edition`; new rows use `target_work` (and `target_version` for the two commit-specific roots)."""
     work = (row.get('target_work') or '').strip().lower()
     version = (row.get('target_version') or '').strip().lower()
     if work:
         if 'statements_only.tar.gz' in work:
             return 'alpoge'
+        if 'alpoge-anon-claude' in work:
+            return 'sutherland-d4095ec'
+        if 'abc-lean' in work:
+            return 'abc-lean-6b1a33c1'
         if 'openai/math' in work:
             return 'openai-d8a83e95' if 'd8a83e95' in (work + ' ' + version) else 'openai'
         if 'mathlib' in work:

@@ -76,6 +76,23 @@ Notes record things a reader should know that are not verdicts on a claim.
 
 When a note is settled, it becomes `note closed: …`, with how it was settled: `text is right`, `citation` (the citation was explained), `confirmed in code (…)` with who confirmed it, `shown from code (deduction)`.
 
+### Development maps
+
+A development map compares two formal developments of the same result step by step. For a fixed selection of statements of one development (the source), each row gives the counterpart in the other (the target), if there is one, and how the two statements compare. A map says nothing about whether either proof is correct, and does not say whether the two are "the same proof". Both sides are formal statements, so the direction rule of `mismatch` and `special case` does not apply, and these two verdicts are not used. The labels:
+
+| Label | Meaning |
+|---|---|
+| `same` | The two statements say the same thing about the same objects; names and bound variables may differ. |
+| `equivalent` | The two say the same thing after a step written in the row (for example a definition opened one level); the row says whether the step is our reading. |
+| `note: stronger in …` | One statement gives more than the other at this step (a hypothesis dropped, a conclusion widened); the label names the stronger development, and the row lists what it adds. |
+| `note: same step, stated differently` | No statement of one development at this step matches a statement of the other; the row names the statement of the other development that plays the same part, or plays part of it (the row then says which part), and says how the two differ. |
+| `note: only in one side (i)` | No counterpart after a search of the whole other development; the search is written in the row. |
+| `note: only in one side (ii)` | No counterpart at the depth compared; one may exist deeper. The row says where it might be. |
+
+If no statement of the other development plays that part, the row is `note: only in one side (i)` or `(ii)` instead.
+
+None of these labels is scored: a development map has no coverage, fidelity or main-path share. `scripts/mihenk_measure.py` gives for it only the number of rows and the count of each label; it treats a task as a development map when the Type column of the domain's tasks/README.md says so.
+
 ## 4. Counting rules
 
 - The unit is the **check row**. A claim that maps to several locations has sub-rows (`II.1-a`, `II.1-b`), each with its own verdict.

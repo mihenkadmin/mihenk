@@ -36,11 +36,17 @@ Default layout (relative to this script, i.e. the mihenk folder sits next to the
   ..\..\mathlib4-d13f23b7          Mathlib at d13f23b7, the commit pinned by openai/math d8a83e95; rows whose
                                     target_work names mathlib and whose target_work or target_version names d13f23b7
                                     (task-016). Optional: without it these rows are UNVERIFIED, never FAIL.
+  ..\..\alpoge-anon-claude         AndrewVSutherland/alpoge-anon-claude at d4095ec (20 December 2026, UTC), the
+                                    readable edition of the Alpöge-Anonymous-Claude release; rows whose target_work
+                                    names alpoge-anon-claude (task-017, a development map). Optional: without it
+                                    these rows are UNVERIFIED, never FAIL.
+  ..\..\abc-lean                   lsernau/abc-lean at 6b1a33c1 (18 December 2026); rows whose target_work names
+                                    abc-lean. Task-017 has no such row (abc-lean is its source). Optional.
   ..\..\shore\decls.csv.gz          Shore rh-proof-dependencies v0.2.1
 Without -Csv, every domains\lean-math\tasks\*\table.csv is checked.
 
 Usage:
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Mathlib <dir>] [-Alpoge <dir>] [-OpenAI <dir>] [-OpenAI2 <dir>] [-Mathlib2 <dir>] [-Decls <file>] [-Quiet]
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check_table.ps1 [-Csv <table>] [-Original <dir>] [-Compact <dir>] [-Mathlib <dir>] [-Alpoge <dir>] [-OpenAI <dir>] [-OpenAI2 <dir>] [-Mathlib2 <dir>] [-Sutherland <dir>] [-AbcLean <dir>] [-Decls <file>] [-Quiet]
 Exit code: 2 if a table is missing; otherwise 1 if a row FAILED or CHANGED; otherwise 3 if a located row is
 UNVERIFIED (its target is not available); otherwise 0. MOVED alone gives 0.
 #>
@@ -53,6 +59,8 @@ param(
   [string]$OpenAI   = (Join-Path $PSScriptRoot '..\..\openai-math'),
   [string]$OpenAI2  = (Join-Path $PSScriptRoot '..\..\openai-math-d8a83e95'),
   [string]$Mathlib2 = (Join-Path $PSScriptRoot '..\..\mathlib4-d13f23b7'),
+  [string]$Sutherland = (Join-Path $PSScriptRoot '..\..\alpoge-anon-claude'),
+  [string]$AbcLean  = (Join-Path $PSScriptRoot '..\..\abc-lean'),
   [string]$Decls    = (Join-Path $PSScriptRoot '..\..\shore\decls.csv.gz'),
   [switch]$Quiet
 )
@@ -176,6 +184,8 @@ foreach ($tb in $tables) {
       $both = $work + ' ' + (Get-Col $r @('target_version')).ToLower()
       if ($work -ne '') {
         if ($work.Contains('statements_only.tar.gz')) { $root = $Alpoge }
+        elseif ($work.Contains('alpoge-anon-claude')) { $root = $Sutherland }
+        elseif ($work.Contains('abc-lean')) { $root = $AbcLean }
         elseif ($work.Contains('openai/math')) { if ($both.Contains('d8a83e95')) { $root = $OpenAI2 } else { $root = $OpenAI } }
         elseif ($work.Contains('mathlib')) { if ($both.Contains('d13f23b7')) { $root = $Mathlib2 } else { $root = $Mathlib } }
         elseif ($work.Contains('compact')) { $root = $Compact }

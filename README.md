@@ -96,6 +96,10 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 
 - **cite-001, provisional pilot** ([domains/citations/](domains/citations/)): citation fidelity, that is, whether a cited statement says what the citing sentence takes from it. 34 citations in four papers of `openai/math`, chosen by a mechanical rule, in two groups that are counted apart: 14 cite other papers of the same repository, 20 cite arXiv papers. After a blind first pass by a separate agent: 17 `same`, 2 `equivalent`, 8 `special case`, 7 `note: citation`; no `mismatch`, no `not found`. Every cited number was found on a statement of the kind the citation names; in the 27 scored rows the citing sentence does not attribute to the cited place more than it states. The task covers 34 selected citations, not the papers' bibliographies as a whole, and says nothing about whether any cited result or any proof is correct. The auditor is a model of Anthropic, a competitor of OpenAI; every verdict gives the file and line it rests on. Not yet reviewed by a person. See [cite-001](domains/citations/tasks/cite-001-openai-four-papers/). The numbers of the lean-math tasks above do not include this task.
 
+### A development map (20 December 2026)
+
+- **task-017, provisional** ([task-017](domains/lean-math/tasks/task-017-erh-development-map/)): a new kind of task, a development map (METHOD.md §3): two Lean developments of the extended Riemann hypothesis compared step by step, the readable edition of the release (`AndrewVSutherland/alpoge-anon-claude` at `d4095ec`, project 14) and `lsernau/abc-lean` (`6b1a33c1`), a later development that describes itself as shorter. For 16 statements of abc-lean chosen by written rules (its five final theorems, the main statement of each step its README lists for the Riemann hypothesis, and the final chain) and ten declarations of the original's chain, the rows give the counterpart in the other development and how the two compare. 24 rows: 2 `same`, 6 `equivalent`, 2 `note: stronger in original`, 14 `note: same step, stated differently`. abc-lean's statement of the extended Riemann hypothesis has the text of the published statement; the rows are `equivalent` rather than `same` only because one Mathlib definition below the Dedekind zeta function (`Ideal.absNorm`) is written differently in the two Mathlib versions, with the same values on rings of integers. At most steps the two developments have statements that play the same part but are stated differently; for the lift (step 6(a)) the counterpart is an approximate form, found only at a third reading. The task says nothing about whether either proof is correct, and does not say whether the two are the same proof. The AI used to prepare this comparison is made by the company whose model was used to obtain the original proof, and one of the two developments is published under that company's copyright; every row gives the file and line it rests on. Not yet reviewed by a person. Its rows are not counted in the numbers of the tasks above; its 24 located rows need a clone of `alpoge-anon-claude` at `d4095ec`.
+
 ## Next
 
 - More Mihenk Cards for recent Lean proofs that rely on axioms.
@@ -137,6 +141,9 @@ any-folder/
   mathlib4-d13f23b7/             optional, for the Mathlib rows of task 016 (the commit pinned by openai/math d8a83e95):
                                  git clone https://github.com/leanprover-community/mathlib4 mathlib4-d13f23b7
                                  git -C mathlib4-d13f23b7 checkout d13f23b723b8a846827a245b89c10fc7d3f11612
+  alpoge-anon-claude/            optional, for task 017 (a development map):
+                                 git clone https://github.com/AndrewVSutherland/alpoge-anon-claude alpoge-anon-claude
+                                 git -C alpoge-anon-claude checkout d4095ece07abc1a29b3b774a14932f72dc158b13
 ```
 
 Then, from the `mihenk` folder:

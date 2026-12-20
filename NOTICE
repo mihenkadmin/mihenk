@@ -107,3 +107,15 @@ own terms.
    Used here: file paths, line numbers, theorem numbers, paper titles, SHA-256 fingerprints of single lines, and
    in column `needle` a label or a few words of the target line; statements are paraphrased in our own words,
    with at most a few quoted words (section titles). None of these texts is in this repository.
+
+11. Lean developments compared in task-017 (a development map)
+   AndrewVSutherland/alpoge-anon-claude, commit d4095ece07abc1a29b3b774a14932f72dc158b13 (20 December 2026, UTC),
+   https://github.com/AndrewVSutherland/alpoge-anon-claude, the readable edition of the Alpöge-Anonymous-Claude
+   release. Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt). Its NOTICE names Levent Alpöge for the original
+   source and Andrew V. Sutherland for the readable edition.
+   lsernau/abc-lean, commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16 (18 December 2026), https://github.com/lsernau/abc-lean.
+   Copyright 2026 Anthropic, PBC; Apache License, Version 2.0. Its NOTICE says that it rewrites the public Lean proof of
+   that release, adapting some of its definitions and statements, with the release's proofs as a guide.
+   Used here: declaration names, file paths, line numbers, SHA-256 fingerprints of single lines of alpoge-anon-claude, and
+   in column `needle` a declaration keyword with its name; statements are described in our own words. Neither
+   repository is in this repository.

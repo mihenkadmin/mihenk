@@ -16,6 +16,10 @@ decls.csv.gz) are companion rows, not checks. Only rows with a scored verdict co
                     says in_cone=true. "n/a" when no located row has a companion (e.g. compact-edition tables:
                     Shore covers the original archive only).
 
+Development maps (a task whose Type in the domain's tasks/README.md is "development map") compare two Lean
+developments step by step. They have no coverage or fidelity: for them the script prints the number of rows
+and the count of each label, on a line marked "development map", and nothing else.
+
 Usage:
   python3 scripts/mihenk_measure.py [--domain lean-math] [--csv TABLE ...] [--by-prefix]
   --by-prefix  also report per source, grouping rows by the letters at the start of their id (Z1-a -> Z).
@@ -52,6 +56,25 @@ def measure(rows):
     }
 
 
+def task_types(domain):
+    """Task folder -> Type cell of the domain's tasks/README.md table ('' if absent)."""
+    path = os.path.join(ROOT, 'domains', domain, 'tasks', 'README.md')
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        m = re.match(r'\|\s*\[([^\]]+)\]\([^)]*\)\s*\|\s*([^|]*)\|', line)
+        if m:
+            out[m.group(1).strip()] = m.group(2).strip().strip('*').strip()
+    return out
+
+
+def report_map(name, rows):
+    labels = collections.Counter((r.get('verdict') or '').strip() for r in rows)
+    print('%-40s development map | rows %3d | %s'
+          % (name, len(rows), ', '.join('%s %d' % (k, v) for k, v in sorted(labels.items()))))
+
+
 def fmt(pair):
     a, b = pair
     return 'n/a' if b == 0 else '%d/%d = %.0f%%' % (a, b, 100.0 * a / b)
@@ -69,9 +92,13 @@ def main():
     ap.add_argument('--by-prefix', action='store_true')
     a = ap.parse_args()
     tables = a.csv or sorted(glob.glob(os.path.join(ROOT, 'domains', a.domain, 'tasks', '*', 'table.csv')))
+    types = task_types(a.domain)
     for t in tables:
         rows = list(csv.DictReader(open(t, encoding='utf-8-sig')))
         name = os.path.basename(os.path.dirname(t))
+        if 'development map' in types.get(name, '').lower():
+            report_map(name, rows)
+            continue
         m = measure(rows)
         report(name, m)
         print('    verdicts:', ', '.join('%s %d' % (k, m['counts'].get(k, 0)) for k in SCORED if m['counts'].get(k)))
