@@ -17,7 +17,7 @@
 Two Lean developments prove the extended Riemann hypothesis (ERH) for Dedekind zeta functions:
 
 - the **original**: project `14-l-function-zeros` of the readable edition of the Alpöge–Anonymous–Claude release, `AndrewVSutherland/alpoge-anon-claude`;
-- **abc-lean**: `lsernau/abc-lean`, a later and shorter development that describes itself as a readable rewriting of the release's proofs; it also proves abc, Vojta and other theorems in the same tree.
+- **abc-lean**: `lsernau/abc-lean`, a later development that describes itself as a readable rewriting of the release's proofs, and that the README of `alpoge-anon-claude` (line 37, at `d4095ec`) calls a shorter rewriting of them; it also proves abc, Vojta and other theorems in the same tree.
 
 The task compares the two along the path to ERH. The rows go from abc-lean (the source) to the original (the target). The selection was fixed before the comparison, by these rules:
 
