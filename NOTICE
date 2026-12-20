@@ -119,3 +119,13 @@ own terms.
    Used here: declaration names, file paths, line numbers, SHA-256 fingerprints of single lines of alpoge-anon-claude, and
    in column `needle` a declaration keyword with its name; statements are described in our own words. Neither
    repository is in this repository.
+
+12. Written account compared in task-018
+   B. Liu, "On a complete written proof of the Extended Riemann Hypothesis for Dedekind zeta functions", Hexagon,
+   hexagon:2612.04369v1 (19 December 2026), https://hexagonmath.org/2612.04369v1. Creative Commons Attribution 4.0
+   (CC BY 4.0), as shown on that page. Version read: source zip SHA-256 2230d40b77dc83b8e844b4e78be498c10a24f8d9722d37021da2894bb33fcfa0,
+   PDF SHA-256 15fc9caa9f5312f35712bf700f08c4c26991d3d97a1e3af8d152bf3037b32045.
+   Used here: line numbers of the source file, PDF page numbers, theorem and equation numbers, the paper's title, and its
+   statements paraphrased in our own words, with at most a few quoted words. The account is not in this repository.
+   The Lean side is alpoge-anon-claude at d4095ec (entry 11), including the release archive original/Arithmetic_part12of14.tar.gz,
+   whose coded names are cited in the rows' comments.
