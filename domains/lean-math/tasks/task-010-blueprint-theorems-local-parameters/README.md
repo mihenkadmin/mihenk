@@ -103,7 +103,7 @@ Found by the blind pass of task-011 (row GP3 there, for the same Lean notion `Is
 
 ## Not evaluated
 
-- Nodes not in this batch, including other nodes that use local parameters. Some are the subject of other tasks (task-005, task-007, task-009); the rest wait until the v1 key opens on 15 February 2027, so that this task gives no hint about the open test.
+- Nodes not in this batch, including other nodes that use local parameters. Some are the subject of other tasks (task-005, task-007, task-009); the rest wait until the v1 key opens on 15 January 2027 (first announced as 15 February 2027), so that this task gives no hint about the open test.
 - The blueprint's prose proofs beyond the question in method item 4.
 - The definitions not unfolded: AttC, FrobEig, algSat, IsConjDualBy, Inert, KOne, wdOf, wdAt (named in the rows where they occur).
 - Later commits of the blueprint.

@@ -74,7 +74,7 @@ Neither difference affects the formal proof, which works with the definition as 
 
 ## Not evaluated
 
-- The other 21 definitions of the blueprint. Some are the subject of other tasks (task-005, task-007); the rest wait until the v1 key opens on 15 February 2027, so that this task gives no hint about the open test.
+- The other 21 definitions of the blueprint. Some are the subject of other tasks (task-005, task-007); the rest wait until the v1 key opens on 15 January 2027 (first announced as 15 February 2027), so that this task gives no hint about the open test.
 - Theorems, lemmas and propositions; the blueprint's prose proofs.
 - Whether `IsLocalArtin` pins down a unique map (it refers to `IsGlobalArtin`, not opened), and the finite-group definitions behind the Green character (`GLq.IsCusp`, `Gn`, `Mt`, not opened).
 - Later commits of the blueprint.

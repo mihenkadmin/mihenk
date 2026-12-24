@@ -22,11 +22,21 @@ This is an open measure, not a competition: there are no prizes and no ranking. 
 
 ## Dates
 
-All dates are UTC calendar days. The answer key is published on 15 February 2027 (UTC); disputes are accepted until the end of 1 March 2027 (UTC).
+All dates are UTC calendar days. The answer key is published on 15 January 2027 (UTC); disputes are accepted until the end of 14 February 2027 (UTC).
+
+**The opening date has changed.** On 5 December 2026 we announced that the key would open on 15 February 2027, with disputes until 1 March 2027. The key now opens one month earlier, on 15 January 2027, and disputes are accepted for 30 days instead of 14.
+
+- Why: the runs we had planned ended on 5 December 2026 (see "Our runs"). While the key is closed, our results cannot be published, and audits that touch the same part of the code have to wait.
+- What stays the same: the items, the instructions, the key and its SHA-256. When `key.json` is published, anyone can check it against `KEY_SHA256`, published on 5 December 2026.
+- On the opening day we also publish the answer files and transcripts of our two runs, as stated under "Our runs".
+- If you are running the test: publish the SHA-256 of your answer file before 15 January 2027 (UTC), not 15 February. We know of no outside participant, but a digest published elsewhere may have escaped us; if you published one, please open an issue with a link to it.
+- After the key opens, this set can no longer be used blind. A second set is planned to take its place. For later sets, the key is planned to stay closed for 30 days.
+
+This notice was prepared with AI assistance.
 
 - Key fingerprint published: with this release (the release date is set by GitHub).
-- Key opens: **15 February 2027**.
-- Disputes: for 14 days after the key opens (until 1 March 2027), through the repository's "review a verdict" issue template. Corrected scores are added in a separate column; first scores are not deleted. Every change to the key after it opens is recorded.
+- Key opens: **15 January 2027** (first announced: 15 February 2027).
+- Disputes: for 30 days after the key opens, until 14 February 2027 (first announced: 14 days, until 1 March 2027), through the repository's "review a verdict" issue template. Corrected scores are added in a separate column; first scores are not deleted. Every change to the key after it opens is recorded.
 
 ## Taking part
 
@@ -81,4 +91,5 @@ The release v0.1.5 (5 December 2026, 17:14 UTC, commit `b24a7d7`) fixed the key 
 | `04d5903` (19 Dec 2026, 18:15) | A second domain as a provisional pilot: domains/citations/ with its first task, cite-001 (34 citations in four papers of `openai/math`), and its checker plugin scripts/plugins/citations.py. scripts/check_table.py reads a target file that is not valid UTF-8 as Latin-1 (two arXiv sources of cite-001 are Latin-1); results for the lean-math tables are unchanged. README.md: an entry for the pilot and two sentences on the commands. NOTICE: entry 10. | A new domain begins as a pilot; no item, rule or key of this test is touched. | None. |
 | `8b1e59f` (20 Dec 2026, 15:22) | task-017 added (provisional), a development map, a new kind of task: METHOD.md §3 (Development maps); scripts/mihenk_measure.py reports development maps apart (its output for the other tasks is unchanged); the checkers' path lists (Python and PowerShell) gain the two compared repositories; tasks/README, root README and NOTICE updated. | A new kind of task; no item, rule or key of this test is touched. | None. |
 | `156c57b` (20 Dec 2026, 21:28) | task-017 README (Scope) and root README (task-017 entry): the word "shorter" given as an attribution (the README of `alpoge-anon-claude`, line 37). This table: the label of task-017's row set to `8b1e59f`. | Wording and record-keeping. | None. |
-| the commit that adds this row | task-018 added (provisional), statement fidelity for a written account (B. Liu, Hexagon `2612.04369v1`) against `alpoge-anon-claude` `d4095ec`; tasks/README, root README and NOTICE (entry 12) updated. | A new task of an existing kind; no item, rule or key of this test is touched. | None. |
+| `8c122e7` (20 Dec 2026, 21:32) | task-018 added (provisional), statement fidelity for a written account (B. Liu, Hexagon `2612.04369v1`) against `alpoge-anon-claude` `d4095ec`; tasks/README, root README and NOTICE (entry 12) updated. | A new task of an existing kind; no item, rule or key of this test is touched. | None. |
+| the commit that adds this row | Opening date of the key: 15 January 2027 (before: 15 February 2027). Disputes: 30 days, until 14 February 2027 (before: 14 days, until 1 March 2027). The date is updated in the root README, domains/lean-math/README.md and the READMEs of task-009 and task-010. This table: the label of task-018's row set to `8c122e7`. | Our planned runs have ended, and the closed key holds back our results and other audits; see "Dates". | None: the items, the instructions, the key and `score.py` are unchanged. |

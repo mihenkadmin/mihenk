@@ -75,7 +75,7 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 
 ## In v0.1.5
 
-- **Trust test v1, an open measure** ([domains/lean-math/benchmark/v1/](domains/lean-math/benchmark/v1/)). 27 items from M. Rubinstein's outline of the shortened proof (Version 1.5.7, Steps 5–14): 16 FIND items, where the auditor finds the declaration in the compact edition itself, and 11 PAIR items, where a sentence comes with one declaration. The answer key was fixed before any run; only its SHA-256 is published. Dry runs used a separate made-up item. Anyone may run the test with their own auditor and publish the SHA-256 of their answer file before the key opens on 15 February 2027 (UTC); the file itself is published after. Our own runs follow the same rules, which are in the v1 README.
+- **Trust test v1, an open measure** ([domains/lean-math/benchmark/v1/](domains/lean-math/benchmark/v1/)). 27 items from M. Rubinstein's outline of the shortened proof (Version 1.5.7, Steps 5–14): 16 FIND items, where the auditor finds the declaration in the compact edition itself, and 11 PAIR items, where a sentence comes with one declaration. The answer key was fixed before any run; only its SHA-256 is published. Dry runs used a separate made-up item. Anyone may run the test with their own auditor and publish the SHA-256 of their answer file before the key opens on 15 January 2027 (UTC; first announced as 15 February 2027); the file itself is published after. Our own runs follow the same rules, which are in the v1 README.
 
 ## Since v0.1.5 (not yet in a release)
 
@@ -108,7 +108,7 @@ All of it is in [domains/lean-math/](domains/lean-math/).
 
 - More Mihenk Cards for recent Lean proofs that rely on axioms.
 - More statement-fidelity tasks, and assumption-fidelity tasks.
-- Results of trust test v1, after the key opens on 15 February 2027 (UTC).
+- Results of trust test v1, after the key opens on 15 January 2027 (UTC; first announced as 15 February 2027).
 - A second domain, software documentation against source code and tests ([domains/software-docs/](domains/software-docs/), an idea for now).
 - v0.2: a reader-mode site that shows each statement and each difference in the reader's notation, with the code details second. The `reader_*` columns are its data.
 
